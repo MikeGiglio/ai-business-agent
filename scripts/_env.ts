@@ -4,10 +4,16 @@
  */
 import { existsSync } from 'node:fs';
 
-for (const file of ['.env.local', '.env']) {
-  if (existsSync(file)) {
-    process.loadEnvFile(file);
-    break;
+// Con `--prod` gli script usano le variabili di produzione: `.env.production.local` (segreti dell'app)
+// e `.env.vercel.local` (database, scaricato da Vercel). Entrambi ignorati da git.
+if (process.argv.includes('--prod')) {
+  for (const file of ['.env.production.local', '.env.vercel.local']) if (existsSync(file)) process.loadEnvFile(file);
+} else {
+  for (const file of ['.env.local', '.env']) {
+    if (existsSync(file)) {
+      process.loadEnvFile(file);
+      break;
+    }
   }
 }
 

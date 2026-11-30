@@ -21,11 +21,23 @@ const booleanFromString = z
   .default('true')
   .transform((v) => v === 'true' || v === '1');
 
+/**
+ * Indirizzo pubblico dell'app quando APP_BASE_URL non è impostata.
+ * Su Vercel lo ricava dalle variabili DELLA PIATTAFORMA (mai dall'header Host della richiesta: anti-SSRF):
+ * nelle preview l'indirizzo del deploy, in produzione il dominio di produzione del progetto.
+ */
+function defaultBaseUrl(): string {
+  const { VERCEL_ENV, VERCEL_URL, VERCEL_PROJECT_PRODUCTION_URL } = process.env;
+  if (VERCEL_ENV === 'preview' && VERCEL_URL) return `https://${VERCEL_URL}`;
+  if (VERCEL_PROJECT_PRODUCTION_URL) return `https://${VERCEL_PROJECT_PRODUCTION_URL}`;
+  return 'http://localhost:3000';
+}
+
 export const serverEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
   DATABASE_URL_UNPOOLED: optionalSecret,
-  APP_BASE_URL: z.url().default('http://localhost:3000'),
+  APP_BASE_URL: z.url().default(defaultBaseUrl()),
   MCP_SERVER_URL: optionalSecret,
   MCP_TOKEN_SECRET: z.string().min(32, 'MCP_TOKEN_SECRET deve avere almeno 32 caratteri'),
   SESSION_PEPPER: z.string().min(32, 'SESSION_PEPPER deve avere almeno 32 caratteri'),
@@ -38,7 +50,8 @@ export const serverEnvSchema = z.object({
   ANTHROPIC_API_KEY: optionalSecret,
   OPENAI_API_KEY: optionalSecret,
   GEMINI_API_KEY: optionalSecret,
-  OLLAMA_HOST: z.url().default('http://127.0.0.1:11434'),
+  // Su Vercel non c'è un Ollama locale: senza OLLAMA_HOST esplicito il provider risulta "non configurato".
+  OLLAMA_HOST: process.env.VERCEL ? z.url().optional() : z.url().default('http://127.0.0.1:11434'),
   OLLAMA_API_KEY: optionalSecret,
   VERCEL_AUTOMATION_BYPASS_SECRET: optionalSecret,
 });

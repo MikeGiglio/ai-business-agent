@@ -35,3 +35,6 @@ spikes/**/dev.log
 
 # Playwright (sessione di prova e risultati)
 .playwright/
+
+# Collegamento locale al progetto Vercel
+.vercel

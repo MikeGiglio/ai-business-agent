@@ -38,7 +38,8 @@
     "logs:export": "tsx scripts/export-run.ts",
     "scenarios": "tsx scripts/run-scenarios.ts",
     "agent": "tsx scripts/agent-cli.ts",
-    "models:check": "tsx scripts/check-models.ts"
+    "models:check": "tsx scripts/check-models.ts",
+    "prod:env": "tsx scripts/prod-env.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",

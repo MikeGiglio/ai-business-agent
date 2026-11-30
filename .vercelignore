@@ -1,0 +1,12 @@
+# File che NON vanno caricati su Vercel con `vercel deploy` (segreti e file locali)
+.env
+.env.*
+!.env.example
+.vercel
+.next
+node_modules
+.playwright
+.taste-skill
+test-results
+playwright-report
+tsconfig.tsbuildinfo
