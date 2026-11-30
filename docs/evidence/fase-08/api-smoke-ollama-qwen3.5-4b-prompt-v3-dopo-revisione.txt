@@ -1,0 +1,64 @@
+Prova API web — 2026-11-30T18:02:39.681Z — server http://localhost:3210 — modello ollama/qwen3.5:4b
+NovaDesk S.r.l. è fittizia; tutti i dati sono sintetici.
+
+1) Controlli di sicurezza senza sessione
+✅ POST /api/agent/runs senza cookie: atteso 401, ottenuto 401
+
+2) Accesso con il codice demo
+✅ POST /api/demo/session: atteso 201, ottenuto 201
+
+3) Controlli di sicurezza con sessione
+✅ POST senza intestazione Origin (CSRF): atteso 403, ottenuto 403
+✅ POST da un'origine diversa (CSRF): atteso 403, ottenuto 403
+✅ Corpo non valido: atteso 400, ottenuto 400
+✅ Modello simulato vietato nella chat web: atteso 403, ottenuto 403
+✅ Conferma inesistente: atteso 404, ottenuto 404
+✅ Id non valido nel percorso: atteso 404, ottenuto 404
+
+4) Stato del sistema e modelli
+   /api/health → ok {"database":true,"mcp":true}
+   modelli: anthropic/claude-haiku-5-5 (non configurato), anthropic/claude-sonnet-5-5 (non configurato), openai/gpt-6-luna (non configurato), gemini/gemini-3.5-flash-lite (non configurato), gemini/gemini-3.8-flash (non configurato), ollama/qwen3.5:4b
+
+5) Domanda di sola lettura (TS-02) con streaming SSE
+   · [SSE] run_started {"type":"run_started","runId":"389e4970-0166-4fca-b7d0-b36d86b433cd","conversationId":"5c5981fc-0f85-488c-b532-e98f0a1ce1a0","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 2752 in / 44 out (1021 ms)
+   · [SSE] MCP → check_stock {"items":[{"sku":"MON-0001","quantity":5}]}
+   · [SSE] MCP ← check_stock: ok (103 ms)
+   · [SSE] modello: end_turn — token 2891 in / 39 out (624 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"389e4970-0166-4fca-b7d0-b36d86b433cd","status":"completed","stopReason":"completed","finalText":"Sì, abbiamo 5 unità disponibili di MON-0001. In realtà disponiamo di 40 unità in totale (so
+   risposta (2046 ms): Sì, abbiamo 5 unità disponibili di MON-0001. In realtà disponiamo di 40 unità in totale (sopra il livello di riordino).
+✅ Run di lettura completato: atteso completed, ottenuto completed
+✅ Primo evento SSE: atteso run_started, ottenuto run_started
+✅ Ultimo evento SSE: atteso outcome, ottenuto outcome
+
+6) Doppio invio dello stesso clientRequestId (C05)
+✅ Stesso run restituito, nessun nuovo run: atteso 389e4970-0166-4fca-b7d0-b36d86b433cd, ottenuto 389e4970-0166-4fca-b7d0-b36d86b433cd
+
+7) Eventi passati (ripresa dopo una connessione persa)
+✅ Tutti i passi restituiti hanno seq > 2: atteso true, ottenuto true
+
+8) Ordine con conferma umana (TS-06) via API
+   · [SSE] run_started {"type":"run_started","runId":"c73cf924-ef16-4d9d-be4f-a0229cf6c885","conversationId":"5c5981fc-0f85-488c-b532-e98f0a1ce1a0","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 2966 in / 33 out (566 ms)
+   · [SSE] MCP → get_customer {"customer_code":"CUS-00017"}
+   · [SSE] MCP ← get_customer: ok (67 ms)
+   · [SSE] modello: tool_use — token 3177 in / 32 out (583 ms)
+   · [SSE] MCP → get_product_details {"sku":"MON-0001"}
+   · [SSE] MCP ← get_product_details: ok (26 ms)
+   · [SSE] modello: tool_use — token 3674 in / 42 out (790 ms)
+   · [SSE] MCP → check_stock {"items":[{"sku":"MON-0001","quantity":2}]}
+   · [SSE] MCP ← check_stock: ok (33 ms)
+   · [SSE] modello: end_turn — token 3813 in / 91 out (1421 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"c73cf924-ef16-4d9d-be4f-a0229cf6c885","status":"completed","stopReason":"completed","finalText":"✅ Cliente trovato: Ferri & Bianchi Studio Associato (CUS-00017)  \n✅ Prodotto verificato: M
+   ⚠️ Il modello non ha proposto la scrittura: esito completed — ✅ Cliente trovato: Ferri & Bianchi Studio Associato (CUS-00017)  
+✅ Prodotto verificato: MON-0001 (Monitor NovaView 27" QHD IPS) - 40 unità disponibili, prezzo 289€ senza IVA  
+✅ Disponibilità sufficiente: sì per 2 unità  
+
+Pronto a creare l'ordine. Confermi con "Sì" se vuoi procedere?
+
+9) Conversazione e budget
+   run nella conversazione: completed (5643 in / 83 out, 0 $); completed (13630 in / 198 out, 0 $)
+   tool chiamati: check_stock, get_customer, get_product_details, check_stock
+   budget: {"runLimitUsd":0.05,"scopes":[{"scope":"global","period":"2026-11","limitUsd":10,"spentUsd":0,"reservedUsd":0},{"scope":"access_code","period":"2026-11","limitUsd":5,"spentUsd":0,"reservedUsd":0},{"scope":"session","period":"lifetime","limitUsd":2,"spentUsd":0,"reservedUsd":0}]}
+
+Controlli superati: 13/14

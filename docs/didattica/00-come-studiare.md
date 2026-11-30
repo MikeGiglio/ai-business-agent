@@ -14,12 +14,12 @@ Questa cartella ti serve per **capire, verificare e spiegare con parole tue** og
 | Ordine | Guida | Quando sarà pronta |
 |---|---|---|
 | 1 | Questa pagina + concetti di base (sotto) | FASE 01 ✅ |
-| 2 | `01-database.md`: tabelle, FK composte, transazioni, versioni | FASE 03 |
-| 3 | `02-business-services.md`: logica degli ordini e del magazzino | FASE 04 |
-| 4 | `03-server-mcp.md`: come un tool diventa invocabile da un agente | FASE 05 |
-| 5 | `04-harness.md`: **il ciclo agentico riga per riga** (la parte più importante) | FASE 06 |
-| 6 | `05-provider.md`: come si cambia modello senza toccare il ciclo | FASE 07 |
-| 7 | `06-conferme-e-sicurezza.md`: human-in-the-loop, budget, idempotenza | FASE 08 |
+| 2 | `01-database.md`: tabelle, FK composte, transazioni, versioni | FASE 03 ✅ |
+| 3 | `02-business-services.md`: logica degli ordini e del magazzino | FASE 04 ✅ |
+| 4 | `03-server-mcp.md`: come un tool diventa invocabile da un agente | FASE 05 ✅ |
+| 5 | `04-harness.md`: **il ciclo agentico riga per riga** (la parte più importante) | FASE 06 ✅ |
+| 6 | `05-provider.md`: come si cambia modello senza toccare il ciclo | FASE 07–08 ✅ |
+| 7 | `06-conferme-e-sicurezza.md`: human-in-the-loop via API, streaming, protezioni | FASE 08 ✅ |
 | 8 | `07-test.md`: come si leggono gli esiti degli scenari | FASE 11 |
 
 ## Concetti di base in 5 minuti

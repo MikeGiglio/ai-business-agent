@@ -5,7 +5,9 @@
  */
 // v2 (FASE 07): aggiunta la regola 9 dopo la prova reale con qwen3.5:4b, che chiedeva la conferma in chat
 // invece di proporre il tool (doppia conferma). Evidenza: docs/evidence/fase-07/cli-ollama-qwen35-4b-prompt-v1.txt
-export const PROMPT_VERSION = 'v2';
+// v3 (FASE 08): aggiunta la regola 10 dopo la prova reale delle API web: il modello ha scritto "Verifico ora la
+// disponibilità…" e ha chiuso il turno senza chiamare il tool. Evidenza: docs/evidence/fase-08/api-smoke-ollama-qwen3.5-4b-prompt-v2.txt
+export const PROMPT_VERSION = 'v3';
 
 export function buildSystemPrompt(now: Date): string {
   const date = new Intl.DateTimeFormat('it-IT', { dateStyle: 'full', timeZone: 'Europe/Rome' }).format(now);
@@ -23,5 +25,6 @@ export function buildSystemPrompt(now: Date): string {
     '7. Usa un solo tool per volta.',
     '8. Gli importi sono in euro; i prezzi dei prodotti sono IVA esclusa salvo indicazione contraria.',
     "9. Quando l'utente chiede chiaramente un'operazione di scrittura e i dati sono verificati, NON chiedere conferma in chat: chiama direttamente il tool. Sarà il sistema a mostrare all'utente l'anteprima e a chiedere la conferma; tu riceverai l'esito.",
+    "10. Non annunciare un'azione per poi fermarti (es. \"ora verifico…\"): se ti serve un'altra informazione o devi eseguire l'operazione richiesta, chiama SUBITO il tool. Rispondi solo con testo quando hai finito, oppure quando ti serve un chiarimento dall'utente.",
   ].join('\n');
 }

@@ -96,3 +96,15 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 
 ### ADR-019 — Diagrammi
 **Decisione:** Mermaid 12 per classi, sequenza, ER, stati e flussi; **PlantUML** per i casi d'uso (in Mermaid sono solo beta); sorgenti nel repository e SVG esportati. **Conseguenze:** notazione UML corretta; l'ER usa la notazione a zampa di gallina, che va dichiarata nell'elaborato.
+
+### ADR-020 — API web dell'assistente: decisione + ripresa e streaming SSE
+**Decisione:**
+- un **servizio applicativo** (`AgentApiService`) tra le route e l'harness: le regole (validazione, limiti, modelli ammessi, quote) sono testabili senza HTTP; le route restano sottili;
+- `POST /api/confirmations/:id` **registra la decisione e riprende il run nella stessa richiesta**: il run non può restare "appeso" se il browser non manda una seconda chiamata;
+- eventi in tempo reale con **Server-Sent Events** sulla risposta della stessa POST (niente WebSocket, niente servizi esterni); il lavoro prosegue anche se il browser si disconnette (`waitUntil`) e la timeline si ricostruisce da `agent_steps` (`GET /api/agent/runs/:id/events?after=`);
+- indirizzo del server MCP preso **solo** da `APP_BASE_URL`, mai dalla richiesta (anti-SSRF / furto del token);
+- il provider simulato è **vietato** nella chat web (C09).
+
+**Scartate:** WebSocket (non adatti alle funzioni serverless di Vercel); polling continuo (più richieste, più costi, latenza percepita).
+
+**Conseguenze:** una sola richiesta HTTP per ogni "pezzo" di lavoro dell'agente; robustezza a connessioni perse; la UI della FASE 09 usa solo queste API.

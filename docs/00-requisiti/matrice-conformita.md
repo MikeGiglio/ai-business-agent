@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 07 — 30/11/2026**
+Ultimo aggiornamento: **FASE 08 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -14,14 +14,14 @@ Ultimo aggiornamento: **FASE 07 — 30/11/2026**
 | R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL 17 (Neon / Docker), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB, seed e Business Services (56 test) |
 | R03 | A2/O2 Server MCP a oggetti con schemi | `@modelcontextprotocol/server` 2.4.0, tool come classi TS, schemi Zod → JSON Schema 2020-12 | Integration `tools/list` | `tool-mcp.md`, classi UML | ✅ 16 test MCP + prova HTTP reale |
 | R04 | ≥ 4 tool, ≥ 1 di scrittura | 10 tool: 7 lettura, 3 scrittura | Test per tool | `docs/tools/README.md` (generato) | ✅ |
-| R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | ✅ CLI + HTTP reale (web in FASE 09) |
+| R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | ✅ CLI + API web con streaming SSE, provate via HTTP reale con Ollama (4 esecuzioni: API sempre corrette; flusso di scrittura del modello riuscito 2/3 con prompt v3); pagine web in FASE 09 |
 | R06 | H1 Max iterazioni + arresto esplicito | `StopConditionEvaluator`, 13 condizioni | Unit + scenario 14 | `harness-e-hitl.md`, guida 04 | ✅ 13 condizioni testate |
 | R07 | H2 Tool assenti / falliti / parametri non validi | Ajv 2020 (harness) + Zod (server) + involucro errori | Unit + scenari 10, 13 | `harness-e-hitl.md` §5 | ✅ harness + server |
-| R08 | H3 Conferma umana prima delle scritture | Controllo nell'harness + blocco nel server con token monouso in `_meta` | Scenari 6, 7, 15, 18 | `harness-e-hitl.md` §7 | ✅ sospensione + enforcement (TS-06/07/15/16) |
+| R08 | H3 Conferma umana prima delle scritture | Controllo nell'harness + blocco nel server con token monouso in `_meta` | Scenari 6, 7, 15, 18 | `harness-e-hitl.md` §7 | ✅ sospensione + enforcement (TS-06/07/15/16) + API `POST /api/confirmations/:id` (cookie, Origin, idempotente, token mai al browser) |
 | R09 | H4 Log strutturato di ogni passo | `agent_steps`, `ai_usage_ledger`, `mcp_tool_executions` | Test: ogni run ha i passi attesi | Agent Logs (UI in FASE 10) | ✅ `agent_steps` + ledger |
 | R10 | H5 Astrazione del modello | `ModelProvider` + adattatori Anthropic, OpenAI-compatibile, Ollama, Mock | Stessi scenari su ≥ 2 provider | Classi UML | 🔧 4 adattatori ✅; prova reale Ollama ✅; Anthropic in attesa della chiave |
 | R11 | Ciclo scritto dallo studente, niente framework | `agent-loop.ts`; ESLint e CI bloccano le dipendenze vietate | Controllo CI | Elaborato, guida 04 | ✅ |
-| R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🔧 Ollama reale ✅ (TS-02, TS-06); Gemini in attesa della chiave |
+| R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🔧 Ollama reale ✅ (TS-02, TS-06, CLI e API web); Gemini in attesa della chiave |
 | R13 | Niente dati reali | Seme fisso, email solo `@example.com/.org`, nome impresa verificato | CHECK SQL + test | `database.md` | ✅ vincolo email nel DB + test |
 | R14 | D1 Contesto e motivazioni | — | — | Elaborato | ⏳ |
 | R15 | D2 Casi d'uso UML | PlantUML | — | `docs/diagrams/use-case.puml` | 🔧 bozza |
@@ -49,10 +49,10 @@ Ultimo aggiornamento: **FASE 07 — 30/11/2026**
 | C04 | Conferma invalidata se cambiano i dati dell'anteprima | `preview_fingerprint` dai valori e dalle `version` delle righe; ricalcolo all'approvazione e dentro la transazione di scrittura | Test: modifico lo stock dopo l'anteprima → `CONFIRMATION_STALE` | `harness-e-hitl.md` §7.3 | ✅ 2 test (approvazione ed esecuzione) |
 | C05 | Idempotenza e recupero delle esecuzioni interrotte | `client_request_id`, lease sul run, diario dei passi con chiave univoca, scrittura idempotente per `confirmation_id` con risultato salvato, stato `interrupted` + ripresa | Test: crash simulato a metà scrittura, nuova chiamata → stesso risultato, nessun duplicato | `harness-e-hitl.md` §9 | ✅ test crash e concorrenza |
 | C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 tabella `ai_models` + seed verificato |
-| C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ⏳ |
+| C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ✅ `ProviderCircuitBreaker` (4 test), `/api/health` per componente, modello senza chiave → 409 chiaro; prova API reale senza chiavi cloud |
 | C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |
-| C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 (spike reali) |
-| C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | ⏳ |
+| C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 spike, CLI (FASE 07) e API web (FASE 08) reali; mock vietato nella chat web |
+| C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | 🔧 guide 00–06 |
 
 ## C. Requisiti aggiuntivi dello studente (U)
 
@@ -61,23 +61,23 @@ Ultimo aggiornamento: **FASE 07 — 30/11/2026**
 | U01 | Applicazione online su Vercel, nessuna installazione per il docente | 12 | ⏳ |
 | U02 | Codice demo dedicato, nessun account esterno per il docente | 04, 12 | ✅ API e test (online in FASE 12) |
 | U03 | Sessioni demo isolate + ripristino della propria sessione | 03, 04 | ✅ test integrazione |
-| U04 | Budget mensile configurabile (iniziale 10 $) | 08 | ⏳ |
+| U04 | Budget mensile configurabile (iniziale 10 $) | 08 | 🔧 prenotazione atomica + `GET /api/agent/budget`; l'operatore può solo abbassare il budget del run (pagina Settings in FASE 09) |
 | U05 | Neon PostgreSQL dedicato solo al progetto | 12 | ⏳ (serve accesso Neon) |
 | U06 | Repository GitHub privato | 02 | ⏳ (serve accesso GitHub) |
 | U07 | Interfaccia in italiano, aspetto SaaS professionale | 09 | ⏳ |
 | U08 | Sidebar comprimibile, tema chiaro/scuro, responsive | 09 | ⏳ |
 | U09 | Dashboard (prodotti, clienti, ordini, ricavi, magazzino, attività agente) | 09 | ⏳ |
 | U10 | AI Assistant: conversazioni, timeline, chiamate MCP in tempo reale, token, costi, tempi | 09 | ⏳ |
-| U11 | Finestra di conferma delle scritture | 08, 09 | ⏳ |
+| U11 | Finestra di conferma delle scritture | 08, 09 | 🔧 API e anteprima del server ✅ (finestra grafica in FASE 09) |
 | U12 | Products, Inventory, Customers, Orders (creazione e annullamento manuali) | 09 | ⏳ |
 | U13 | Pagina MCP Tools (schemi, R/W, esempi, effetti) | 09 | ⏳ |
 | U14 | Agent Logs | 10 | ⏳ |
 | U15 | Test Center interattivo (riesecuzione) | 11 | ⏳ |
 | U16 | Diagrammi consultabili nella piattaforma | 09, 13 | ⏳ |
 | U17 | Documentazione integrata | 09, 13 | ⏳ |
-| U18 | Settings: provider/modello, iterazioni, consumi; impostazioni sensibili solo admin | 08, 09 | ⏳ |
+| U18 | Settings: provider/modello, iterazioni, consumi; impostazioni sensibili solo admin | 08, 09 | 🔧 scelta del modello e limiti "solo più bassi" via API ✅ (pagina in FASE 09) |
 | U19 | Provider: Haiku 5.5 principale, Sonnet 5.5 avanzato, OpenAI/Gemini/Ollama alternativi | 07 | 🔧 ID verificati |
 | U20 | Modalità locale documentata (PostgreSQL + Ollama) | 02, 13 | 🧪 Docker + Ollama verificati |
-| U21 | Rate limiting, limiti di token e iterazioni | 04, 08 | 🔧 rate limit ✅ (token e iterazioni in FASE 06-08) |
+| U21 | Rate limiting, limiti di token e iterazioni | 04, 08 | ✅ run per sessione (ora/giorno, doppio invio non conteggiato), chiamate MCP al minuto, limiti di token e iterazioni |
 | U22 | Nessun segreto nel repository o nel browser | 02 | ✅ `.gitignore`, env lato server validato (Zod), gitleaks in CI |
 | U23 | Commit descrittivi, report e registro AI per fase | tutte | 🔧 |

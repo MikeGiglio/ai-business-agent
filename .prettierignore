@@ -5,3 +5,4 @@ drizzle
 coverage
 package-lock.json
 docs/**/*.md
+docs/evidence

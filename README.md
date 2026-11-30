@@ -9,19 +9,20 @@ Integrazione di AI agent nel sistema informativo di un'impresa: server **MCP** (
 
 ## Cos'è
 
-Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistente AI** a cui l'operatore chiede in linguaggio naturale, per esempio *"verifica se abbiamo 5 monitor MON-0001 e crea un ordine per CUS-00017"*. Il flusso:
+Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistente AI** a cui l'operatore chiede in linguaggio naturale, per esempio _"verifica se abbiamo 5 monitor MON-0001 e crea un ordine per CUS-00017"_. Il flusso:
+
 1. l'**harness** chiede al modello quale tool usare;
 2. lo esegue sul **server MCP**;
 3. per ogni scrittura **chiede conferma** all'utente;
 4. registra ogni passo, i token e i costi.
 
-| Componente | Tecnologia |
-|---|---|
-| Web app e API | Next.js 16.4, React 19, TypeScript 6 (strict), Tailwind 4, shadcn/ui |
-| Database | PostgreSQL 17 (Neon in produzione, Docker in locale), Drizzle ORM 0.45 |
-| Server e client MCP | `@modelcontextprotocol/server` / `client` 2.4 (protocollo 2026-07-28) |
-| Modelli | Claude Haiku 5.5 (principale), Claude Sonnet 5.5, OpenAI, Gemini, Ollama (locale) |
-| Test | Vitest, Playwright |
+| Componente          | Tecnologia                                                                        |
+| ------------------- | --------------------------------------------------------------------------------- |
+| Web app e API       | Next.js 16.4, React 19, TypeScript 6 (strict), Tailwind 4, shadcn/ui              |
+| Database            | PostgreSQL 17 (Neon in produzione, Docker in locale), Drizzle ORM 0.45            |
+| Server e client MCP | `@modelcontextprotocol/server` / `client` 2.4 (protocollo 2026-07-28)             |
+| Modelli             | Claude Haiku 5.5 (principale), Claude Sonnet 5.5, OpenAI, Gemini, Ollama (locale) |
+| Test                | Vitest, Playwright                                                                |
 
 ## Avvio in locale (sviluppo)
 
@@ -40,11 +41,30 @@ Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistent
    npm run db:up
    ```
 4. Avvia l'applicazione su http://localhost:3210:
+
    ```powershell
    npm run dev
    ```
 
-Migrazioni e dati sintetici arrivano con la FASE 03; le istruzioni complete (Neon, Vercel, Ollama, test) con la FASE 13.
+5. La prima volta, crea tabelle e dati sintetici:
+   ```powershell
+   npm run db:setup
+   ```
+
+### Provare l'agente senza interfaccia grafica
+
+Con `npm run dev` attivo:
+
+- CLI interattiva con il modello locale:
+  ```powershell
+  npm run agent -- --provider ollama --model qwen3.5:4b
+  ```
+- prova delle API web (sessione demo, streaming, conferma umana, controlli di sicurezza):
+  ```powershell
+  npm run api:smoke
+  ```
+
+Le API dell'assistente sono descritte in [`docs/didattica/06-conferme-e-sicurezza.md`](docs/didattica/06-conferme-e-sicurezza.md). Le istruzioni complete (Neon, Vercel, Ollama) arrivano con la FASE 13.
 
 ## Controlli di qualità
 
@@ -53,12 +73,14 @@ npm run check
 ```
 
 Il comando esegue, in ordine:
+
 - lint, con le regole che **vietano i framework agentici** e i confini tra moduli;
 - controllo dei tipi;
 - controllo delle dipendenze vietate;
 - test unitari.
 
 Per i test con il database reale:
+
 ```powershell
 npm run test:integration
 ```

@@ -49,6 +49,9 @@ export class RunStore {
    */
   async startOrGet(ctx: SessionContext, p: StartRunInput): Promise<{ run: RunRow; created: boolean }> {
     return this.db.transaction(async (tx) => {
+      // Lucchetto per sessione (revisione di sicurezza FASE 08): senza, N richieste parallele con clientRequestId
+      // diversi vedrebbero tutte "nessun run attivo" e ne creerebbero N. Il lucchetto si rilascia al COMMIT.
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${'agent_run:' + ctx.sessionId}))`);
       const [existing] = await tx
         .select()
         .from(agentRuns)

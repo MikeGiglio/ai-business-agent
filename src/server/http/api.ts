@@ -21,32 +21,38 @@ const STATUS_BY_CODE: Record<DomainErrorCode, number> = {
   RATE_LIMITED: 429,
 };
 
+/** Traduce un errore in stato HTTP e corpo JSON sicuri (usato anche dallo streaming SSE). */
+export function errorToResponseBody(err: unknown): { status: number; body: { error: Record<string, unknown> } } {
+  if (err instanceof HttpError) {
+    return { status: err.status, body: { error: { code: `HTTP_${err.status}`, message: err.message, ...err.extra } } };
+  }
+  if (isDomainError(err)) {
+    return { status: STATUS_BY_CODE[err.code], body: { error: err.toJSON() as Record<string, unknown> } };
+  }
+  const errorId = randomUUID();
+  logger.error('Errore non gestito in una route API', { errorId, error: err });
+  return {
+    status: 500,
+    body: { error: { code: 'INTERNAL_ERROR', message: 'Si è verificato un errore interno.', error_id: errorId } },
+  };
+}
+
 export function apiHandler<Args extends unknown[]>(fn: (...args: Args) => Promise<Response>) {
   return async (...args: Args): Promise<Response> => {
     try {
       return await fn(...args);
     } catch (err) {
-      if (err instanceof HttpError) {
-        return NextResponse.json(
-          { error: { code: `HTTP_${err.status}`, message: err.message, ...err.extra } },
-          { status: err.status },
-        );
-      }
-      if (isDomainError(err)) {
-        return NextResponse.json({ error: err.toJSON() }, { status: STATUS_BY_CODE[err.code] });
-      }
-      const errorId = randomUUID();
-      logger.error('Errore non gestito in una route API', { errorId, error: err });
-      return NextResponse.json(
-        { error: { code: 'INTERNAL_ERROR', message: 'Si è verificato un errore interno.', error_id: errorId } },
-        { status: 500 },
-      );
+      const { status, body } = errorToResponseBody(err);
+      return NextResponse.json(body, { status });
     }
   };
 }
 
 /** Legge e valida il corpo JSON della richiesta (massimo 32 KB). */
 export async function readJson(request: Request, maxBytes = 32_768): Promise<unknown> {
+  // Rifiuto anticipato se il client dichiara già un corpo troppo grande (evita di leggerlo tutto).
+  if (Number(request.headers.get('content-length') ?? 0) > maxBytes)
+    throw new HttpError(413, 'Richiesta troppo grande.');
   const text = await request.text();
   if (text.length > maxBytes) throw new HttpError(413, 'Richiesta troppo grande.');
   if (!text) return {};

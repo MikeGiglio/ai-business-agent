@@ -1,0 +1,54 @@
+Prova API web — 2026-11-30T17:53:23.873Z — server http://localhost:3210 — modello ollama/qwen3.5:4b
+NovaDesk S.r.l. è fittizia; tutti i dati sono sintetici.
+
+1) Controlli di sicurezza senza sessione
+✅ POST /api/agent/runs senza cookie: atteso 401, ottenuto 401
+
+2) Accesso con il codice demo
+✅ POST /api/demo/session: atteso 201, ottenuto 201
+
+3) Controlli di sicurezza con sessione
+✅ POST senza intestazione Origin (CSRF): atteso 403, ottenuto 403
+✅ POST da un'origine diversa (CSRF): atteso 403, ottenuto 403
+✅ Corpo non valido: atteso 400, ottenuto 400
+✅ Modello simulato vietato nella chat web: atteso 403, ottenuto 403
+✅ Conferma inesistente: atteso 404, ottenuto 404
+✅ Id non valido nel percorso: atteso 404, ottenuto 404
+
+4) Stato del sistema e modelli
+   /api/health → ok {"database":{"ok":true,"latencyMs":2},"mcp":{"ok":true,"tools":10},"providers":{"anthropic":{"configured":false,"degradedForSeconds":0,"availability":["unknown","unknown"]},"openai":{"configured":false,"degradedForSeconds":0,"availability":["unknown"]},"gemini":{"configured":false,"degradedForSeconds":0,"availability":["unknown"]},"ollama":{"configured":true,"degradedForSeconds":0,"availability":["available"]}}}
+   modelli: anthropic/claude-haiku-5-5 (non configurato), anthropic/claude-sonnet-5-5 (non configurato), openai/gpt-6-luna (non configurato), gemini/gemini-3.5-flash-lite (non configurato), gemini/gemini-3.8-flash (non configurato), ollama/qwen3.5:4b
+
+5) Domanda di sola lettura (TS-02) con streaming SSE
+   · [SSE] run_started {"type":"run_started","runId":"b8e50df8-0afb-4ca3-a704-230cc9dfe915","conversationId":"76725720-2cd4-403b-ac3a-2ecae811b1b6","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 2687 in / 44 out (15107 ms)
+   · [SSE] MCP → check_stock {"items":[{"sku":"MON-0001","quantity":5}]}
+   · [SSE] MCP ← check_stock: ok (462 ms)
+   · [SSE] modello: end_turn — token 2826 in / 43 out (657 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"b8e50df8-0afb-4ca3-a704-230cc9dfe915","status":"completed","stopReason":"completed","finalText":"Sì, abbiamo **40 unità disponibili** di MON-0001 (Monitor NovaView 27\" QHD IPS), quindi so
+   risposta (16989 ms): Sì, abbiamo **40 unità disponibili** di MON-0001 (Monitor NovaView 27" QHD IPS), quindi sono sufficienti anche per la richiesta di 5 unità.
+✅ Run di lettura completato: atteso completed, ottenuto completed
+✅ Primo evento SSE: atteso run_started, ottenuto run_started
+✅ Ultimo evento SSE: atteso outcome, ottenuto outcome
+
+6) Doppio invio dello stesso clientRequestId (C05)
+✅ Stesso run restituito, nessun nuovo run: atteso b8e50df8-0afb-4ca3-a704-230cc9dfe915, ottenuto b8e50df8-0afb-4ca3-a704-230cc9dfe915
+
+7) Eventi passati (ripresa dopo una connessione persa)
+✅ Tutti i passi restituiti hanno seq > 2: atteso true, ottenuto true
+
+8) Ordine con conferma umana (TS-06) via API
+   · [SSE] run_started {"type":"run_started","runId":"917d6258-25bf-4bf2-af73-dab2aa9d809c","conversationId":"76725720-2cd4-403b-ac3a-2ecae811b1b6","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 2905 in / 75 out (1162 ms)
+   · [SSE] MCP → get_customer {"customer_code":"CUS-00017"}
+   · [SSE] MCP ← get_customer: ok (61 ms)
+   · [SSE] modello: end_turn — token 3220 in / 45 out (688 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"917d6258-25bf-4bf2-af73-dab2aa9d809c","status":"completed","stopReason":"completed","finalText":"Il cliente **FERRI & BIANCHI STUDIO ASSOCIATO** (CUS-00017) è attivo. Verifico ora la dispo
+   ⚠️ Il modello non ha proposto la scrittura: esito completed — Il cliente **FERRI & BIANCHI STUDIO ASSOCIATO** (CUS-00017) è attivo. Verifico ora la disponibilità del prodotto MON-0001 per 2 unità.
+
+9) Conversazione e budget
+   run nella conversazione: completed (5513 in / 87 out, 0 $); completed (6125 in / 120 out, 0 $)
+   tool chiamati: check_stock, get_customer, check_stock
+   budget: {"runLimitUsd":0.05,"scopes":[{"scope":"global","period":"2026-11","limitUsd":10,"spentUsd":0,"reservedUsd":0},{"scope":"access_code","period":"2026-11","limitUsd":5,"spentUsd":0,"reservedUsd":0},{"scope":"session","period":"lifetime","limitUsd":2,"spentUsd":0,"reservedUsd":0}]}
+
+Controlli superati: 13/14

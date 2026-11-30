@@ -45,3 +45,11 @@ export async function verifyPassword(password: string, stored: string): Promise<
   });
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
+
+/** Confronto a tempo costante di `Authorization: Bearer <segreto>` (cron e controlli riservati). */
+export function bearerMatches(header: string | null, secret: string | undefined): boolean {
+  if (!secret) return false;
+  const given = Buffer.from(header ?? '');
+  const expected = Buffer.from(`Bearer ${secret}`);
+  return given.length === expected.length && timingSafeEqual(given, expected);
+}

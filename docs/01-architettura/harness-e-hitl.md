@@ -119,6 +119,7 @@ resumeAfterDecision(run, decisione):
    - se approva → calcola il token come **HMAC-SHA256 dell'id della conferma con il segreto del server**, salva solo il suo hash, stato `approved`. *Modifica della FASE 05:* un numero casuale non sarebbe ricalcolabile dall'harness dopo un crash; l'HMAC sì, e il modello non può calcolarlo perché non conosce il segreto;
    - se rifiuta → stato `rejected`.
 6. L'harness riprende ed esegue il tool con `_meta["it.novadesk/confirmationToken"]`.
+   *Implementazione della FASE 08:* la stessa `POST /api/confirmations/:id` registra la decisione **e** riprende il run, con streaming SSE degli eventi (ADR-020). Il browser non riceve mai il token.
 7. Il server, **dentro la transazione di scrittura**:
    1. blocca la conferma con `SELECT … FOR UPDATE`;
    2. se è `consumed` e il token coincide → **restituisce il risultato salvato** (`idempotent_replay`, nessuna seconda scrittura — C05);

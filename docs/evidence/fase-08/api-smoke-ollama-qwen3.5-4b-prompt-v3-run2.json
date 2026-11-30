@@ -1,0 +1,1218 @@
+{
+  "executed_at": "2026-11-30T17:55:12.665Z",
+  "base": "http://localhost:3210",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "checks": [
+    {
+      "check": "POST /api/agent/runs senza cookie",
+      "expected": "401",
+      "actual": "401",
+      "ok": true
+    },
+    {
+      "check": "POST /api/demo/session",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "check": "POST senza intestazione Origin (CSRF)",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "check": "POST da un'origine diversa (CSRF)",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "check": "Corpo non valido",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "check": "Modello simulato vietato nella chat web",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "check": "Conferma inesistente",
+      "expected": "404",
+      "actual": "404",
+      "ok": true
+    },
+    {
+      "check": "Id non valido nel percorso",
+      "expected": "404",
+      "actual": "404",
+      "ok": true
+    },
+    {
+      "check": "Run di lettura completato",
+      "expected": "completed",
+      "actual": "completed",
+      "ok": true
+    },
+    {
+      "check": "Primo evento SSE",
+      "expected": "run_started",
+      "actual": "run_started",
+      "ok": true
+    },
+    {
+      "check": "Ultimo evento SSE",
+      "expected": "outcome",
+      "actual": "outcome",
+      "ok": true
+    },
+    {
+      "check": "Stesso run restituito, nessun nuovo run",
+      "expected": "3de4444f-da97-478d-a27f-915b17271a07",
+      "actual": "3de4444f-da97-478d-a27f-915b17271a07",
+      "ok": true
+    },
+    {
+      "check": "Tutti i passi restituiti hanno seq > 2",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "Nuovo messaggio bloccato mentre c’è una conferma aperta",
+      "expected": "409",
+      "actual": "409",
+      "ok": true
+    },
+    {
+      "check": "Approvazione da origine esterna rifiutata",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "check": "Decisione registrata",
+      "expected": "approved",
+      "actual": "approved",
+      "ok": true
+    },
+    {
+      "check": "Token di conferma assente nella risposta",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "check": "Run completato dopo la conferma",
+      "expected": "completed",
+      "actual": "completed",
+      "ok": true
+    },
+    {
+      "check": "Doppio clic su Approva: stesso esito",
+      "expected": "approved",
+      "actual": "approved",
+      "ok": true
+    }
+  ],
+  "readEvents": [
+    {
+      "event": "run_started",
+      "data": {
+        "type": "run_started",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "conversationId": "8387cada-1f2c-46af-8c5f-5defdb119b02",
+        "provider": "ollama",
+        "model": "qwen3.5:4b"
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 1,
+          "stepKey": "discover:0:1796061305722",
+          "iteration": 0,
+          "type": "run_started",
+          "status": "completed",
+          "payload": {
+            "tools": [
+              {
+                "name": "search_products",
+                "access": "read"
+              },
+              {
+                "name": "get_product_details",
+                "access": "read"
+              },
+              {
+                "name": "check_stock",
+                "access": "read"
+              },
+              {
+                "name": "get_customer",
+                "access": "read"
+              },
+              {
+                "name": "get_order",
+                "access": "read"
+              },
+              {
+                "name": "list_orders",
+                "access": "read"
+              },
+              {
+                "name": "get_sales_summary",
+                "access": "read"
+              },
+              {
+                "name": "create_order",
+                "access": "write"
+              },
+              {
+                "name": "cancel_order",
+                "access": "write"
+              },
+              {
+                "name": "update_stock",
+                "access": "write"
+              }
+            ]
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:05.724Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 2,
+          "stepKey": "it1:model",
+          "iteration": 1,
+          "type": "model_request",
+          "status": "started",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "messages": 1,
+            "tools": 10,
+            "estimated_prompt_tokens": 3817,
+            "reserved_usd": 0
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:05.769Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 2,
+          "stepKey": "it1:model",
+          "iteration": 1,
+          "type": "model_request",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 911,
+          "at": "2026-11-30T17:55:05.769Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 3,
+          "stepKey": "it1:model:response",
+          "iteration": 1,
+          "type": "model_response",
+          "status": "completed",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "stop_reason": "tool_use",
+            "text": "",
+            "tool_calls": [
+              {
+                "type": "tool_call",
+                "id": "call_tg4epwwn",
+                "name": "check_stock",
+                "arguments": {
+                  "items": [
+                    {
+                      "quantity": 5,
+                      "sku": "MON-0001"
+                    }
+                  ]
+                }
+              }
+            ],
+            "usage": {
+              "inputTokens": 2752,
+              "outputTokens": 44,
+              "cacheReadTokens": null,
+              "cacheWriteTokens": null,
+              "source": "reported"
+            },
+            "cost_usd": 0
+          },
+          "durationMs": 911,
+          "at": "2026-11-30T17:55:06.694Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 4,
+          "stepKey": "it1:tool:call_tg4epwwn",
+          "iteration": 1,
+          "type": "tool_call",
+          "status": "started",
+          "payload": {
+            "tool": "check_stock",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 5
+                }
+              ]
+            },
+            "access": "read"
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:06.703Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 4,
+          "stepKey": "it1:tool:call_tg4epwwn",
+          "iteration": 1,
+          "type": "tool_call",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 99,
+          "at": "2026-11-30T17:55:06.703Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 5,
+          "stepKey": "it1:tool:call_tg4epwwn:result",
+          "iteration": 1,
+          "type": "tool_result",
+          "status": "completed",
+          "payload": {
+            "tool": "check_stock",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 5
+                }
+              ]
+            },
+            "outcome": "success",
+            "result": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "name": "Monitor NovaView 27\" QHD IPS",
+                  "requested": 5,
+                  "available": 40,
+                  "sufficient": true,
+                  "status": "disponibile",
+                  "reorder_level": 8
+                }
+              ],
+              "all_sufficient": true,
+              "missing_skus": []
+            }
+          },
+          "durationMs": 99,
+          "at": "2026-11-30T17:55:06.810Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 6,
+          "stepKey": "it2:model",
+          "iteration": 2,
+          "type": "model_request",
+          "status": "started",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "messages": 3,
+            "tools": 10,
+            "estimated_prompt_tokens": 3971,
+            "reserved_usd": 0
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:06.823Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 6,
+          "stepKey": "it2:model",
+          "iteration": 2,
+          "type": "model_request",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 515,
+          "at": "2026-11-30T17:55:06.823Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 7,
+          "stepKey": "it2:model:response",
+          "iteration": 2,
+          "type": "model_response",
+          "status": "completed",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "stop_reason": "end_turn",
+            "text": "Sì, abbiamo 40 unità disponibili di MON-0001, quindi sono sufficienti per le 5 unità richieste.",
+            "tool_calls": [],
+            "usage": {
+              "inputTokens": 2891,
+              "outputTokens": 29,
+              "cacheReadTokens": null,
+              "cacheWriteTokens": null,
+              "source": "reported"
+            },
+            "cost_usd": 0
+          },
+          "durationMs": 515,
+          "at": "2026-11-30T17:55:07.354Z"
+        }
+      }
+    },
+    {
+      "event": "assistant_text",
+      "data": {
+        "type": "assistant_text",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "text": "Sì, abbiamo 40 unità disponibili di MON-0001, quindi sono sufficienti per le 5 unità richieste."
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "step": {
+          "seq": 8,
+          "stepKey": "stop",
+          "iteration": 2,
+          "type": "stop",
+          "status": "completed",
+          "payload": {
+            "status": "completed",
+            "stop_reason": "completed",
+            "final_text": "Sì, abbiamo 40 unità disponibili di MON-0001, quindi sono sufficienti per le 5 unità richieste."
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:07.363Z"
+        }
+      }
+    },
+    {
+      "event": "run_finished",
+      "data": {
+        "type": "run_finished",
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "status": "completed",
+        "stopReason": "completed",
+        "finalText": "Sì, abbiamo 40 unità disponibili di MON-0001, quindi sono sufficienti per le 5 unità richieste.",
+        "iterations": 2,
+        "inputTokens": 5643,
+        "outputTokens": 73,
+        "costUsd": 0,
+        "durationMs": 1715
+      }
+    },
+    {
+      "event": "outcome",
+      "data": {
+        "runId": "3de4444f-da97-478d-a27f-915b17271a07",
+        "conversationId": "8387cada-1f2c-46af-8c5f-5defdb119b02",
+        "status": "completed",
+        "stopReason": "completed",
+        "finalText": "Sì, abbiamo 40 unità disponibili di MON-0001, quindi sono sufficienti per le 5 unità richieste.",
+        "pendingConfirmation": null,
+        "iterations": 2,
+        "inputTokens": 5643,
+        "outputTokens": 73,
+        "costUsd": 0,
+        "durationMs": 1715
+      }
+    }
+  ],
+  "writeEvents": [
+    {
+      "event": "run_started",
+      "data": {
+        "type": "run_started",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "conversationId": "8387cada-1f2c-46af-8c5f-5defdb119b02",
+        "provider": "ollama",
+        "model": "qwen3.5:4b"
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 1,
+          "stepKey": "discover:0:1796061307559",
+          "iteration": 0,
+          "type": "run_started",
+          "status": "completed",
+          "payload": {
+            "tools": [
+              {
+                "name": "search_products",
+                "access": "read"
+              },
+              {
+                "name": "get_product_details",
+                "access": "read"
+              },
+              {
+                "name": "check_stock",
+                "access": "read"
+              },
+              {
+                "name": "get_customer",
+                "access": "read"
+              },
+              {
+                "name": "get_order",
+                "access": "read"
+              },
+              {
+                "name": "list_orders",
+                "access": "read"
+              },
+              {
+                "name": "get_sales_summary",
+                "access": "read"
+              },
+              {
+                "name": "create_order",
+                "access": "write"
+              },
+              {
+                "name": "cancel_order",
+                "access": "write"
+              },
+              {
+                "name": "update_stock",
+                "access": "write"
+              }
+            ]
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:07.560Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 2,
+          "stepKey": "it1:model",
+          "iteration": 1,
+          "type": "model_request",
+          "status": "started",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "messages": 5,
+            "tools": 10,
+            "estimated_prompt_tokens": 4062,
+            "reserved_usd": 0
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:07.600Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 2,
+          "stepKey": "it1:model",
+          "iteration": 1,
+          "type": "model_request",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 1056,
+          "at": "2026-11-30T17:55:07.600Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 3,
+          "stepKey": "it1:model:response",
+          "iteration": 1,
+          "type": "model_response",
+          "status": "completed",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "stop_reason": "tool_use",
+            "text": "",
+            "tool_calls": [
+              {
+                "type": "tool_call",
+                "id": "call_myk14jmq",
+                "name": "get_customer",
+                "arguments": {
+                  "customer_code": "CUS-00017"
+                }
+              },
+              {
+                "type": "tool_call",
+                "id": "call_bwt6uxym",
+                "name": "check_stock",
+                "arguments": {
+                  "items": [
+                    {
+                      "quantity": 2,
+                      "sku": "MON-0001"
+                    }
+                  ]
+                }
+              }
+            ],
+            "usage": {
+              "inputTokens": 2956,
+              "outputTokens": 77,
+              "cacheReadTokens": null,
+              "cacheWriteTokens": null,
+              "source": "reported"
+            },
+            "cost_usd": 0
+          },
+          "durationMs": 1056,
+          "at": "2026-11-30T17:55:08.670Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 4,
+          "stepKey": "it1:tool:call_myk14jmq",
+          "iteration": 1,
+          "type": "tool_call",
+          "status": "started",
+          "payload": {
+            "tool": "get_customer",
+            "arguments": {
+              "customer_code": "CUS-00017"
+            },
+            "access": "read"
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:08.681Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 4,
+          "stepKey": "it1:tool:call_myk14jmq",
+          "iteration": 1,
+          "type": "tool_call",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 73,
+          "at": "2026-11-30T17:55:08.681Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 5,
+          "stepKey": "it1:tool:call_myk14jmq:result",
+          "iteration": 1,
+          "type": "tool_result",
+          "status": "completed",
+          "payload": {
+            "tool": "get_customer",
+            "arguments": {
+              "customer_code": "CUS-00017"
+            },
+            "outcome": "success",
+            "result": {
+              "customer": {
+                "customer_code": "CUS-00017",
+                "customer_type": "business",
+                "company_name": "Ferri & Bianchi Studio Associato",
+                "first_name": "Elena",
+                "last_name": "Ferri",
+                "email": "elena.ferri.017@example.com",
+                "city": "Salerno",
+                "province": "SA",
+                "region": "Campania",
+                "is_active": true,
+                "display_name": "Ferri & Bianchi Studio Associato"
+              },
+              "stats": {
+                "orders_count": 5,
+                "total_spent": 14324.15,
+                "last_order_at": "2026-11-12T10:38:00.000Z",
+                "open_orders": 0
+              }
+            }
+          },
+          "durationMs": 73,
+          "at": "2026-11-30T17:55:08.760Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 6,
+          "stepKey": "it2:model",
+          "iteration": 2,
+          "type": "model_request",
+          "status": "started",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "messages": 8,
+            "tools": 10,
+            "estimated_prompt_tokens": 4420,
+            "reserved_usd": 0
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:08.770Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 6,
+          "stepKey": "it2:model",
+          "iteration": 2,
+          "type": "model_request",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 680,
+          "at": "2026-11-30T17:55:08.770Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 7,
+          "stepKey": "it2:model:response",
+          "iteration": 2,
+          "type": "model_response",
+          "status": "completed",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "stop_reason": "tool_use",
+            "text": "",
+            "tool_calls": [
+              {
+                "type": "tool_call",
+                "id": "call_osi5m9pq",
+                "name": "check_stock",
+                "arguments": {
+                  "items": [
+                    {
+                      "quantity": 2,
+                      "sku": "MON-0001"
+                    }
+                  ]
+                }
+              }
+            ],
+            "usage": {
+              "inputTokens": 3271,
+              "outputTokens": 42,
+              "cacheReadTokens": null,
+              "cacheWriteTokens": null,
+              "source": "reported"
+            },
+            "cost_usd": 0
+          },
+          "durationMs": 680,
+          "at": "2026-11-30T17:55:09.465Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 8,
+          "stepKey": "it2:tool:call_osi5m9pq",
+          "iteration": 2,
+          "type": "tool_call",
+          "status": "started",
+          "payload": {
+            "tool": "check_stock",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 2
+                }
+              ]
+            },
+            "access": "read"
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:09.471Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 8,
+          "stepKey": "it2:tool:call_osi5m9pq",
+          "iteration": 2,
+          "type": "tool_call",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 25,
+          "at": "2026-11-30T17:55:09.471Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 9,
+          "stepKey": "it2:tool:call_osi5m9pq:result",
+          "iteration": 2,
+          "type": "tool_result",
+          "status": "completed",
+          "payload": {
+            "tool": "check_stock",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 2
+                }
+              ]
+            },
+            "outcome": "success",
+            "result": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "name": "Monitor NovaView 27\" QHD IPS",
+                  "requested": 2,
+                  "available": 40,
+                  "sufficient": true,
+                  "status": "disponibile",
+                  "reorder_level": 8
+                }
+              ],
+              "all_sufficient": true,
+              "missing_skus": []
+            }
+          },
+          "durationMs": 25,
+          "at": "2026-11-30T17:55:09.502Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 10,
+          "stepKey": "it3:model",
+          "iteration": 3,
+          "type": "model_request",
+          "status": "started",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "messages": 10,
+            "tools": 10,
+            "estimated_prompt_tokens": 4574,
+            "reserved_usd": 0
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:09.513Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 10,
+          "stepKey": "it3:model",
+          "iteration": 3,
+          "type": "model_request",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 1198,
+          "at": "2026-11-30T17:55:09.513Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 11,
+          "stepKey": "it3:model:response",
+          "iteration": 3,
+          "type": "model_response",
+          "status": "completed",
+          "payload": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "stop_reason": "tool_use",
+            "text": "Verifico disponibilità e cliente, tutto ok. Procedo a creare l'ordine di 2 unità per CUS-00017.",
+            "tool_calls": [
+              {
+                "type": "tool_call",
+                "id": "call_o3h4knem",
+                "name": "create_order",
+                "arguments": {
+                  "customer_code": "CUS-00017",
+                  "items": [
+                    {
+                      "quantity": 2,
+                      "sku": "MON-0001"
+                    }
+                  ]
+                }
+              }
+            ],
+            "usage": {
+              "inputTokens": 3410,
+              "outputTokens": 91,
+              "cacheReadTokens": null,
+              "cacheWriteTokens": null,
+              "source": "reported"
+            },
+            "cost_usd": 0
+          },
+          "durationMs": 1198,
+          "at": "2026-11-30T17:55:10.725Z"
+        }
+      }
+    },
+    {
+      "event": "assistant_text",
+      "data": {
+        "type": "assistant_text",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "text": "Verifico disponibilità e cliente, tutto ok. Procedo a creare l'ordine di 2 unità per CUS-00017."
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 12,
+          "stepKey": "it3:tool:call_o3h4knem:preview",
+          "iteration": 3,
+          "type": "tool_call",
+          "status": "started",
+          "payload": {
+            "tool": "create_order",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 2
+                }
+              ],
+              "customer_code": "CUS-00017"
+            },
+            "access": "write",
+            "mode": "preview"
+          },
+          "durationMs": null,
+          "at": "2026-11-30T17:55:10.735Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 12,
+          "stepKey": "it3:tool:call_o3h4knem:preview",
+          "iteration": 3,
+          "type": "tool_call",
+          "status": "completed",
+          "payload": {},
+          "durationMs": 40,
+          "at": "2026-11-30T17:55:10.735Z"
+        }
+      }
+    },
+    {
+      "event": "step",
+      "data": {
+        "type": "step",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "step": {
+          "seq": 13,
+          "stepKey": "it3:tool:call_o3h4knem:confirmation",
+          "iteration": 3,
+          "type": "confirmation_requested",
+          "status": "completed",
+          "payload": {
+            "tool": "create_order",
+            "confirmation_id": "a8e0b505-abac-4725-82e5-632cf3d202b4",
+            "preview": {
+              "title": "Nuovo ordine",
+              "customer": {
+                "customer_code": "CUS-00017",
+                "name": "Ferri & Bianchi Studio Associato"
+              },
+              "lines": [
+                {
+                  "sku": "MON-0001",
+                  "name": "Monitor NovaView 27\" QHD IPS",
+                  "quantity": 2,
+                  "unit_price": 289,
+                  "vat_rate": 22,
+                  "line_total": 578,
+                  "stock_before": 40,
+                  "stock_after": 38
+                }
+              ],
+              "totals": {
+                "subtotal": 578,
+                "vat": 127.16,
+                "total": 705.16,
+                "currency": "EUR"
+              },
+              "notes": null,
+              "warnings": []
+            },
+            "expires_at": "2026-11-30T18:05:10.763Z"
+          },
+          "durationMs": 44,
+          "at": "2026-11-30T17:55:10.782Z"
+        }
+      }
+    },
+    {
+      "event": "confirmation_required",
+      "data": {
+        "type": "confirmation_required",
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "confirmationId": "a8e0b505-abac-4725-82e5-632cf3d202b4",
+        "toolName": "create_order",
+        "preview": {
+          "title": "Nuovo ordine",
+          "customer": {
+            "customer_code": "CUS-00017",
+            "name": "Ferri & Bianchi Studio Associato"
+          },
+          "lines": [
+            {
+              "sku": "MON-0001",
+              "name": "Monitor NovaView 27\" QHD IPS",
+              "quantity": 2,
+              "unit_price": 289,
+              "vat_rate": 22,
+              "line_total": 578,
+              "stock_before": 40,
+              "stock_after": 38
+            }
+          ],
+          "totals": {
+            "subtotal": 578,
+            "vat": 127.16,
+            "total": 705.16,
+            "currency": "EUR"
+          },
+          "notes": null,
+          "warnings": []
+        },
+        "expiresAt": "2026-11-30T18:05:10.763Z"
+      }
+    },
+    {
+      "event": "outcome",
+      "data": {
+        "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+        "conversationId": "8387cada-1f2c-46af-8c5f-5defdb119b02",
+        "status": "awaiting_confirmation",
+        "stopReason": null,
+        "finalText": null,
+        "pendingConfirmation": {
+          "confirmationId": "a8e0b505-abac-4725-82e5-632cf3d202b4",
+          "toolName": "create_order",
+          "preview": {
+            "title": "Nuovo ordine",
+            "customer": {
+              "customer_code": "CUS-00017",
+              "name": "Ferri & Bianchi Studio Associato"
+            },
+            "lines": [
+              {
+                "sku": "MON-0001",
+                "name": "Monitor NovaView 27\" QHD IPS",
+                "quantity": 2,
+                "unit_price": 289,
+                "vat_rate": 22,
+                "line_total": 578,
+                "stock_before": 40,
+                "stock_after": 38
+              }
+            ],
+            "totals": {
+              "subtotal": 578,
+              "vat": 127.16,
+              "total": 705.16,
+              "currency": "EUR"
+            },
+            "notes": null,
+            "warnings": []
+          },
+          "expiresAt": "2026-11-30T18:05:10.763Z"
+        },
+        "iterations": 3,
+        "inputTokens": 9637,
+        "outputTokens": 210,
+        "costUsd": 0,
+        "durationMs": null
+      }
+    }
+  ],
+  "approved": {
+    "decision": {
+      "id": "a8e0b505-abac-4725-82e5-632cf3d202b4",
+      "status": "approved",
+      "reason": null
+    },
+    "outcome": {
+      "runId": "a4a1bfc1-08b4-4d2d-bbc1-0335ee71f2ac",
+      "conversationId": "8387cada-1f2c-46af-8c5f-5defdb119b02",
+      "status": "completed",
+      "stopReason": "completed",
+      "finalText": "Ordine creato con successo:\n- Numero ordine: ORD-2026-01001\n- Cliente: Ferri & Bianchi Studio Associato (CUS-00017)\n- Prodotto: MON-0001 (Monitor NovaView 27\" QHD IPS) - 2 unità\n- Totale: 705,16 € (578,00 € IVA inclusa 22%)",
+      "pendingConfirmation": null,
+      "iterations": 4,
+      "inputTokens": 13344,
+      "outputTokens": 307,
+      "costUsd": 0,
+      "durationMs": 5001
+    }
+  }
+}
