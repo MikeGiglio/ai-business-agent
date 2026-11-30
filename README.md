@@ -39,7 +39,7 @@ Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistent
    ```powershell
    npm run db:up
    ```
-4. Avvia l'applicazione su http://localhost:3000:
+4. Avvia l'applicazione su http://localhost:3210:
    ```powershell
    npm run dev
    ```

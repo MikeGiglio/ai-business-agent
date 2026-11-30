@@ -284,6 +284,20 @@ describe('audit solo-aggiunta', () => {
     });
     expect(await h.db.select().from(auditLogs).where(eq(auditLogs.id, old.id))).toHaveLength(0);
   });
+
+  it("consente solo l'anonimizzazione dovuta alla cancellazione dell'utente (FK ON DELETE SET NULL)", async () => {
+    const s = await createTestSession(h, { withBaseline: false });
+    const row = await one(
+      h.db.insert(auditLogs).values({ actorType: 'user', actorUserId: s.userId, action: 'test.anon' }).returning(),
+    );
+    await h.db.delete(users).where(eq(users.id, s.userId));
+    const [after] = await h.db.select().from(auditLogs).where(eq(auditLogs.id, row.id));
+    expect(after).toMatchObject({ action: 'test.anon', actorUserId: null });
+    // Una modifica che cambia anche altri campi resta vietata.
+    expect(await pgErrorCode(h.db.update(auditLogs).set({ action: 'manomesso' }).where(eq(auditLogs.id, row.id)))).toBe(
+      '42501',
+    );
+  });
 });
 
 describe('ripristino della demo', () => {
