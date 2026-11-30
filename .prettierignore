@@ -1,0 +1,7 @@
+node_modules
+.next
+spikes
+drizzle
+coverage
+package-lock.json
+docs/**/*.md

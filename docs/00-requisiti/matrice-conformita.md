@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 01 — 30/11/2026**
+Ultimo aggiornamento: **FASE 02 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -29,7 +29,7 @@ Ultimo aggiornamento: **FASE 01 — 30/11/2026**
 | R17 | D2 Sequenza UML del ciclo | Mermaid `sequenceDiagram` (scenario 6) | Confronto con log reale | `docs/diagrams/sequenza-ciclo.mmd` | 🔧 bozza |
 | R18 | D2 Schema ER | Mermaid `erDiagram` allineato alle migrazioni | Controllo FASE 14 | `docs/diagrams/er.mmd` | ⏳ FASE 03 (generato dallo schema reale) |
 | R19 | D3 Documentazione tool | Generata dal registro tool | Snapshot test | `tool-mcp.md`, pagina MCP Tools | 🔧 specifica |
-| R20 | D4 Git + README | GitHub (privato) | Installazione pulita FASE 14 | README | 🔧 Git locale avviato |
+| R20 | D4 Git + README | GitHub (privato) | Installazione pulita FASE 14 | README | 🔧 Git locale + README base; push in attesa dell'accesso GitHub |
 | R21 | D5 Snippet commentati | `agent-loop.ts`, `create-order.tool.ts` | — | Elaborato, `docs/didattica` | ⏳ |
 | R22 | D5 Dichiarazione AI | Registro attività + trailer `Co-Authored-By` nei commit | — | `docs/ai-usage/` | 🔧 avviato |
 | R23 | D6 ≥ 10 scenari | 15 + 3 scenari nel Test Center | Esecuzioni reali | Report test | ⏳ |
@@ -50,7 +50,7 @@ Ultimo aggiornamento: **FASE 01 — 30/11/2026**
 | C05 | Idempotenza e recupero delle esecuzioni interrotte | `client_request_id`, lease sul run, diario dei passi con chiave univoca, scrittura idempotente per `confirmation_id` con risultato salvato, stato `interrupted` + ripresa | Test: crash simulato a metà scrittura, nuova chiamata → stesso risultato, nessun duplicato | `harness-e-hitl.md` §9 | 🧪 spike D (scoperta: idempotenza prima dei controlli) |
 | C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 dati verificati |
 | C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ⏳ |
-| C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | CI | ADR-003 | ⏳ |
+| C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |
 | C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 (spike reali) |
 | C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | ⏳ |
 
@@ -79,5 +79,5 @@ Ultimo aggiornamento: **FASE 01 — 30/11/2026**
 | U19 | Provider: Haiku 5.5 principale, Sonnet 5.5 avanzato, OpenAI/Gemini/Ollama alternativi | 07 | 🔧 ID verificati |
 | U20 | Modalità locale documentata (PostgreSQL + Ollama) | 02, 13 | 🧪 Docker + Ollama verificati |
 | U21 | Rate limiting, limiti di token e iterazioni | 08 | ⏳ |
-| U22 | Nessun segreto nel repository o nel browser | 02 | 🔧 `.gitignore` |
+| U22 | Nessun segreto nel repository o nel browser | 02 | ✅ `.gitignore`, env lato server validato (Zod), gitleaks in CI |
 | U23 | Commit descrittivi, report e registro AI per fase | tutte | 🔧 |

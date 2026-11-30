@@ -1,0 +1,25 @@
+# PostgreSQL 17 per lo sviluppo locale e i test di integrazione.
+# Progetto Compose dedicato ("ai-business-agent"), porta 55432 su 127.0.0.1:
+# non interferisce con i container di altri progetti.
+# Le credenziali qui sotto valgono SOLO per il database locale usa-e-getta.
+name: ai-business-agent
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: aba-postgres
+    environment:
+      POSTGRES_USER: aba
+      POSTGRES_PASSWORD: aba_local_dev
+      POSTGRES_DB: aba
+    ports:
+      - '127.0.0.1:55432:5432'
+    volumes:
+      - aba_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aba -d aba']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  aba_pgdata: {}

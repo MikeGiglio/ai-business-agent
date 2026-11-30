@@ -25,7 +25,7 @@ Questo documento raccoglie **solo fatti verificati**, con la fonte di ciascuno. 
 | `@playwright/test` | 1.65.1 | **1.65.1** | E2E UI e screenshot |
 | `tailwindcss` | 4.3.5 | **4.3.5** | — |
 | `shadcn` (CLI) | 4.23.1 | **4.23.1** | — |
-| `eslint` | 10.16.0 | **10.16.0** | Supportato da `typescript-eslint` (`^10.0.0`) |
+| `eslint` | 10.16.0 | **9.39.5** | `eslint-plugin-react` (incluso in `eslint-config-next`) supporta solo ESLint fino alla 9 (verificato in FASE 02) |
 | `@faker-js/faker` | 10.6.0 | **10.6.0** | Dati sintetici con seme fisso |
 | `mermaid` | 12.4.0 | **12.4.0** | Diagrammi (casi d'uso solo in beta → PlantUML) |
 | `recharts` | 3.11.3 | **3.11.3** | Grafici |

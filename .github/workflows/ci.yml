@@ -1,0 +1,50 @@
+# Integrazione continua: ogni push e ogni pull request verso main devono passare questi controlli.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: aba
+          POSTGRES_PASSWORD: aba_ci
+          POSTGRES_DB: aba_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U aba -d aba_test" --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://aba:aba_ci@localhost:5432/aba_test
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Nessun framework agentico (requisito della traccia)
+        run: npm run check:deps
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Test unitari
+        run: npm test
+      - name: Test di integrazione (PostgreSQL reale)
+        run: npm run test:integration -- --passWithNoTests
+      - run: npm run build
+      - name: Scansione dei segreti
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
