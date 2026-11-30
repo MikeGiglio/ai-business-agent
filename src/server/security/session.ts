@@ -2,7 +2,7 @@ import 'server-only';
 import { cookies, headers } from 'next/headers';
 import { serverEnv } from '@/config/env';
 import { getDb } from '@/server/db/client';
-import type { SessionContext } from '@/server/services/context';
+import type { SessionContext } from '@/server/domain/context';
 import { DemoSessionService } from '@/server/services/demo-session-service';
 import { HttpError } from '@/server/http/http-error';
 import { hmacHex } from './crypto';

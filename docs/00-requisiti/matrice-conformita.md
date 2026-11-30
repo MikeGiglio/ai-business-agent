@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 05 — 30/11/2026**
+Ultimo aggiornamento: **FASE 06 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -14,13 +14,13 @@ Ultimo aggiornamento: **FASE 05 — 30/11/2026**
 | R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL 17 (Neon / Docker), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB, seed e Business Services (56 test) |
 | R03 | A2/O2 Server MCP a oggetti con schemi | `@modelcontextprotocol/server` 2.4.0, tool come classi TS, schemi Zod → JSON Schema 2020-12 | Integration `tools/list` | `tool-mcp.md`, classi UML | ✅ 16 test MCP + prova HTTP reale |
 | R04 | ≥ 4 tool, ≥ 1 di scrittura | 10 tool: 7 lettura, 3 scrittura | Test per tool | `docs/tools/README.md` (generato) | ✅ |
-| R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | 🧪 spike A |
-| R06 | H1 Max iterazioni + arresto esplicito | `StopConditionEvaluator`, 13 condizioni | Unit + scenario 14 | `harness-e-hitl.md` | ⏳ |
-| R07 | H2 Tool assenti / falliti / parametri non validi | Ajv 2020 (harness) + Zod (server) + involucro errori | Unit + scenari 10, 13 | `harness-e-hitl.md` §5 | 🔧 lato server ✅ (harness in FASE 06) |
-| R08 | H3 Conferma umana prima delle scritture | Controllo nell'harness + blocco nel server con token monouso in `_meta` | Scenari 6, 7, 15, 18 | `harness-e-hitl.md` §7 | 🔧 enforcement server ✅ (sospensione harness in FASE 06) |
-| R09 | H4 Log strutturato di ogni passo | `agent_steps`, `ai_usage_ledger`, `mcp_tool_executions` | Test: ogni run ha i passi attesi | Agent Logs | ⏳ |
-| R10 | H5 Astrazione del modello | `ModelProvider` + adattatori Anthropic, OpenAI-compatibile, Ollama, Mock | Stessi scenari su ≥ 2 provider | Classi UML | 🧪 spike F (Ollama) |
-| R11 | Ciclo scritto dallo studente, niente framework | `agent-loop.ts`; ESLint e CI bloccano le dipendenze vietate | Controllo CI | Elaborato | ⏳ |
+| R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | ✅ CLI + HTTP reale (web in FASE 09) |
+| R06 | H1 Max iterazioni + arresto esplicito | `StopConditionEvaluator`, 13 condizioni | Unit + scenario 14 | `harness-e-hitl.md`, guida 04 | ✅ 13 condizioni testate |
+| R07 | H2 Tool assenti / falliti / parametri non validi | Ajv 2020 (harness) + Zod (server) + involucro errori | Unit + scenari 10, 13 | `harness-e-hitl.md` §5 | ✅ harness + server |
+| R08 | H3 Conferma umana prima delle scritture | Controllo nell'harness + blocco nel server con token monouso in `_meta` | Scenari 6, 7, 15, 18 | `harness-e-hitl.md` §7 | ✅ sospensione + enforcement (TS-06/07/15/16) |
+| R09 | H4 Log strutturato di ogni passo | `agent_steps`, `ai_usage_ledger`, `mcp_tool_executions` | Test: ogni run ha i passi attesi | Agent Logs (UI in FASE 10) | ✅ `agent_steps` + ledger |
+| R10 | H5 Astrazione del modello | `ModelProvider` + adattatori Anthropic, OpenAI-compatibile, Ollama, Mock | Stessi scenari su ≥ 2 provider | Classi UML | 🔧 interfaccia + Mock ✅ (adattatori reali FASE 07) |
+| R11 | Ciclo scritto dallo studente, niente framework | `agent-loop.ts`; ESLint e CI bloccano le dipendenze vietate | Controllo CI | Elaborato, guida 04 | ✅ |
 | R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🧪 spike F |
 | R13 | Niente dati reali | Seme fisso, email solo `@example.com/.org`, nome impresa verificato | CHECK SQL + test | `database.md` | ✅ vincolo email nel DB + test |
 | R14 | D1 Contesto e motivazioni | — | — | Elaborato | ⏳ |
@@ -44,10 +44,10 @@ Ultimo aggiornamento: **FASE 05 — 30/11/2026**
 | ID | Correzione | Soluzione progettata | Verifica | Doc | Stato |
 |---|---|---|---|---|---|
 | C01 | Storico consumi AI indipendente da cancellazione/scadenza/reset delle sessioni | `ai_usage_ledger` solo-aggiunta **senza FK a cascata** verso sessioni e run; contatori di budget globali e per codice d'accesso fuori dalla sessione | Test: cancello sessione → il ledger resta invariato | `database.md` §6 | ✅ test integrazione |
-| C02 | Prenotazione atomica del budget | `budget_counters` + `budget_reservations`, `UPDATE … WHERE spent+reserved+x <= limit` in transazione su tutti gli ambiti | Test concorrente (10 richieste) | `harness-e-hitl.md` §8 | 🧪 spike E |
+| C02 | Prenotazione atomica del budget | `budget_counters` + `budget_reservations`, `UPDATE … WHERE spent+reserved+x <= limit` in transazione su tutti gli ambiti | Test concorrente (10 richieste) | `harness-e-hitl.md` §8 | ✅ BudgetGuard + test budget_exceeded |
 | C03 | Nessun riferimento tra sessioni diverse | `session_id` in ogni tabella di sessione + **FK composte** `(session_id, x_id)` | Test: insert incrociato → errore 23503 | `database.md` §4 | ✅ 3 test integrazione |
 | C04 | Conferma invalidata se cambiano i dati dell'anteprima | `preview_fingerprint` dai valori e dalle `version` delle righe; ricalcolo all'approvazione e dentro la transazione di scrittura | Test: modifico lo stock dopo l'anteprima → `CONFIRMATION_STALE` | `harness-e-hitl.md` §7.3 | ✅ 2 test (approvazione ed esecuzione) |
-| C05 | Idempotenza e recupero delle esecuzioni interrotte | `client_request_id`, lease sul run, diario dei passi con chiave univoca, scrittura idempotente per `confirmation_id` con risultato salvato, stato `interrupted` + ripresa | Test: crash simulato a metà scrittura, nuova chiamata → stesso risultato, nessun duplicato | `harness-e-hitl.md` §9 | 🔧 ordini e conferme ✅ (run, lease e passi in FASE 06) |
+| C05 | Idempotenza e recupero delle esecuzioni interrotte | `client_request_id`, lease sul run, diario dei passi con chiave univoca, scrittura idempotente per `confirmation_id` con risultato salvato, stato `interrupted` + ripresa | Test: crash simulato a metà scrittura, nuova chiamata → stesso risultato, nessun duplicato | `harness-e-hitl.md` §9 | ✅ test crash e concorrenza |
 | C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 tabella `ai_models` + seed verificato |
 | C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ⏳ |
 | C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |

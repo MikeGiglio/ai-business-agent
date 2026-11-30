@@ -1,0 +1,23 @@
+[
+  {
+    "toolCalls": [{ "name": "check_stock", "arguments": { "items": [{ "sku": "MON-0001", "quantity": 5 }] } }],
+    "usage": { "input": 0, "output": 0 }
+  },
+  {
+    "toolCalls": [{ "name": "get_customer", "arguments": { "customer_code": "CUS-00017" } }],
+    "usage": { "input": 0, "output": 0 }
+  },
+  {
+    "toolCalls": [
+      {
+        "name": "create_order",
+        "arguments": { "customer_code": "CUS-00017", "items": [{ "sku": "MON-0001", "quantity": 5 }] }
+      }
+    ],
+    "usage": { "input": 0, "output": 0 }
+  },
+  {
+    "text": "[SIMULATO] Ho verificato la disponibilità (40 pezzi) e, dopo la tua conferma, ho creato l'ordine per Ferri & Bianchi Studio Associato.",
+    "usage": { "input": 0, "output": 0 }
+  }
+]

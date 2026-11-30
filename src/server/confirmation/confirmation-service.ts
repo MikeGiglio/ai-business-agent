@@ -12,7 +12,7 @@ import { and, eq, inArray, lt } from 'drizzle-orm';
 import type { Database, DbOrTx } from '@/server/db/connection';
 import { pendingConfirmations } from '@/server/db/schema';
 import { AuditService } from '@/server/services/audit-service';
-import type { Actor, SessionContext } from '@/server/services/context';
+import type { Actor, SessionContext } from '@/server/domain/context';
 import { DomainError } from '@/server/services/errors';
 import { WRITE_OPERATIONS, isWriteTool } from '@/server/services/write-operations';
 import { argumentsHash, confirmationToken, previewFingerprint, tokenHash } from './hashing';

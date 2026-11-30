@@ -11,7 +11,7 @@ import type { z } from 'zod';
 import type { Database } from '@/server/db/connection';
 import type { ConfirmationService } from '@/server/confirmation/confirmation-service';
 import type { McpScope } from '@/server/security/mcp-token';
-import type { SessionContext } from '@/server/services/context';
+import type { SessionContext } from '@/server/domain/context';
 import type { WriteOperation } from '@/server/services/write-operations';
 
 /** Chiavi `_meta` riservate al nostro harness (mai scritte dal modello). */

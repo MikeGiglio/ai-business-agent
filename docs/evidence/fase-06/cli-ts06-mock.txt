@@ -1,0 +1,52 @@
+
+AI Business Agent — CLI · modello: Mock (SIMULATO) · server MCP: http://localhost:3210/api/mcp
+NovaDesk S.r.l. è un'impresa fittizia; i dati sono sintetici. Scrivi /esci per uscire.
+
+Tu: Verifica se abbiamo 5 monitor MON-0001 e crea un ordine per il cliente CUS-00017
+  · modello: tool_use — token 0 in / 0 out, costo stimato 0 $ (0 ms)
+  · MCP → check_stock {"items":[{"sku":"MON-0001","quantity":5}]}
+  · MCP ← check_stock: ok (55 ms)
+  · modello: tool_use — token 0 in / 0 out, costo stimato 0 $ (0 ms)
+  · MCP → get_customer {"customer_code":"CUS-00017"}
+  · MCP ← get_customer: ok (20 ms)
+  · modello: tool_use — token 0 in / 0 out, costo stimato 0 $ (0 ms)
+  · MCP → create_order (anteprima) {"items":[{"sku":"MON-0001","quantity":5}],"customer_code":"CUS-00017"}
+
+⚠️  Conferma richiesta per create_order. Anteprima calcolata dal server:
+{
+  "title": "Nuovo ordine",
+  "customer": {
+    "customer_code": "CUS-00017",
+    "name": "Ferri & Bianchi Studio Associato"
+  },
+  "lines": [
+    {
+      "sku": "MON-0001",
+      "name": "Monitor NovaView 27\" QHD IPS",
+      "quantity": 5,
+      "unit_price": 289,
+      "vat_rate": 22,
+      "line_total": 1445,
+      "stock_before": 40,
+      "stock_after": 35
+    }
+  ],
+  "totals": {
+    "subtotal": 1445,
+    "vat": 317.9,
+    "total": 1762.9,
+    "currency": "EUR"
+  },
+  "notes": null,
+  "warnings": []
+}
+Confermi questa operazione? (s/N) s
+  · decisione registrata: approved
+  · MCP → create_order {"items":[{"sku":"MON-0001","quantity":5}],"customer_code":"CUS-00017"}
+  · MCP ← create_order: ok (64 ms)
+  · modello: end_turn — token 0 in / 0 out, costo stimato 0 $ (0 ms)
+
+Assistente: [SIMULATO] Ho verificato la disponibilità (40 pezzi) e, dopo la tua conferma, ho creato l'ordine per Ferri & Bianchi Studio Associato.
+  [stato: completed · arresto: completed · iterazioni: 4 · token: 0 in / 0 out · costo stimato: 0.000000 $]
+
+Tu: /esci

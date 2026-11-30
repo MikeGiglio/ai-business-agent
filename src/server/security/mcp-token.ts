@@ -7,7 +7,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { SignJWT, jwtVerify } from 'jose';
-import type { SessionContext } from '@/server/services/context';
+import type { SessionContext } from '@/server/domain/context';
 
 export const MCP_AUDIENCE = 'novadesk-mcp';
 export const MCP_ISSUER = 'ai-business-agent';

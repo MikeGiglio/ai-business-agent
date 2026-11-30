@@ -32,7 +32,8 @@
     "docs:er": "tsx scripts/export-er.ts",
     "admin:hash": "tsx scripts/admin-hash.ts",
     "docs:tools": "tsx scripts/export-tools-doc.ts",
-    "mcp:smoke": "tsx scripts/mcp-smoke.ts"
+    "mcp:smoke": "tsx scripts/mcp-smoke.ts",
+    "agent": "tsx scripts/agent-cli.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "2.4.0",
