@@ -1,5 +1,6 @@
 /** Scrittura del registro di audit (tabella solo-aggiunta). I metadati non devono contenere segreti. */
-import type { DbOrTx } from '@/server/db/connection';
+import { sql } from 'drizzle-orm';
+import type { Database, DbOrTx } from '@/server/db/connection';
 import { auditLogs } from '@/server/db/schema';
 import type { Actor } from './context';
 
@@ -29,6 +30,19 @@ export class AuditService {
       metadata: entry.metadata ?? {},
       ipHash: entry.ipHash ?? null,
       requestId: entry.requestId ?? null,
+    });
+  }
+
+  /**
+   * Conservazione dell'audit: elimina SOLO le righe più vecchie di 90 giorni (job del cron).
+   * Il trigger del database consente l'eliminazione solo se la transazione imposta `aba.allow_audit_purge = on`;
+   * `set_config(..., true)` vale solo dentro questa transazione, quindi nessun altro codice ne beneficia.
+   */
+  static async purgeExpired(db: Database): Promise<number> {
+    return db.transaction(async (tx) => {
+      await tx.execute(sql`SELECT set_config('aba.allow_audit_purge', 'on', true)`);
+      const res = await tx.execute(sql`DELETE FROM audit_logs WHERE occurred_at < now() - interval '90 days'`);
+      return res.rowCount ?? 0;
     });
   }
 }

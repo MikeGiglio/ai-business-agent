@@ -1,0 +1,406 @@
+{
+  "format": "ai-business-agent/run-export@1",
+  "exported_at": "2026-11-30T20:22:09.987Z",
+  "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+  "run": {
+    "id": "072126f9-e385-4c4b-8473-ebb7253fb861",
+    "conversationId": "af3c472e-2f82-414c-bfdd-590972e2399a",
+    "title": "Quali prodotti sono sotto il punto di riordino?",
+    "trigger": "chat",
+    "provider": "ollama",
+    "modelId": "qwen3.5:4b",
+    "promptVersion": "v3",
+    "status": "completed",
+    "stopReason": "completed",
+    "iterations": 2,
+    "inputTokens": 5689,
+    "outputTokens": 170,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "usageCompleteness": "complete",
+    "writesProposed": 0,
+    "limits": {
+      "agent": {
+        "leaseSeconds": 60,
+        "runTimeoutMs": 240000,
+        "maxTokensPerRun": 60000,
+        "maxWritesPerRun": 3,
+        "maxIterationsCap": 15,
+        "maxIdenticalCalls": 3,
+        "toolCallTimeoutMs": 15000,
+        "modelCallTimeoutMs": 60000,
+        "maxUserMessageChars": 2000,
+        "maxIterationsDefault": 8,
+        "confirmationTtlSeconds": 600,
+        "maxConsecutiveToolErrors": 3
+      },
+      "budget": {
+        "runUsd": 0.05,
+        "sessionUsd": 2,
+        "globalMonthlyUsd": 10,
+        "accessCodeMonthlyUsd": 5,
+        "reservationTtlSeconds": 300
+      }
+    },
+    "startedAt": "2026-11-30T20:20:28.878Z",
+    "finishedAt": "2026-11-30T20:20:44.733Z",
+    "durationMs": 15855,
+    "errorCode": null
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "stepKey": "discover:0:1796070028935",
+      "iteration": 0,
+      "type": "run_started",
+      "status": "completed",
+      "durationMs": null,
+      "at": "2026-11-30T20:20:28.937Z",
+      "completedAt": "2026-11-30T20:20:28.935Z",
+      "payload": {
+        "tools": [
+          {
+            "name": "search_products",
+            "access": "read"
+          },
+          {
+            "name": "get_product_details",
+            "access": "read"
+          },
+          {
+            "name": "check_stock",
+            "access": "read"
+          },
+          {
+            "name": "get_customer",
+            "access": "read"
+          },
+          {
+            "name": "get_order",
+            "access": "read"
+          },
+          {
+            "name": "list_orders",
+            "access": "read"
+          },
+          {
+            "name": "get_sales_summary",
+            "access": "read"
+          },
+          {
+            "name": "create_order",
+            "access": "write"
+          },
+          {
+            "name": "cancel_order",
+            "access": "write"
+          },
+          {
+            "name": "update_stock",
+            "access": "write"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "stepKey": "it1:model",
+      "iteration": 1,
+      "type": "model_request",
+      "status": "completed",
+      "durationMs": 13863,
+      "at": "2026-11-30T20:20:28.983Z",
+      "completedAt": "2026-11-30T20:20:42.864Z",
+      "payload": {
+        "model": "qwen3.5:4b",
+        "tools": 10,
+        "messages": 1,
+        "provider": "ollama",
+        "reserved_usd": 0,
+        "estimated_prompt_tokens": 3819
+      }
+    },
+    {
+      "seq": 3,
+      "stepKey": "it1:model:response",
+      "iteration": 1,
+      "type": "model_response",
+      "status": "completed",
+      "durationMs": 13863,
+      "at": "2026-11-30T20:20:42.871Z",
+      "completedAt": "2026-11-30T20:20:42.870Z",
+      "payload": {
+        "text": "",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "source": "reported",
+          "inputTokens": 2750,
+          "outputTokens": 41,
+          "cacheReadTokens": null,
+          "cacheWriteTokens": null
+        },
+        "cost_usd": 0,
+        "provider": "ollama",
+        "tool_calls": [
+          {
+            "id": "call_5cw5r1f4",
+            "name": "check_stock",
+            "type": "tool_call",
+            "arguments": {
+              "limit": 50,
+              "filter": "low_stock"
+            }
+          }
+        ],
+        "stop_reason": "tool_use"
+      }
+    },
+    {
+      "seq": 4,
+      "stepKey": "it1:tool:call_5cw5r1f4",
+      "iteration": 1,
+      "type": "tool_call",
+      "status": "completed",
+      "durationMs": 71,
+      "at": "2026-11-30T20:20:42.885Z",
+      "completedAt": "2026-11-30T20:20:42.958Z",
+      "payload": {
+        "tool": "check_stock",
+        "access": "read",
+        "arguments": {
+          "limit": 50,
+          "filter": "low_stock"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "stepKey": "it1:tool:call_5cw5r1f4:result",
+      "iteration": 1,
+      "type": "tool_result",
+      "status": "completed",
+      "durationMs": 71,
+      "at": "2026-11-30T20:20:42.961Z",
+      "completedAt": "2026-11-30T20:20:42.961Z",
+      "payload": {
+        "tool": "check_stock",
+        "result": {
+          "items": [
+            {
+              "sku": "AUD-0004",
+              "name": "Speakerphone Silvent Meet",
+              "status": "limitato",
+              "available": 2,
+              "reorder_level": 6
+            },
+            {
+              "sku": "DOC-0002",
+              "name": "Docking Linkora Dual 4K",
+              "status": "limitato",
+              "available": 3,
+              "reorder_level": 5
+            },
+            {
+              "sku": "KBD-0005",
+              "name": "Kit Keyra tastiera + mouse wireless",
+              "status": "limitato",
+              "available": 4,
+              "reorder_level": 10
+            }
+          ],
+          "missing_skus": []
+        },
+        "outcome": "success",
+        "arguments": {
+          "limit": 50,
+          "filter": "low_stock"
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "stepKey": "it2:model",
+      "iteration": 2,
+      "type": "model_request",
+      "status": "completed",
+      "durationMs": 1742,
+      "at": "2026-11-30T20:20:42.970Z",
+      "completedAt": "2026-11-30T20:20:44.724Z",
+      "payload": {
+        "model": "qwen3.5:4b",
+        "tools": 10,
+        "messages": 3,
+        "provider": "ollama",
+        "reserved_usd": 0,
+        "estimated_prompt_tokens": 4023
+      }
+    },
+    {
+      "seq": 7,
+      "stepKey": "it2:model:response",
+      "iteration": 2,
+      "type": "model_response",
+      "status": "completed",
+      "durationMs": 1742,
+      "at": "2026-11-30T20:20:44.727Z",
+      "completedAt": "2026-11-30T20:20:44.726Z",
+      "payload": {
+        "text": "Ecco i prodotti che sono attualmente sotto il punto di riordino (giacenza inferiore al livello minimo consigliato):\n\n*   **AUD-0004** – Speakerphone Silvent Meet: 2 unità disponibili (livello riordino: 6)\n*   **DOC-0002** – Docking Linkora Dual 4K: 3 unità disponibili (livello riordino: 5)\n*   **KBD-0005** – Kit Keyra tastiera + mouse wireless: 4 unità disponibili (livello riordino: 10)",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "source": "reported",
+          "inputTokens": 2939,
+          "outputTokens": 129,
+          "cacheReadTokens": null,
+          "cacheWriteTokens": null
+        },
+        "cost_usd": 0,
+        "provider": "ollama",
+        "tool_calls": [],
+        "stop_reason": "end_turn"
+      }
+    },
+    {
+      "seq": 8,
+      "stepKey": "stop",
+      "iteration": 2,
+      "type": "stop",
+      "status": "completed",
+      "durationMs": null,
+      "at": "2026-11-30T20:20:44.737Z",
+      "completedAt": "2026-11-30T20:20:44.736Z",
+      "payload": {
+        "status": "completed",
+        "final_text": "Ecco i prodotti che sono attualmente sotto il punto di riordino (giacenza inferiore al livello minimo consigliato):\n\n*   **AUD-0004** – Speakerphone Silvent Meet: 2 unità disponibili (livello riordino: 6)\n*   **DOC-0002** – Docking Linkora Dual 4K: 3 unità disponibili (livello riordino: 5)\n*   **KBD-0005** – Kit Keyra tastiera + mouse wireless: 4 unità disponibili (livello riordino: 10)",
+        "stop_reason": "completed"
+      }
+    }
+  ],
+  "toolCalls": [
+    {
+      "id": "a5a7cb36-ee48-4cde-a260-7054c43709fc",
+      "at": "2026-11-30T20:20:42.949Z",
+      "correlationId": "072126f9-e385-4c4b-8473-ebb7253fb861:it1:tool:call_5cw5r1f4",
+      "tool": "check_stock",
+      "access": "read",
+      "mode": "execute",
+      "arguments": {
+        "limit": 50,
+        "filter": "low_stock"
+      },
+      "argumentsHash": "b38a72f5d32fb70a26ebf99f90b8aef781fcf9d7fbde6c77bd38596d0abe524f",
+      "outcome": "success",
+      "errorCode": null,
+      "confirmationId": null,
+      "durationMs": 6
+    }
+  ],
+  "usage": [
+    {
+      "at": "2026-11-30T20:20:42.854Z",
+      "stepKey": "it1:model",
+      "provider": "ollama",
+      "modelId": "qwen3.5:4b",
+      "callStatus": "success",
+      "inputTokens": 2750,
+      "outputTokens": 41,
+      "cacheReadTokens": null,
+      "usageSource": "reported",
+      "estimatedCostUsd": 0,
+      "latencyMs": 13863
+    },
+    {
+      "at": "2026-11-30T20:20:44.715Z",
+      "stepKey": "it2:model",
+      "provider": "ollama",
+      "modelId": "qwen3.5:4b",
+      "callStatus": "success",
+      "inputTokens": 2939,
+      "outputTokens": 129,
+      "cacheReadTokens": null,
+      "usageSource": "reported",
+      "estimatedCostUsd": 0,
+      "latencyMs": 1742
+    }
+  ],
+  "confirmations": [],
+  "transcript": [
+    {
+      "seq": 1,
+      "role": "user",
+      "runId": "072126f9-e385-4c4b-8473-ebb7253fb861",
+      "content": [
+        {
+          "text": "Quali prodotti sono sotto il punto di riordino?",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "role": "assistant",
+      "runId": "072126f9-e385-4c4b-8473-ebb7253fb861",
+      "content": [
+        {
+          "id": "call_5cw5r1f4",
+          "name": "check_stock",
+          "type": "tool_call",
+          "arguments": {
+            "limit": 50,
+            "filter": "low_stock"
+          }
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "role": "tool",
+      "runId": "072126f9-e385-4c4b-8473-ebb7253fb861",
+      "content": [
+        {
+          "ok": true,
+          "data": {
+            "items": [
+              {
+                "sku": "AUD-0004",
+                "name": "Speakerphone Silvent Meet",
+                "status": "limitato",
+                "available": 2,
+                "reorder_level": 6
+              },
+              {
+                "sku": "DOC-0002",
+                "name": "Docking Linkora Dual 4K",
+                "status": "limitato",
+                "available": 3,
+                "reorder_level": 5
+              },
+              {
+                "sku": "KBD-0005",
+                "name": "Kit Keyra tastiera + mouse wireless",
+                "status": "limitato",
+                "available": 4,
+                "reorder_level": 10
+              }
+            ],
+            "missing_skus": []
+          },
+          "name": "check_stock",
+          "type": "tool_result",
+          "callId": "call_5cw5r1f4"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "role": "assistant",
+      "runId": "072126f9-e385-4c4b-8473-ebb7253fb861",
+      "content": [
+        {
+          "text": "Ecco i prodotti che sono attualmente sotto il punto di riordino (giacenza inferiore al livello minimo consigliato):\n\n*   **AUD-0004** – Speakerphone Silvent Meet: 2 unità disponibili (livello riordino: 6)\n*   **DOC-0002** – Docking Linkora Dual 4K: 3 unità disponibili (livello riordino: 5)\n*   **KBD-0005** – Kit Keyra tastiera + mouse wireless: 4 unità disponibili (livello riordino: 10)",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

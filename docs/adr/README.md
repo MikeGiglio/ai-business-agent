@@ -120,3 +120,19 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 **Scartate:** una libreria di grafici (bastano poche righe di SVG secondo le regole); componenti "sidebar" già pronti (troppo vincolanti per lo stile scelto).
 
 **Conseguenze:** la stessa regola di sicurezza (nessuna scrittura senza anteprima e conferma) vale per l'utente e per l'agente; l'interfaccia resta coerente e accessibile (tema chiaro/scuro, tastiera, contrasto).
+
+### ADR-022 — Log: tre registri collegati, esportazione, costi reali separati
+**Decisione:**
+- i log restano **tre registri distinti**, ognuno scritto da chi conosce il fatto:
+  - `agent_steps`, dall'harness;
+  - `mcp_tool_executions`, dal server MCP, così vale anche per client esterni;
+  - `ai_usage_ledger`, dal controllo del budget.
+
+  Li collega il `correlationId`; un servizio in sola lettura (`LogService`) li unisce per la UI e per l'esportazione;
+- **esportazione JSON** versionata (`run-export@1`) dalla UI e da riga di comando: le evidenze dell'elaborato vengono dai dati, non da trascrizioni (C09);
+- costo **stimato** (calcolato) e costo **reale** (letto dalla console e registrato dall'admin) restano separati e confrontati;
+- audit in sola aggiunta con conservazione di 90 giorni eseguita dal cron con un'autorizzazione valida solo nella sua transazione.
+
+**Scartate:** un servizio esterno di logging/osservabilità (costi, dati fuori dal progetto, account in più per il docente).
+
+**Conseguenze:** ogni esecuzione si può ricostruire e dimostrare; nessun dato di costo si perde con le sessioni.

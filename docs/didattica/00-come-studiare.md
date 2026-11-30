@@ -21,7 +21,8 @@ Questa cartella ti serve per **capire, verificare e spiegare con parole tue** og
 | 6 | `05-provider.md`: come si cambia modello senza toccare il ciclo | FASE 07–08 ✅ |
 | 7 | `06-conferme-e-sicurezza.md`: human-in-the-loop via API, streaming, protezioni | FASE 08 ✅ |
 | 8 | `07-interfaccia.md`: come è costruita l'interfaccia e come parla con l'agente | FASE 09 ✅ |
-| 9 | `08-test.md`: come si leggono gli esiti degli scenari | FASE 11 |
+| 9 | `08-log-e-monitoraggio.md`: i tre registri, il correlationId, costi stimati e reali | FASE 10 ✅ |
+| 10 | `09-test.md`: come si leggono gli esiti degli scenari | FASE 11 |
 
 ## Concetti di base in 5 minuti
 

@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 09 — 30/11/2026**
+Ultimo aggiornamento: **FASE 10 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -18,7 +18,7 @@ Ultimo aggiornamento: **FASE 09 — 30/11/2026**
 | R06 | H1 Max iterazioni + arresto esplicito | `StopConditionEvaluator`, 13 condizioni | Unit + scenario 14 | `harness-e-hitl.md`, guida 04 | ✅ 13 condizioni testate |
 | R07 | H2 Tool assenti / falliti / parametri non validi | Ajv 2020 (harness) + Zod (server) + involucro errori | Unit + scenari 10, 13 | `harness-e-hitl.md` §5 | ✅ harness + server |
 | R08 | H3 Conferma umana prima delle scritture | Controllo nell'harness + blocco nel server con token monouso in `_meta` | Scenari 6, 7, 15, 18 | `harness-e-hitl.md` §7 | ✅ sospensione + enforcement (TS-06/07/15/16) + API `POST /api/confirmations/:id` (cookie, Origin, idempotente, token mai al browser) |
-| R09 | H4 Log strutturato di ogni passo | `agent_steps`, `ai_usage_ledger`, `mcp_tool_executions` | Test: ogni run ha i passi attesi | Agent Logs (UI in FASE 10) | ✅ `agent_steps` + ledger |
+| R09 | H4 Log strutturato di ogni passo | `agent_steps`, `ai_usage_ledger`, `mcp_tool_executions` | Test: ogni run ha i passi attesi | Log dell'agente, guida 08 | ✅ tre registri collegati dal correlationId; dettaglio di ogni run (passi, chiamate MCP, consumi, conferme, limiti); 7 test del servizio dei log |
 | R10 | H5 Astrazione del modello | `ModelProvider` + adattatori Anthropic, OpenAI-compatibile, Ollama, Mock | Stessi scenari su ≥ 2 provider | Classi UML | 🔧 4 adattatori ✅; prova reale Ollama ✅; Anthropic in attesa della chiave |
 | R11 | Ciclo scritto dallo studente, niente framework | `agent-loop.ts`; ESLint e CI bloccano le dipendenze vietate | Controllo CI | Elaborato, guida 04 | ✅ |
 | R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🔧 Ollama reale ✅ (TS-02, TS-06, CLI e API web); Gemini in attesa della chiave |
@@ -34,9 +34,9 @@ Ultimo aggiornamento: **FASE 09 — 30/11/2026**
 | R22 | D5 Dichiarazione AI | Registro attività + trailer `Co-Authored-By` nei commit | — | `docs/ai-usage/` | 🔧 avviato |
 | R23 | D6 ≥ 10 scenari | 15 + 3 scenari nel Test Center | Esecuzioni reali | Report test | ⏳ |
 | R24 | D6 Anomalie | Scenari 7, 11, 12, 13 | idem | idem | ⏳ |
-| R25 | D6 Log + screenshot | Export JSON + Playwright | — | `docs/evidence/` | ⏳ |
+| R25 | D6 Log + screenshot | Export JSON + Playwright | — | `docs/evidence/` | 🔧 esportazione JSON dalla UI e da `npm run logs:export` (6 run reali in `docs/evidence/fase-10/`); screenshot in `docs/evidence/fase-09/`; Playwright in FASE 11 |
 | R26 | D7 Errori dell'agente | Fallimenti dai test ripetuti | — | Elaborato | ⏳ |
-| R27 | D7 Costi per scenario | `ai_usage_ledger` + listino in `ai_models` | — | Elaborato | ⏳ |
+| R27 | D7 Costi per scenario | `ai_usage_ledger` + listino in `ai_models` | — | Elaborato | 🔧 consumi per sessione e per mese, per modello e per giorno; confronto stimato/reale (`ai_cost_reconciliations`); tabelle per scenario in FASE 11 |
 | R28 | D7 Benefici | Tempi manuale vs agente | Prova cronometrata | Elaborato | ⏳ |
 
 ## B. Correzioni architetturali obbligatorie richieste dallo studente (C)
@@ -49,7 +49,7 @@ Ultimo aggiornamento: **FASE 09 — 30/11/2026**
 | C04 | Conferma invalidata se cambiano i dati dell'anteprima | `preview_fingerprint` dai valori e dalle `version` delle righe; ricalcolo all'approvazione e dentro la transazione di scrittura | Test: modifico lo stock dopo l'anteprima → `CONFIRMATION_STALE` | `harness-e-hitl.md` §7.3 | ✅ 2 test (approvazione ed esecuzione) |
 | C05 | Idempotenza e recupero delle esecuzioni interrotte | `client_request_id`, lease sul run, diario dei passi con chiave univoca, scrittura idempotente per `confirmation_id` con risultato salvato, stato `interrupted` + ripresa | Test: crash simulato a metà scrittura, nuova chiamata → stesso risultato, nessun duplicato | `harness-e-hitl.md` §9 | ✅ test crash e concorrenza |
 | C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 tabella `ai_models` + seed verificato |
-| C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ✅ `ProviderCircuitBreaker` (4 test), `/api/health` per componente, modello senza chiave → 409 chiaro; prova API reale senza chiavi cloud |
+| C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ✅ `ProviderCircuitBreaker` (4 test), `/api/health` per componente, modello senza chiave → 409 chiaro; prova API reale senza chiavi cloud; pagina "Stato del sistema" con controlli reali (DB, MCP via HTTP, modelli) |
 | C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |
 | C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 spike, CLI (FASE 07) e API web (FASE 08) reali; mock vietato nella chat web |
 | C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | 🔧 guide 00–06 |
@@ -71,7 +71,7 @@ Ultimo aggiornamento: **FASE 09 — 30/11/2026**
 | U11 | Finestra di conferma delle scritture | 08, 09 | ✅ finestra con anteprima del server, conto alla rovescia, Approva/Rifiuta, chat bloccata; provata dal vero (approvazione e rifiuto) |
 | U12 | Products, Inventory, Customers, Orders (creazione e annullamento manuali) | 09 | ✅ elenchi con filtri e ricerca; dettaglio ordine e cliente; nuovo ordine, annullamento e rettifica di magazzino manuali con anteprima del server e audit |
 | U13 | Pagina MCP Tools (schemi, R/W, esempi, effetti) | 09 | ✅ pagina letta dal registro dei tool del server: descrizione, R/W, effetti, schema JSON, esempio, chiamate della sessione |
-| U14 | Agent Logs | 10 | 🔧 elenco dei run con esito, modello, prompt, token, costi e durate (filtri ed esportazione in FASE 10) |
+| U14 | Agent Logs | 10 | ✅ esecuzioni con filtri, dettaglio, esportazione JSON; chiamate MCP; consumi AI; stato del sistema; audit (admin) |
 | U15 | Test Center interattivo (riesecuzione) | 11 | 🔧 scenari pianificati visibili; esecuzione ed esiti in FASE 11 (nessun risultato mostrato prima di essere eseguito) |
 | U16 | Diagrammi consultabili nella piattaforma | 09, 13 | ✅ diagrammi Mermaid disegnati dai sorgenti di docs/diagrams (casi d'uso PlantUML: SVG in FASE 13) |
 | U17 | Documentazione integrata | 09, 13 | ✅ i documenti di docs/ letti dal repository (requisiti, architettura, ADR, guide, report, registro AI), con lista consentita dei percorsi |

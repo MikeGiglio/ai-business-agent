@@ -2,7 +2,9 @@
  * Logger strutturato (una riga JSON per evento, leggibile nei log di Vercel) con OSCURAMENTO automatico
  * dei campi sensibili: token, chiavi, password, cookie e intestazioni di autorizzazione non finiscono mai nei log.
  */
-const SENSITIVE_KEY = /(token|secret|password|authorization|cookie|api[_-]?key|pepper|bearer)/i;
+// "token" al SINGOLARE è un segreto (confirmationToken, accessToken, tokenHash); "tokens" al plurale è un CONTEGGIO
+// (inputTokens, outputTokens, maxTokensPerRun) e deve restare leggibile nei log (correzione della FASE 10).
+const SENSITIVE_KEY = /(token(?!s)|secret|password|authorization|cookie|api[_-]?key|pepper|bearer)/i;
 const MAX_STRING = 2_000;
 
 export function redact(value: unknown, depth = 0): unknown {

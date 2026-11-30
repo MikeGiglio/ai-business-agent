@@ -1,4 +1,5 @@
 import 'server-only';
+import { sql } from 'drizzle-orm';
 import { configuredAiProviders, serverEnv } from '@/config/env';
 import { DEFAULT_AGENT_LIMITS } from '@/config/defaults';
 import { ConfirmationService } from '@/server/confirmation/confirmation-service';
@@ -65,4 +66,57 @@ export function agentApi(): AgentApiService {
     allowMockProvider: false,
   });
   return service;
+}
+
+/**
+ * Controllo reale del server MCP (pagina "Stato del sistema"): stesso percorso dell'harness, cioè HTTP verso
+ * APP_BASE_URL/api/mcp con un token legato alla sessione, e `tools/list`. Misura il tempo e non lancia mai.
+ */
+export async function mcpSelfCheck(ctx: Parameters<typeof issueMcpToken>[1]['session']) {
+  const env = serverEnv();
+  const started = Date.now();
+  const gateway = new McpToolGateway({
+    url: new URL('/api/mcp', env.APP_BASE_URL).toString(),
+    extraHeaders: env.VERCEL_AUTOMATION_BYPASS_SECRET
+      ? { 'x-vercel-protection-bypass': env.VERCEL_AUTOMATION_BYPASS_SECRET }
+      : {},
+    tokenProvider: () => issueMcpToken(env.MCP_TOKEN_SECRET, { session: ctx, runId: null, scopes: ['tools:read'] }),
+    timeoutMs: 8000,
+  });
+  try {
+    const tools = await gateway.discover();
+    return {
+      ok: true as const,
+      tools: tools.length,
+      writes: tools.filter((t) => t.access === 'write').length,
+      ms: Date.now() - started,
+    };
+  } catch {
+    return { ok: false as const, tools: 0, writes: 0, ms: Date.now() - started };
+  } finally {
+    await gateway.close();
+  }
+}
+
+/** Variabili dei fornitori lette dal server (mai esposte al browser): per la verifica della disponibilità. */
+export function serverProviderEnv() {
+  const env = serverEnv();
+  return {
+    ANTHROPIC_API_KEY: env.ANTHROPIC_API_KEY,
+    OPENAI_API_KEY: env.OPENAI_API_KEY,
+    GEMINI_API_KEY: env.GEMINI_API_KEY,
+    OLLAMA_HOST: env.OLLAMA_HOST,
+    OLLAMA_API_KEY: env.OLLAMA_API_KEY,
+  };
+}
+
+/** Controllo reale del database (pagina "Stato del sistema"): una query minima e il tempo di risposta. */
+export async function dbSelfCheck() {
+  const started = Date.now();
+  try {
+    await getDb().execute(sql`select 1`);
+    return { ok: true as const, ms: Date.now() - started };
+  } catch {
+    return { ok: false as const, ms: Date.now() - started };
+  }
 }

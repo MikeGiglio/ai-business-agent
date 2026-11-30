@@ -1,0 +1,404 @@
+{
+  "format": "ai-business-agent/run-export@1",
+  "exported_at": "2026-11-30T20:22:10.023Z",
+  "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+  "run": {
+    "id": "2f729418-3d76-47e2-8dad-5dbcb3b8f60d",
+    "conversationId": "1209a1f4-8294-469c-95b7-a03cd36f684d",
+    "title": "Abbiamo 5 unità disponibili di MON-0001?",
+    "trigger": "chat",
+    "provider": "ollama",
+    "modelId": "qwen3.5:4b",
+    "promptVersion": "v3",
+    "status": "completed",
+    "stopReason": "completed",
+    "iterations": 2,
+    "inputTokens": 5643,
+    "outputTokens": 97,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "usageCompleteness": "complete",
+    "writesProposed": 0,
+    "limits": {
+      "agent": {
+        "leaseSeconds": 60,
+        "runTimeoutMs": 240000,
+        "maxTokensPerRun": 60000,
+        "maxWritesPerRun": 3,
+        "maxIterationsCap": 15,
+        "maxIdenticalCalls": 3,
+        "toolCallTimeoutMs": 15000,
+        "modelCallTimeoutMs": 60000,
+        "maxUserMessageChars": 2000,
+        "maxIterationsDefault": 8,
+        "confirmationTtlSeconds": 600,
+        "maxConsecutiveToolErrors": 3
+      },
+      "budget": {
+        "runUsd": 0.05,
+        "sessionUsd": 2,
+        "globalMonthlyUsd": 10,
+        "accessCodeMonthlyUsd": 5,
+        "reservationTtlSeconds": 300
+      }
+    },
+    "startedAt": "2026-11-30T19:08:52.099Z",
+    "finishedAt": "2026-11-30T19:09:06.776Z",
+    "durationMs": 14678,
+    "errorCode": null
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "stepKey": "discover:0:1796065732294",
+      "iteration": 0,
+      "type": "run_started",
+      "status": "completed",
+      "durationMs": null,
+      "at": "2026-11-30T19:08:52.296Z",
+      "completedAt": "2026-11-30T19:08:52.294Z",
+      "payload": {
+        "tools": [
+          {
+            "name": "search_products",
+            "access": "read"
+          },
+          {
+            "name": "get_product_details",
+            "access": "read"
+          },
+          {
+            "name": "check_stock",
+            "access": "read"
+          },
+          {
+            "name": "get_customer",
+            "access": "read"
+          },
+          {
+            "name": "get_order",
+            "access": "read"
+          },
+          {
+            "name": "list_orders",
+            "access": "read"
+          },
+          {
+            "name": "get_sales_summary",
+            "access": "read"
+          },
+          {
+            "name": "create_order",
+            "access": "write"
+          },
+          {
+            "name": "cancel_order",
+            "access": "write"
+          },
+          {
+            "name": "update_stock",
+            "access": "write"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "stepKey": "it1:model",
+      "iteration": 1,
+      "type": "model_request",
+      "status": "completed",
+      "durationMs": 13594,
+      "at": "2026-11-30T19:08:52.341Z",
+      "completedAt": "2026-11-30T19:09:05.959Z",
+      "payload": {
+        "model": "qwen3.5:4b",
+        "tools": 10,
+        "messages": 1,
+        "provider": "ollama",
+        "reserved_usd": 0,
+        "estimated_prompt_tokens": 3817
+      }
+    },
+    {
+      "seq": 3,
+      "stepKey": "it1:model:response",
+      "iteration": 1,
+      "type": "model_response",
+      "status": "completed",
+      "durationMs": 13594,
+      "at": "2026-11-30T19:09:05.963Z",
+      "completedAt": "2026-11-30T19:09:05.963Z",
+      "payload": {
+        "text": "",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "source": "reported",
+          "inputTokens": 2752,
+          "outputTokens": 44,
+          "cacheReadTokens": null,
+          "cacheWriteTokens": null
+        },
+        "cost_usd": 0,
+        "provider": "ollama",
+        "tool_calls": [
+          {
+            "id": "call_pbeih0i7",
+            "name": "check_stock",
+            "type": "tool_call",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 5
+                }
+              ]
+            }
+          }
+        ],
+        "stop_reason": "tool_use"
+      }
+    },
+    {
+      "seq": 4,
+      "stepKey": "it1:tool:call_pbeih0i7",
+      "iteration": 1,
+      "type": "tool_call",
+      "status": "completed",
+      "durationMs": 73,
+      "at": "2026-11-30T19:09:05.975Z",
+      "completedAt": "2026-11-30T19:09:06.049Z",
+      "payload": {
+        "tool": "check_stock",
+        "access": "read",
+        "arguments": {
+          "items": [
+            {
+              "sku": "MON-0001",
+              "quantity": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "stepKey": "it1:tool:call_pbeih0i7:result",
+      "iteration": 1,
+      "type": "tool_result",
+      "status": "completed",
+      "durationMs": 73,
+      "at": "2026-11-30T19:09:06.052Z",
+      "completedAt": "2026-11-30T19:09:06.051Z",
+      "payload": {
+        "tool": "check_stock",
+        "result": {
+          "items": [
+            {
+              "sku": "MON-0001",
+              "name": "Monitor NovaView 27\" QHD IPS",
+              "status": "disponibile",
+              "available": 40,
+              "requested": 5,
+              "sufficient": true,
+              "reorder_level": 8
+            }
+          ],
+          "missing_skus": [],
+          "all_sufficient": true
+        },
+        "outcome": "success",
+        "arguments": {
+          "items": [
+            {
+              "sku": "MON-0001",
+              "quantity": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "stepKey": "it2:model",
+      "iteration": 2,
+      "type": "model_request",
+      "status": "completed",
+      "durationMs": 698,
+      "at": "2026-11-30T19:09:06.061Z",
+      "completedAt": "2026-11-30T19:09:06.766Z",
+      "payload": {
+        "model": "qwen3.5:4b",
+        "tools": 10,
+        "messages": 3,
+        "provider": "ollama",
+        "reserved_usd": 0,
+        "estimated_prompt_tokens": 3971
+      }
+    },
+    {
+      "seq": 7,
+      "stepKey": "it2:model:response",
+      "iteration": 2,
+      "type": "model_response",
+      "status": "completed",
+      "durationMs": 698,
+      "at": "2026-11-30T19:09:06.770Z",
+      "completedAt": "2026-11-30T19:09:06.769Z",
+      "payload": {
+        "text": "Sì, abbiamo **40 unità disponibili** di MON-0001 (Monitor NovaView 27\" QHD IPS), quindi la quantità richiesta di 5 è sufficiente. La soglia di riordino è attualmente a 8 pezzi.",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "source": "reported",
+          "inputTokens": 2891,
+          "outputTokens": 53,
+          "cacheReadTokens": null,
+          "cacheWriteTokens": null
+        },
+        "cost_usd": 0,
+        "provider": "ollama",
+        "tool_calls": [],
+        "stop_reason": "end_turn"
+      }
+    },
+    {
+      "seq": 8,
+      "stepKey": "stop",
+      "iteration": 2,
+      "type": "stop",
+      "status": "completed",
+      "durationMs": null,
+      "at": "2026-11-30T19:09:06.781Z",
+      "completedAt": "2026-11-30T19:09:06.779Z",
+      "payload": {
+        "status": "completed",
+        "final_text": "Sì, abbiamo **40 unità disponibili** di MON-0001 (Monitor NovaView 27\" QHD IPS), quindi la quantità richiesta di 5 è sufficiente. La soglia di riordino è attualmente a 8 pezzi.",
+        "stop_reason": "completed"
+      }
+    }
+  ],
+  "toolCalls": [
+    {
+      "id": "9133735b-c0ad-428d-bb94-3a6e5ddf7547",
+      "at": "2026-11-30T19:09:06.037Z",
+      "correlationId": "2f729418-3d76-47e2-8dad-5dbcb3b8f60d:it1:tool:call_pbeih0i7",
+      "tool": "check_stock",
+      "access": "read",
+      "mode": "execute",
+      "arguments": {
+        "items": [
+          {
+            "sku": "MON-0001",
+            "quantity": 5
+          }
+        ]
+      },
+      "argumentsHash": "73ef4cdeb8bdc90ba8e44db707de311060a14f354c55a102ea7b8e3bcdcecedf",
+      "outcome": "success",
+      "errorCode": null,
+      "confirmationId": null,
+      "durationMs": 4
+    }
+  ],
+  "usage": [
+    {
+      "at": "2026-11-30T19:09:05.944Z",
+      "stepKey": "it1:model",
+      "provider": "ollama",
+      "modelId": "qwen3.5:4b",
+      "callStatus": "success",
+      "inputTokens": 2752,
+      "outputTokens": 44,
+      "cacheReadTokens": null,
+      "usageSource": "reported",
+      "estimatedCostUsd": 0,
+      "latencyMs": 13594
+    },
+    {
+      "at": "2026-11-30T19:09:06.761Z",
+      "stepKey": "it2:model",
+      "provider": "ollama",
+      "modelId": "qwen3.5:4b",
+      "callStatus": "success",
+      "inputTokens": 2891,
+      "outputTokens": 53,
+      "cacheReadTokens": null,
+      "usageSource": "reported",
+      "estimatedCostUsd": 0,
+      "latencyMs": 698
+    }
+  ],
+  "confirmations": [],
+  "transcript": [
+    {
+      "seq": 1,
+      "role": "user",
+      "runId": "2f729418-3d76-47e2-8dad-5dbcb3b8f60d",
+      "content": [
+        {
+          "text": "Abbiamo 5 unità disponibili di MON-0001?",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "role": "assistant",
+      "runId": "2f729418-3d76-47e2-8dad-5dbcb3b8f60d",
+      "content": [
+        {
+          "id": "call_pbeih0i7",
+          "name": "check_stock",
+          "type": "tool_call",
+          "arguments": {
+            "items": [
+              {
+                "sku": "MON-0001",
+                "quantity": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "role": "tool",
+      "runId": "2f729418-3d76-47e2-8dad-5dbcb3b8f60d",
+      "content": [
+        {
+          "ok": true,
+          "data": {
+            "items": [
+              {
+                "sku": "MON-0001",
+                "name": "Monitor NovaView 27\" QHD IPS",
+                "status": "disponibile",
+                "available": 40,
+                "requested": 5,
+                "sufficient": true,
+                "reorder_level": 8
+              }
+            ],
+            "missing_skus": [],
+            "all_sufficient": true
+          },
+          "name": "check_stock",
+          "type": "tool_result",
+          "callId": "call_pbeih0i7"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "role": "assistant",
+      "runId": "2f729418-3d76-47e2-8dad-5dbcb3b8f60d",
+      "content": [
+        {
+          "text": "Sì, abbiamo **40 unità disponibili** di MON-0001 (Monitor NovaView 27\" QHD IPS), quindi la quantità richiesta di 5 è sufficiente. La soglia di riordino è attualmente a 8 pezzi.",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -44,6 +44,21 @@ describe('oscuramento dei log', () => {
     expect(String(out.message)).not.toContain('ABCDEFGHIJKLMNOP');
     expect(out.ok).toBe('valore normale');
   });
+
+  it('oscura i token (segreti) ma lascia leggibili i CONTEGGI di token', () => {
+    const out = redact({
+      confirmationToken: 'abc',
+      tokenHash: 'def',
+      usage: { inputTokens: 2752, outputTokens: 44 },
+      maxTokensPerRun: 60000,
+      estimated_prompt_tokens: 3817,
+    }) as Record<string, unknown>;
+    expect(out.confirmationToken).toBe('[oscurato]');
+    expect(out.tokenHash).toBe('[oscurato]');
+    expect(out.usage).toEqual({ inputTokens: 2752, outputTokens: 44 });
+    expect(out.maxTokensPerRun).toBe(60000);
+    expect(out.estimated_prompt_tokens).toBe(3817);
+  });
 });
 
 describe('calcoli monetari in centesimi', () => {

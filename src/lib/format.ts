@@ -99,3 +99,31 @@ export const RUN_STATUS: Record<string, { label: string; tone: 'neutral' | 'warn
   stopped: { label: 'Fermato', tone: 'warning' },
   failed: { label: 'Errore', tone: 'negative' },
 };
+
+/** Esiti di una chiamata a un tool MCP (registro del server, mcp_tool_executions). */
+export const MCP_OUTCOME: Record<string, { label: string; tone: 'neutral' | 'warning' | 'positive' | 'negative' }> = {
+  success: { label: 'Riuscita', tone: 'neutral' },
+  idempotent_replay: { label: 'Ripetizione (stesso esito)', tone: 'neutral' },
+  confirmation_required: { label: 'Anteprima, attende conferma', tone: 'warning' },
+  validation_error: { label: 'Parametri non validi', tone: 'negative' },
+  business_error: { label: 'Regola di business', tone: 'warning' },
+  confirmation_invalid: { label: 'Conferma non valida', tone: 'negative' },
+  confirmation_stale: { label: 'Dati cambiati', tone: 'warning' },
+  confirmation_expired: { label: 'Conferma scaduta', tone: 'warning' },
+  unauthorized: { label: 'Non autorizzata', tone: 'negative' },
+  internal_error: { label: 'Errore interno', tone: 'negative' },
+  timeout: { label: 'Tempo scaduto', tone: 'negative' },
+};
+
+export const CONFIRMATION_STATUS: Record<string, string> = {
+  pending: 'In attesa',
+  approved: 'Approvata',
+  rejected: 'Rifiutata',
+  expired: 'Scaduta',
+  invalidated: 'Non più valida',
+  consumed: 'Eseguita',
+  failed: 'Esecuzione fallita',
+};
+
+/** Numero con il nome al singolare o al plurale: «1 chiamata», «3 chiamate». */
+export const plural = (n: number, one: string, many: string) => `${formatInt(n)} ${n === 1 ? one : many}`;

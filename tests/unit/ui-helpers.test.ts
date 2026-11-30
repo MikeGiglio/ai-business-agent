@@ -8,7 +8,7 @@ import { mergeSteps } from '@/components/agent/run-timeline';
 import { hrefWith } from '@/components/app/list-controls';
 import { resolveDocLink } from '@/components/app/markdown';
 import type { StepData } from '@/lib/agent-client';
-import { DASH, formatEur, formatInt, formatMs, ORDER_STATUS, STOCK_STATUS } from '@/lib/format';
+import { DASH, formatEur, formatInt, formatMs, ORDER_STATUS, plural, STOCK_STATUS } from '@/lib/format';
 
 const step = (over: Partial<StepData>): StepData => ({
   seq: 1,
@@ -122,6 +122,9 @@ describe('filtri e formattazione', () => {
     expect(formatInt(12000)).toBe('12.000');
     expect(formatMs(850)).toBe('850 ms');
     expect(formatMs(13_600)).toBe('13,6 s');
+    expect(plural(1, 'chiamata', 'chiamate')).toBe('1 chiamata');
+    expect(plural(3, 'chiamata', 'chiamate')).toBe('3 chiamate');
+    expect(plural(0, 'chiamata', 'chiamate')).toBe('0 chiamate');
   });
 
   it('il colore va solo sugli stati che chiedono un intervento', () => {

@@ -69,8 +69,14 @@ Con `npm run dev` attivo:
   npm run agent -- --provider ollama --model qwen3.5:4b
   ```
 - prova delle API web (sessione demo, streaming, conferma umana, controlli di sicurezza):
+
   ```powershell
   npm run api:smoke
+  ```
+
+- esportazione in JSON delle ultime esecuzioni dell'agente (evidenze):
+  ```powershell
+  npm run logs:export -- --latest 5
   ```
 
 Le API dell'assistente sono descritte in [`docs/didattica/06-conferme-e-sicurezza.md`](docs/didattica/06-conferme-e-sicurezza.md). Le istruzioni complete (Neon, Vercel, Ollama) arrivano con la FASE 13.

@@ -2,7 +2,7 @@
 
 import { AlertTriangle, Cpu, Hand, Plug, RotateCcw, ShieldCheck, Square, Wrench } from 'lucide-react';
 import type { StepData } from '@/lib/agent-client';
-import { formatInt, formatMs, formatTime, formatUsd, STOP_REASON } from '@/lib/format';
+import { formatInt, formatMs, formatTime, formatUsd, plural, STOP_REASON } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 /** Unisce i passi per chiave: l'evento "completato" arriva con la stessa chiave dell'"avviato" (FASE 06). */
@@ -55,7 +55,7 @@ function describe(s: StepData): Described {
         meta:
           s.status === 'failed'
             ? `Errore del fornitore: ${String((p.error as { kind?: string })?.kind ?? 'sconosciuto')}`
-            : `${formatInt(Number(p.messages ?? 0))} messaggi · circa ${formatInt(Number(p.estimated_prompt_tokens ?? 0))} token stimati`,
+            : `${plural(Number(p.messages ?? 0), 'messaggio', 'messaggi')} · circa ${formatInt(Number(p.estimated_prompt_tokens ?? 0))} token stimati`,
         tone: s.status === 'failed' ? 'negative' : 'default',
       };
     case 'model_response': {

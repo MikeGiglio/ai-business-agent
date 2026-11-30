@@ -593,6 +593,12 @@ function RunSummary({
         <dt className="text-muted-foreground">Durata</dt>
         <dd className="text-right">{formatMs(run.durationMs)}</dd>
       </dl>
+      <a
+        href={`/log-agente/${run.runId}`}
+        className="text-[12px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+      >
+        Dettaglio completo nel log
+      </a>
     </div>
   );
 }
