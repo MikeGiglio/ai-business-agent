@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-30T15:52:39.353Z",
+  "results": [
+    {
+      "provider": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "enabled": true,
+      "status": "unknown",
+      "detail": "ANTHROPIC_API_KEY non configurata"
+    },
+    {
+      "provider": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "enabled": true,
+      "status": "unknown",
+      "detail": "ANTHROPIC_API_KEY non configurata"
+    },
+    {
+      "provider": "openai",
+      "modelId": "gpt-6-luna",
+      "enabled": true,
+      "status": "unknown",
+      "detail": "chiave openai non configurata"
+    },
+    {
+      "provider": "gemini",
+      "modelId": "gemini-3.8-flash",
+      "enabled": true,
+      "status": "unknown",
+      "detail": "chiave gemini non configurata"
+    },
+    {
+      "provider": "gemini",
+      "modelId": "gemini-3.5-flash-lite",
+      "enabled": false,
+      "status": "unknown",
+      "detail": "chiave gemini non configurata"
+    },
+    {
+      "provider": "ollama",
+      "modelId": "qwen3.5:4b",
+      "enabled": true,
+      "status": "available",
+      "detail": "installato (4.2B, Q4_K_M)"
+    },
+    {
+      "provider": "mock",
+      "modelId": "mock-scripted",
+      "enabled": false,
+      "status": "available",
+      "detail": "provider simulato per i test"
+    }
+  ]
+}

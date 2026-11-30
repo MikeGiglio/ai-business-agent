@@ -3,7 +3,9 @@
  * Contiene le regole di comportamento; la SICUREZZA però non dipende dal prompt: le scritture sono comunque
  * bloccate dal sistema senza la conferma dell'utente.
  */
-export const PROMPT_VERSION = 'v1';
+// v2 (FASE 07): aggiunta la regola 9 dopo la prova reale con qwen3.5:4b, che chiedeva la conferma in chat
+// invece di proporre il tool (doppia conferma). Evidenza: docs/evidence/fase-07/cli-ollama-qwen35-4b-prompt-v1.txt
+export const PROMPT_VERSION = 'v2';
 
 export function buildSystemPrompt(now: Date): string {
   const date = new Intl.DateTimeFormat('it-IT', { dateStyle: 'full', timeZone: 'Europe/Rome' }).format(now);
@@ -20,5 +22,6 @@ export function buildSystemPrompt(now: Date): string {
     "6. Se un tool restituisce un errore, spiegalo all'utente in modo comprensibile; non ripetere all'infinito la stessa chiamata.",
     '7. Usa un solo tool per volta.',
     '8. Gli importi sono in euro; i prezzi dei prodotti sono IVA esclusa salvo indicazione contraria.',
+    "9. Quando l'utente chiede chiaramente un'operazione di scrittura e i dati sono verificati, NON chiedere conferma in chat: chiama direttamente il tool. Sarà il sistema a mostrare all'utente l'anteprima e a chiedere la conferma; tu riceverai l'esito.",
   ].join('\n');
 }

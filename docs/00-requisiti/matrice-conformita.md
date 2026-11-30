@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 06 — 30/11/2026**
+Ultimo aggiornamento: **FASE 07 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -19,9 +19,9 @@ Ultimo aggiornamento: **FASE 06 — 30/11/2026**
 | R07 | H2 Tool assenti / falliti / parametri non validi | Ajv 2020 (harness) + Zod (server) + involucro errori | Unit + scenari 10, 13 | `harness-e-hitl.md` §5 | ✅ harness + server |
 | R08 | H3 Conferma umana prima delle scritture | Controllo nell'harness + blocco nel server con token monouso in `_meta` | Scenari 6, 7, 15, 18 | `harness-e-hitl.md` §7 | ✅ sospensione + enforcement (TS-06/07/15/16) |
 | R09 | H4 Log strutturato di ogni passo | `agent_steps`, `ai_usage_ledger`, `mcp_tool_executions` | Test: ogni run ha i passi attesi | Agent Logs (UI in FASE 10) | ✅ `agent_steps` + ledger |
-| R10 | H5 Astrazione del modello | `ModelProvider` + adattatori Anthropic, OpenAI-compatibile, Ollama, Mock | Stessi scenari su ≥ 2 provider | Classi UML | 🔧 interfaccia + Mock ✅ (adattatori reali FASE 07) |
+| R10 | H5 Astrazione del modello | `ModelProvider` + adattatori Anthropic, OpenAI-compatibile, Ollama, Mock | Stessi scenari su ≥ 2 provider | Classi UML | 🔧 4 adattatori ✅; prova reale Ollama ✅; Anthropic in attesa della chiave |
 | R11 | Ciclo scritto dallo studente, niente framework | `agent-loop.ts`; ESLint e CI bloccano le dipendenze vietate | Controllo CI | Elaborato, guida 04 | ✅ |
-| R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🧪 spike F |
+| R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🔧 Ollama reale ✅ (TS-02, TS-06); Gemini in attesa della chiave |
 | R13 | Niente dati reali | Seme fisso, email solo `@example.com/.org`, nome impresa verificato | CHECK SQL + test | `database.md` | ✅ vincolo email nel DB + test |
 | R14 | D1 Contesto e motivazioni | — | — | Elaborato | ⏳ |
 | R15 | D2 Casi d'uso UML | PlantUML | — | `docs/diagrams/use-case.puml` | 🔧 bozza |

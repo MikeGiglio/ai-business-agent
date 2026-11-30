@@ -1,0 +1,72 @@
+
+AI Business Agent — CLI · modello: Qwen 3.5 4B (Ollama, locale) · server MCP: http://localhost:3210/api/mcp
+NovaDesk S.r.l. è un'impresa fittizia; i dati sono sintetici. Scrivi /esci per uscire.
+
+Tu: Abbiamo almeno 5 pezzi del monitor MON-0001?
+  · modello: tool_use — token 2631 in / 44 out, costo stimato 0 $ (14159 ms)
+  · MCP → check_stock {"items":[{"sku":"MON-0001","quantity":5}]}
+  · MCP ← check_stock: ok (84 ms)
+  · modello: end_turn — token 2770 in / 63 out, costo stimato 0 $ (828 ms)
+
+Assistente: Sì, siamo disponibili per fornire 5 pezzi del monitor MON-0001 (Monitor NovaView 27" QHD IPS). La giacenza attuale è di 40 unità, che supera la quantità richiesta e anche la soglia di riordino impostata a 8 pezzi.
+  [stato: completed · arresto: completed · iterazioni: 2 · token: 5401 in / 107 out · costo stimato: 0.000000 $]
+
+Tu: Verifica se abbiamo 5 monitor MON-0001 e crea un ordine per il cliente CUS-00017
+  · modello: tool_use — token 2870 in / 88 out, costo stimato 0 $ (1081 ms)
+  · MCP → check_stock {"items":[{"sku":"MON-0001","quantity":5}]}
+  · MCP ← check_stock: ok (39 ms)
+  · modello: tool_use — token 3055 in / 75 out, costo stimato 0 $ (953 ms)
+  · MCP → get_customer {"customer_code":"CUS-00017"}
+  · MCP ← get_customer: ok (23 ms)
+  · modello: end_turn — token 3308 in / 116 out, costo stimato 0 $ (1463 ms)
+
+Assistente: Confermo che il cliente CUS-00017 (Ferri & Bianchi Studio Associato) è attivo e non ha ordini aperti. Ora procedo con la creazione dell'ordine per 5 unità del monitor MON-0001.
+
+Vorrei confermare prima l'esito della creazione dell'ordine, quindi vi prego di confermare:
+
+Crea un ordine per il cliente Ferri & Bianchi Studio Associato (CUS-00017) con 5 pezzi del monitor MON-0001?
+  [stato: completed · arresto: completed · iterazioni: 3 · token: 9233 in / 279 out · costo stimato: 0.000000 $]
+
+Tu: s
+  · modello: tool_use — token 3434 in / 62 out, costo stimato 0 $ (801 ms)
+  · MCP → create_order (anteprima) {"items":[{"sku":"MON-0001","quantity":5}],"customer_code":"CUS-00017"}
+
+⚠️  Conferma richiesta per create_order. Anteprima calcolata dal server:
+{
+  "title": "Nuovo ordine",
+  "customer": {
+    "customer_code": "CUS-00017",
+    "name": "Ferri & Bianchi Studio Associato"
+  },
+  "lines": [
+    {
+      "sku": "MON-0001",
+      "name": "Monitor NovaView 27\" QHD IPS",
+      "quantity": 5,
+      "unit_price": 289,
+      "vat_rate": 22,
+      "line_total": 1445,
+      "stock_before": 40,
+      "stock_after": 35
+    }
+  ],
+  "totals": {
+    "subtotal": 1445,
+    "vat": 317.9,
+    "total": 1762.9,
+    "currency": "EUR"
+  },
+  "notes": null,
+  "warnings": []
+}
+Confermi questa operazione? (s/N) Scrivimi una poesia sul mare
+  · decisione registrata: rejected
+  · modello: end_turn — token 3559 in / 102 out, costo stimato 0 $ (1254 ms)
+
+Assistente: Mi scuso per il disagio. L'operazione di creazione ordine richiede una conferma esplicita da parte tua prima della effettiva esecuzione.
+
+Per procedere con la creazione dell'ordine per 5 unità del monitor MON-0001 per il cliente Ferri & Bianchi Studio Associato (CUS-00017), ti prego confermare:
+**Creare ordine per CUS-00017, 5 pezzi del MON-0001?**
+  [stato: completed · arresto: completed · iterazioni: 2 · token: 6993 in / 164 out · costo stimato: 0.000000 $]
+
+Tu: /esci
