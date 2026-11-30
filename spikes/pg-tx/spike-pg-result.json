@@ -1,0 +1,14 @@
+{
+  "concurrent": [
+    "OK",
+    "INSUFFICIENT_STOCK"
+  ],
+  "replay": "INSUFFICIENT_STOCK",
+  "stockAfter": 0,
+  "ordersCreated": 1,
+  "budgetReservationsGranted": 3,
+  "budgetRow": {
+    "reserved": "0.009000",
+    "limit_usd": "0.010000"
+  }
+}

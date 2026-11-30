@@ -1,0 +1,97 @@
+# Registro delle decisioni architetturali (ADR)
+
+Formato breve: **contesto → decisione → alternative scartate → conseguenze**. Stato: *Accettata* salvo diversa indicazione. Data: 30/11/2026 (FASE 01).
+
+| ID | Titolo |
+|---|---|
+| ADR-001 | Monolite modulare in un repository e un progetto Vercel |
+| ADR-002 | Server MCP v2 senza stato in una Route Handler |
+| ADR-003 | Ciclo agentico scritto a mano, nessun framework agentico |
+| ADR-004 | L'harness usa MCP via HTTP anche quando è co-locato |
+| ADR-005 | Ciclo riprendibile con stato persistito |
+| ADR-006 | Conferma umana su due livelli con token in `_meta` |
+| ADR-007 | Isolamento per `session_id` con FK composte |
+| ADR-008 | Driver `pg` e PostgreSQL 17 ovunque |
+| ADR-009 | Formato dei messaggi normalizzato e indipendente dal provider |
+| ADR-010 | Una sola tool call per turno |
+| ADR-011 | Doppia validazione (Ajv2020 nell'harness, Zod nel server) |
+| ADR-012 | Catalogo dei modelli e prezzi nel database |
+| ADR-013 | Budget con prenotazione atomica e ledger indipendente |
+| ADR-014 | Idempotenza a più livelli e recupero dei run interrotti |
+| ADR-015 | Scenari di test nel codice, valutati con asserzioni oggettive |
+| ADR-016 | Autenticazione minima su misura |
+| ADR-017 | Harness e server MCP scritti a classi |
+| ADR-018 | TypeScript 6.0.3 e Drizzle 0.45 (non le ultimissime) |
+| ADR-019 | Casi d'uso in PlantUML, altri diagrammi in Mermaid |
+
+---
+
+### ADR-001 — Monolite modulare
+**Contesto:** un solo studente, tempi limitati, il docente deve aprire una sola URL. **Decisione:** un repository e un progetto Vercel; moduli separati da regole di import (ESLint). **Scartate:** microservizi; due progetti Vercel (resta la riserva se la chiamata MCP interna desse problemi). **Conseguenze:** deploy semplice; la separazione logica va difesa con regole automatiche.
+
+### ADR-002 — Server MCP v2 senza stato
+**Contesto:** su Vercel le funzioni non mantengono connessioni né memoria tra le richieste. La specifica MCP 2026-07-28 ha eliminato le sessioni di protocollo. **Decisione:** `@modelcontextprotocol/server` 2.4.0 con `createMcpHandler(factory, { legacy: 'reject' })` in `app/api/mcp/route.ts`; client con versione fissata a `2026-07-28`. **Scartate:** SDK v1 (solo manutenzione); `mcp-handler` di Vercel (inutile con v2); trasporto stdio (non funziona in serverless). **Conseguenze:** verificato nello spike A; i client 2025 vengono rifiutati, il che è accettabile perché il nostro client è v2.
+
+### ADR-003 — Ciclo agentico scritto a mano
+**Contesto:** la traccia vieta i framework agentici. **Decisione:** ciclo in `src/server/harness/agent-loop.ts`; solo SDK MCP e client "nudi" dei provider. ESLint vieta gli import di `langchain`, `@langchain/*`, `langgraph`, `crewai`, `autogen`, `ai` (Vercel AI SDK), `@openai/agents`, `@anthropic-ai/claude-agent-sdk`, `llamaindex`, `@mastra/*`; nessun uso di Tool Runner o connettori MCP ospitati. **Conseguenze:** più codice da scrivere e spiegare, ma è proprio l'oggetto della valutazione.
+
+### ADR-004 — L'harness usa MCP via HTTP
+**Contesto:** la traccia e lo studente chiedono una comunicazione MCP reale. **Decisione:** l'harness usa `StreamableHTTPClientTransport` verso `MCP_SERVER_URL` anche sulla stessa deployment. ESLint impedisce a `harness/**` di importare `services/**` e `mcp-server/**`. **Conseguenze:** qualche decina di millisecondi in più (spike A: chiamata da 30 ms in locale); sulle preview protette serve l'header di bypass (spike G).
+
+### ADR-005 — Ciclo riprendibile
+**Contesto:** limite di 300 s su Vercel Hobby; l'utente può impiegare minuti a decidere. **Decisione:** lo stato si salva a ogni passo e il run si sospende in attesa della conferma; la decisione arriva con una nuova richiesta che riprende il ciclo. **Scartata:** tenere aperta la richiesta HTTP durante l'attesa. **Conseguenze:** nessuna attesa dentro le funzioni; più stati da gestire (`awaiting_confirmation`, `interrupted`).
+
+### ADR-006 — Conferma su due livelli
+**Contesto:** la conferma non deve essere aggirabile né simulabile dal modello. **Decisione:** l'harness sospende prima delle scritture (requisito H3); il server MCP rifiuta qualsiasi scrittura senza un token monouso valido, ricevuto in `_meta` (spike B), legato a sessione, utente, tool, hash degli argomenti e impronta dei dati. **Scartate:** conferma solo nell'harness (aggirabile chiamando MCP direttamente); elicitation/MRTR di MCP (dipende dal client e la traccia assegna la conferma all'harness). **Conseguenze:** sicurezza verificabile con test diretti sull'endpoint.
+
+### ADR-007 — Isolamento per sessione con FK composte
+**Decisione:** `session_id` su tutti i dati che cambiano, FK composte `(session_id, id)`, anagrafiche condivise in sola lettura, ripristino con cancellazione e nuovo seed della sola sessione. **Scartate:** branch Neon per sessione (limite di 10 branch, non riproducibile in locale); uno schema per sessione. **Conseguenze:** il database stesso impedisce i riferimenti tra sessioni (C03).
+
+### ADR-008 — Driver `pg`
+**Contesto:** servono transazioni interattive (`FOR UPDATE`), che il driver HTTP di Neon non supporta. **Decisione:** `pg` con pool piccolo (`max 5`), endpoint pooled di Neon, `attachDatabasePool` di `@vercel/functions`; Postgres 17 anche in locale. **Conseguenze:** spike D superato (nessuna doppia vendita).
+
+### ADR-009 — Messaggi normalizzati
+**Decisione:** `agent_messages.content` usa blocchi neutri (`text`, `tool_call`, `tool_result`) più `provider_opaque` per ciò che va restituito tale e quale allo stesso provider. Gli adattatori convertono in entrambe le direzioni. **Conseguenze:** si può cambiare modello senza toccare il ciclo (H5), anche a metà conversazione.
+
+### ADR-010 — Una tool call per turno
+**Decisione:** l'harness esegue solo la prima tool call di ogni risposta; le altre ricevono un errore esplicito. Dove l'API lo permette si disattivano le chiamate parallele. **Conseguenze:** log lineari, una sola scrittura alla volta; qualche iterazione in più.
+
+### ADR-011 — Doppia validazione
+**Decisione:** l'harness valida gli argomenti con `Ajv2020` sugli schemi **scoperti via MCP** (draft 2020-12, spike A); il server rivalida con Zod. **Conseguenze:** l'harness resta generico e gli errori tornano al modello prima di una chiamata inutile.
+
+### ADR-012 — Modelli e prezzi nel database
+**Contesto:** i modelli cambiano e vengono ritirati (es. `claude-sonnet-4-5` ritirato il 30/11/2026). **Decisione:** tabella `ai_models` con ID, prezzi, fonte, data di verifica, opzioni e disponibilità, modificabile dall'admin; il seed iniziale usa i valori verificati sulle fonti ufficiali. **Conseguenze:** nessun deploy per cambiare modello o prezzo; ogni costo nel ledger conserva il listino usato.
+
+### ADR-013 — Budget atomico e ledger indipendente
+**Decisione:**
+- prenotazione con `UPDATE` condizionale su tutti gli ambiti in una transazione, poi saldo;
+- `ai_usage_ledger` solo-aggiunta, senza FK a cascata;
+- contatori globali e per codice indipendenti dalle sessioni.
+
+**Conseguenze:** nessuno sforamento con richieste simultanee (spike E); il reset non azzera la spesa (C01, C02).
+
+### ADR-014 — Idempotenza e recupero
+**Decisione:**
+- `client_request_id` sui run;
+- lease sul run;
+- `step_key` univoche;
+- risultato della scrittura salvato nella conferma e restituito a ogni nuovo invio dello stesso token;
+- controllo di idempotenza **prima** dei controlli di business (lezione dello spike D);
+- stato `interrupted` con ripresa.
+
+**Conseguenze:** nessun duplicato dopo timeout, connessioni perse o funzioni terminate (C05).
+
+### ADR-015 — Scenari nel codice
+**Decisione:** scenari in `tests/scenarios/*.ts`, sincronizzati nel DB con un hash; valutazione con asserzioni oggettive; tabelle dell'elaborato generate dall'export. **Conseguenze:** risultati riproducibili e non trascritti a mano (C09).
+
+### ADR-016 — Autenticazione minima
+**Decisione:** sessioni nel DB con cookie casuale; admin con `scrypt` di Node e credenziali nelle variabili d'ambiente; codici demo con hash. **Scartate:** Auth.js, Clerk (dipendenze e dati personali inutili). **Conseguenze:** il docente non crea account.
+
+### ADR-017 — Componenti a classi
+**Decisione:** harness, provider, gateway e tool MCP sono classi TypeScript con interfacce esplicite. **Conseguenze:** il diagramma delle classi UML richiesto dalla traccia rispecchia fedelmente il codice.
+
+### ADR-018 — Versioni stabili, non le ultimissime
+**Decisione:** TypeScript 6.0.3 (TypeScript 7 non è supportato da `typescript-eslint` 8.74); Drizzle 0.45.4 (la 1.0 è RC). Versioni **esatte** nel `package.json`. **Conseguenze:** stabilità per tutta la durata del Project Work.
+
+### ADR-019 — Diagrammi
+**Decisione:** Mermaid 12 per classi, sequenza, ER, stati e flussi; **PlantUML** per i casi d'uso (in Mermaid sono solo beta); sorgenti nel repository e SVG esportati. **Conseguenze:** notazione UML corretta; l'ER usa la notazione a zampa di gallina, che va dichiarata nell'elaborato.

@@ -1,0 +1,26 @@
+# Registro delle attività svolte con assistenti AI
+
+La traccia del PW 26 chiede di indicare l'uso di assistenti AI sia per la programmazione sia per la stesura dell'elaborato. Questo registro serve a farlo in modo **trasparente e verificabile**.
+
+**Strumento usato:** Claude Code (app desktop), modello **Claude Opus 5.5** (Anthropic), in modalità agente con accesso alla cartella del progetto.
+**Tracciabilità nel codice:** ogni commit prodotto con l'assistente termina con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+**Ruolo dello studente:**
+- definisce requisiti e decisioni;
+- approva il piano e le correzioni;
+- fornisce accessi e chiavi;
+- verifica e studia il codice (guida in `docs/didattica/`);
+- scrive l'elaborato finale.
+
+| Data | Fase | Attività svolta con l'assistente | Input / decisione dello studente | Output prodotto | Verifica umana richiesta |
+|---|---|---|---|---|---|
+| 30/11/2026 | 00 | Analisi della traccia PW 26 e stesura del Master Plan v1.0 (21 sezioni), con verifica web di versioni, limiti di Vercel e Neon, prezzi indicativi | Traccia in PDF; requisiti dettagliati dello studente; richiesta di non scrivere codice | Master Plan v1.0 (in chat) | Lettura e approvazione del piano ✅ (approvato con 10 correzioni) |
+| 30/11/2026 | 01 | Verifica dei prerequisiti della macchina (Node, Docker, Ollama, GPU) e delle versioni reali dei pacchetti (`npm view`) | Cartella di lavoro `Desktop\PW` | `docs/01-architettura/verifiche-tecniche.md` | Controllare che le versioni scelte siano accettabili |
+| 30/11/2026 | 01 | Verifica di ID, stato e prezzi dei modelli **solo su documentazione ufficiale** (Anthropic, OpenAI, Google), tramite sotto-agenti di lettura web | Provider scelti: Haiku 5.5, Sonnet 5.5, OpenAI, Gemini, Ollama | Tabelle con fonti in `verifiche-tecniche.md` | Ricontrollare i prezzi prima del deploy |
+| 30/11/2026 | 01 | Verifica del nome "NovaDesk S.r.l." (ricerca web) | Nome proposto | Nessuna corrispondenza esatta; avvertenza "impresa fittizia" | — |
+| 30/11/2026 | 01 | Prove tecniche A–F: MCP v2 in Next 16, `_meta`, autenticazione, transazioni concorrenti, budget atomico, tool calling Ollama | Autorizzazione a procedere in autonomia | `spikes/` con codice e output reali (`spike-*-result.json`) | Rieseguire almeno uno spike per comprenderlo |
+| 30/11/2026 | 01 | Integrazione delle 10 correzioni obbligatorie nella progettazione (v1.1): DB, harness, HITL, sicurezza, ADR, scenari, bozze dei diagrammi | Correzioni C01–C10 | `docs/01-architettura/*`, `docs/adr/README.md`, `docs/diagrams/*`, matrice | Leggere `harness-e-hitl.md` e `database.md` |
+
+## Cosa l'assistente **non** ha fatto
+
+- Non ha inventato risultati: gli output delle prove sono quelli reali.
+- Non ha creato account, acquistato servizi o modificato altri progetti. Container Docker di altri progetti presenti sulla macchina: non toccati. Il container di prova `aba-spike-pg` è stato rimosso dopo l'uso.

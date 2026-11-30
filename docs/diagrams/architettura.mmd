@@ -1,0 +1,14 @@
+%% Architettura logica (bozza FASE 01)
+flowchart LR
+  U([Utente / docente]) --> W[Web App Next.js 16<br/>UI gestionale + AI Assistant]
+  W -->|Server Actions| S
+  W -->|/api/agent SSE| H[Agent Harness<br/>ciclo · politiche · budget · conferme]
+  H -->|ModelProvider| P{{Provider AI<br/>Anthropic · OpenAI · Gemini · Ollama}}
+  H -->|MCP Client<br/>Streamable HTTP + JWT| M[MCP Server /api/mcp<br/>10 tool · guard conferme]
+  M --> S[Business Services]
+  S --> D[(PostgreSQL 17<br/>Neon / Docker)]
+  H -->|run, passi, ledger, budget| D
+  C[Confirmation System] --- M
+  C --- W
+  L[Logging & Audit] --- H
+  L --- M

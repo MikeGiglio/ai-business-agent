@@ -1,0 +1,3 @@
+{"model":"qwen3.5:4b","stream":false,"think":false,
+ "messages":[{"role":"system","content":"Sei l'assistente di back-office di NovaDesk. Usa i tool per i dati, non inventare."},{"role":"user","content":"Abbiamo almeno 5 pezzi del monitor MON-0001?"}],
+ "tools":[{"type":"function","function":{"name":"check_stock","description":"Verifica la disponibilità di magazzino per uno o più SKU con le quantità richieste.","parameters":{"type":"object","properties":{"items":{"type":"array","items":{"type":"object","properties":{"sku":{"type":"string"},"quantity":{"type":"integer","minimum":1}},"required":["sku","quantity"]}}},"required":["items"]}}}]}

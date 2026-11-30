@@ -1,0 +1,1 @@
+{"name":"spike-pg-tx","private":true,"type":"module","dependencies":{"@vercel/functions":"3.12.0","pg":"8.23.1"}}

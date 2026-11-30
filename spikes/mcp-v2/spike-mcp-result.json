@@ -1,0 +1,109 @@
+{
+  "connectMs": 74,
+  "listToolsMs": 20,
+  "tools": [
+    {
+      "name": "echo_meta",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "it.novadesk/access": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "hasOutputSchema": true
+    },
+    {
+      "name": "always_fails",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "hasOutputSchema": false
+    },
+    {
+      "name": "throws",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "hasOutputSchema": false
+    }
+  ],
+  "callMs": 36,
+  "echo": {
+    "text": "ciao",
+    "meta": {
+      "it.novadesk/confirmationToken": "tok_123",
+      "it.novadesk/correlationId": "run1:3"
+    },
+    "clientId": "harness-spike",
+    "scopes": [
+      "tools:read",
+      "tools:write"
+    ]
+  },
+  "invalid": {
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "spike-novadesk",
+        "version": "0.0.1"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Input validation error: Invalid arguments for tool echo_meta: text: Too small: expected string to have >=2 characters"
+      }
+    ],
+    "isError": true
+  },
+  "businessError": {
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "spike-novadesk",
+        "version": "0.0.1"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"non trovato\"}}"
+      }
+    ],
+    "isError": true
+  },
+  "thrown": {
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "spike-novadesk",
+        "version": "0.0.1"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "dettaglio interno da NON mostrare"
+      }
+    ],
+    "isError": true
+  },
+  "unknownThrown": "ProtocolError: Tool non_esiste not found",
+  "noAuthThrown": "SdkHttpError: Version negotiation failed: the server requires authorization (HTTP 401)"
+}

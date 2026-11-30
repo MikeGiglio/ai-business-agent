@@ -1,0 +1,14 @@
+%% Diagramma di stato di un run dell'agente (bozza FASE 01)
+stateDiagram-v2
+    [*] --> running : startRun (client_request_id)
+    running --> awaiting_confirmation : tool di scrittura → anteprima del server
+    awaiting_confirmation --> running : approvata / rifiutata / scaduta / non più valida
+    running --> interrupted : lease scaduto (crash, timeout funzione)
+    interrupted --> running : recoverRun
+    running --> completed : risposta senza tool call
+    running --> stopped : max_iterations · run_timeout · budget_exceeded · token_limit · consecutive_tool_errors · loop_detected · tools_unavailable · provider_error · output_truncated · cancelled_by_user
+    awaiting_confirmation --> stopped : confirmation_expired (cron)
+    running --> failed : internal_error · 401/403 MCP
+    completed --> [*]
+    stopped --> [*]
+    failed --> [*]

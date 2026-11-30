@@ -1,0 +1,57 @@
+@startuml use-case
+' Diagramma dei casi d'uso — AI Business Agent (NovaDesk S.r.l., impresa fittizia)
+' Bozza FASE 01: verra' allineato al software finale in FASE 13.
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Operatore di back-office\n(docente in modalità demo)" as Op
+actor "Amministratore" as Admin
+actor "Modello linguistico\n(provider AI)" as LLM <<sistema>>
+actor "Client MCP esterno" as Ext <<sistema>>
+
+rectangle "AI Business Agent" {
+  usecase "Inviare una richiesta\nin linguaggio naturale" as UC1
+  usecase "Cercare prodotti" as UC2
+  usecase "Verificare la disponibilità" as UC3
+  usecase "Consultare cliente e storico" as UC4
+  usecase "Consultare ordini" as UC5
+  usecase "Analizzare le vendite" as UC6
+  usecase "Creare un ordine" as UC7
+  usecase "Annullare un ordine" as UC8
+  usecase "Aggiornare il magazzino" as UC9
+  usecase "Confermare o rifiutare\nun'operazione di scrittura" as UC10
+  usecase "Consultare log e consumi" as UC11
+  usecase "Eseguire gli scenari di test" as UC12
+  usecase "Ripristinare la propria demo" as UC13
+  usecase "Gestire modelli, prezzi,\nlimiti e budget" as UC14
+  usecase "Gestire codici demo e sessioni" as UC15
+  usecase "Invocare tool via MCP" as UC16
+}
+
+Op --> UC1
+Op --> UC2
+Op --> UC5
+Op --> UC10
+Op --> UC11
+Op --> UC12
+Op --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC11
+
+UC1 ..> UC16 : <<include>>
+UC16 <.. UC2 : <<extend>>
+UC16 <.. UC3 : <<extend>>
+UC16 <.. UC4 : <<extend>>
+UC16 <.. UC5 : <<extend>>
+UC16 <.. UC6 : <<extend>>
+UC16 <.. UC7 : <<extend>>
+UC16 <.. UC8 : <<extend>>
+UC16 <.. UC9 : <<extend>>
+UC7 ..> UC10 : <<include>>
+UC8 ..> UC10 : <<include>>
+UC9 ..> UC10 : <<include>>
+UC1 -- LLM
+Ext --> UC16
+@enduml

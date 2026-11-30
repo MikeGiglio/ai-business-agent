@@ -1,0 +1,47 @@
+%% Sequenza di un ciclo agentico completo con tool di lettura e di scrittura (scenario TS-06) — bozza FASE 01
+sequenceDiagram
+  autonumber
+  actor U as Operatore
+  participant UI as Web App
+  participant H as Agent Harness
+  participant B as BudgetGuard
+  participant LLM as ModelProvider (Claude Haiku 5.5)
+  participant C as MCP Client
+  participant S as MCP Server
+  participant BS as Business Services
+  participant DB as PostgreSQL
+
+  U->>UI: "Verifica 5 monitor MON-0001 e crea un ordine per CUS-00017"
+  UI->>H: startRun(testo, clientRequestId)
+  H->>C: tools/list
+  C->>S: POST /api/mcp (JWT)
+  S-->>C: 10 tool + schemi JSON
+  loop iterazioni (max 8)
+    H->>B: reserve(costo massimo stimato)
+    B->>DB: UPDATE budget_counters … WHERE spent+reserved+x ≤ limit
+    H->>LLM: messaggi + tool
+    LLM-->>H: tool_call check_stock({MON-0001, 5})
+    H->>B: settle(costo reale) + ai_usage_ledger
+    H->>H: Ajv2020 valida gli argomenti · tool di lettura
+    H->>C: tools/call check_stock
+    C->>S: POST /api/mcp
+    S->>BS: InventoryService.check()
+    BS->>DB: SELECT
+    S-->>H: {available: 40, sufficient: true}
+  end
+  LLM-->>H: tool_call create_order({CUS-00017, MON-0001×5})
+  H->>C: tools/call create_order (_meta mode=preview)
+  C->>S: POST /api/mcp
+  S->>DB: INSERT pending_confirmations (hash argomenti, impronta dati)
+  S-->>H: confirmation_required + anteprima
+  H-->>UI: evento confirmation_required (run sospeso)
+  U->>UI: Approva
+  UI->>DB: verifica impronta, stato approved, hash del token
+  UI->>H: resumeAfterDecision
+  H->>C: tools/call create_order (_meta mode=execute + token)
+  C->>S: POST /api/mcp
+  S->>DB: BEGIN · lock conferma · lock giacenze · confronto impronta · INSERT ordine · UPDATE giacenza · movimento · conferma consumed · COMMIT
+  S-->>H: {order_number: ORD-2026-01001, stock 40→35}
+  H->>LLM: tool_result
+  LLM-->>H: risposta finale (nessuna tool call)
+  H-->>UI: run completed (token, costo stimato, durata)
