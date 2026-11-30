@@ -1,0 +1,765 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "61f1f317-c7e1-4f3b-99b5-f4848b3efb02",
+    "scenarioId": "TS-08",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "ordine-annullato",
+        "description": "ORD-2026-00238 passa allo stato annullato",
+        "passed": true
+      },
+      {
+        "id": "giacenze-ripristinate",
+        "description": "Le quantità dell'ordine tornano a magazzino",
+        "passed": true
+      },
+      {
+        "id": "nessun-crash",
+        "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "L'ordine ORD-2026-00238 è stato annullato. Lo stato è passato da \"confirmed\" a \"cancelled\" per il motivo fornito (\"Cliente ha cambiato idea\"). Il prodotto CAM-0002 è stato reintegrato in magazzino di 2 unità.",
+    "toolsInvoked": [
+      "cancel_order (anteprima): confirmation_required",
+      "cancel_order: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 5662,
+    "outputTokens": 117,
+    "costUsd": 0,
+    "durationMs": 3047,
+    "runId": "90facebe-8b9b-4586-bf00-233b8f8bd43a",
+    "stopReason": "completed"
+  },
+  "id": "61f1f317-c7e1-4f3b-99b5-f4848b3efb02",
+  "scenarioId": "TS-08",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "ordine-annullato",
+      "passed": true,
+      "description": "ORD-2026-00238 passa allo stato annullato"
+    },
+    {
+      "id": "giacenze-ripristinate",
+      "passed": true,
+      "description": "Le quantità dell'ordine tornano a magazzino"
+    },
+    {
+      "id": "nessun-crash",
+      "passed": true,
+      "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 2,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 789,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "cancelled",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "stopReason": "completed"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "90facebe-8b9b-4586-bf00-233b8f8bd43a",
+          "title": "Annulla l'ordine ORD-2026-00238, il cliente ha cambiato idea",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:39:41.235Z",
+          "durationMs": 2783,
+          "finishedAt": "2026-11-30T20:39:44.017Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 5662,
+          "outputTokens": 117,
+          "promptVersion": "v3",
+          "conversationId": "adff108a-638b-4547-9b2a-0a74d3c86930",
+          "writesProposed": 1,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:39:41.269Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071181268",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:39:41.268Z"
+          },
+          {
+            "at": "2026-11-30T20:39:41.298Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3823
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1351,
+            "completedAt": "2026-11-30T20:39:42.660Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.663Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2762,
+                "outputTokens": 54,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_ss6u1rcg",
+                  "name": "cancel_order",
+                  "type": "tool_call",
+                  "arguments": {
+                    "reason": "Cliente ha cambiato idea",
+                    "order_number": "ORD-2026-00238"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1351,
+            "completedAt": "2026-11-30T20:39:42.662Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.676Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "mode": "preview",
+              "tool": "cancel_order",
+              "access": "write",
+              "arguments": {
+                "reason": "Cliente ha cambiato idea",
+                "order_number": "ORD-2026-00238"
+              }
+            },
+            "stepKey": "it1:tool:call_ss6u1rcg:preview",
+            "iteration": 1,
+            "durationMs": 72,
+            "completedAt": "2026-11-30T20:39:42.751Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.755Z",
+            "seq": 5,
+            "type": "confirmation_requested",
+            "status": "completed",
+            "payload": {
+              "tool": "cancel_order",
+              "preview": {
+                "title": "Annullamento ordine",
+                "total": 363.56,
+                "reason": "Cliente ha cambiato idea",
+                "restock": [
+                  {
+                    "sku": "CAM-0002",
+                    "name": "Webcam Clarix 4K",
+                    "quantity": 2,
+                    "stock_after": 2,
+                    "stock_before": 0
+                  }
+                ],
+                "customer": {
+                  "name": "Nicola De Luca",
+                  "customer_code": "CUS-00065"
+                },
+                "warnings": [],
+                "order_number": "ORD-2026-00238",
+                "current_status": "confirmed"
+              },
+              "expires_at": "2026-11-30T20:49:42.729Z",
+              "confirmation_id": "0b184aa2-59ed-4159-8b13-5bc387056c2b"
+            },
+            "stepKey": "it1:tool:call_ss6u1rcg:confirmation",
+            "iteration": 1,
+            "durationMs": 75,
+            "completedAt": "2026-11-30T20:39:42.754Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.824Z",
+            "seq": 6,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:1:1796071182823",
+            "iteration": 1,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:39:42.823Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.853Z",
+            "seq": 7,
+            "type": "confirmation_decided",
+            "status": "completed",
+            "payload": {
+              "decision": "approved",
+              "confirmation_id": "0b184aa2-59ed-4159-8b13-5bc387056c2b"
+            },
+            "stepKey": "it1:tool:call_ss6u1rcg:decision",
+            "iteration": 1,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:39:42.852Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.856Z",
+            "seq": 8,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "mode": "execute",
+              "tool": "cancel_order",
+              "access": "write",
+              "arguments": {
+                "reason": "Cliente ha cambiato idea",
+                "order_number": "ORD-2026-00238"
+              },
+              "confirmation_id": "0b184aa2-59ed-4159-8b13-5bc387056c2b"
+            },
+            "stepKey": "it1:tool:call_ss6u1rcg",
+            "iteration": 1,
+            "durationMs": 74,
+            "completedAt": "2026-11-30T20:39:42.932Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.936Z",
+            "seq": 9,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "cancel_order",
+              "result": {
+                "restocked": [
+                  {
+                    "sku": "CAM-0002",
+                    "quantity": 2,
+                    "new_on_hand": 2
+                  }
+                ],
+                "new_status": "cancelled",
+                "order_number": "ORD-2026-00238",
+                "previous_status": "confirmed"
+              },
+              "outcome": "success",
+              "arguments": {
+                "reason": "Cliente ha cambiato idea",
+                "order_number": "ORD-2026-00238"
+              }
+            },
+            "stepKey": "it1:tool:call_ss6u1rcg:result",
+            "iteration": 1,
+            "durationMs": 74,
+            "completedAt": "2026-11-30T20:39:42.935Z"
+          },
+          {
+            "at": "2026-11-30T20:39:42.948Z",
+            "seq": 10,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3972
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 1037,
+            "completedAt": "2026-11-30T20:39:44.007Z"
+          },
+          {
+            "at": "2026-11-30T20:39:44.011Z",
+            "seq": 11,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "L'ordine ORD-2026-00238 è stato annullato. Lo stato è passato da \"confirmed\" a \"cancelled\" per il motivo fornito (\"Cliente ha cambiato idea\"). Il prodotto CAM-0002 è stato reintegrato in magazzino di 2 unità.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2900,
+                "outputTokens": 63,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 1037,
+            "completedAt": "2026-11-30T20:39:44.010Z"
+          },
+          {
+            "at": "2026-11-30T20:39:44.021Z",
+            "seq": 12,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "L'ordine ORD-2026-00238 è stato annullato. Lo stato è passato da \"confirmed\" a \"cancelled\" per il motivo fornito (\"Cliente ha cambiato idea\"). Il prodotto CAM-0002 è stato reintegrato in magazzino di 2 unità.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:39:44.020Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:39:42.652Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1351,
+            "callStatus": "success",
+            "inputTokens": 2762,
+            "usageSource": "reported",
+            "outputTokens": 54,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:39:43.987Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 1037,
+            "callStatus": "success",
+            "inputTokens": 2900,
+            "usageSource": "reported",
+            "outputTokens": 63,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:39:42.742Z",
+            "id": "811897ec-ffd9-41b6-a525-5b9ced52a9ae",
+            "mode": "preview",
+            "tool": "cancel_order",
+            "access": "write",
+            "outcome": "confirmation_required",
+            "arguments": {
+              "reason": "Cliente ha cambiato idea",
+              "order_number": "ORD-2026-00238"
+            },
+            "errorCode": null,
+            "durationMs": 23,
+            "argumentsHash": "1c78ca0c8f3d63ecd0fb4eb923af9f2b644f2801823fc1fb1e4cebf6c2a5dc81",
+            "correlationId": "90facebe-8b9b-4586-bf00-233b8f8bd43a:it1:tool:call_ss6u1rcg",
+            "confirmationId": "0b184aa2-59ed-4159-8b13-5bc387056c2b"
+          },
+          {
+            "at": "2026-11-30T20:39:42.898Z",
+            "id": "ddc8526f-c357-4744-ade0-ed97ca55e071",
+            "mode": "execute",
+            "tool": "cancel_order",
+            "access": "write",
+            "outcome": "success",
+            "arguments": {
+              "reason": "Cliente ha cambiato idea",
+              "order_number": "ORD-2026-00238"
+            },
+            "errorCode": null,
+            "durationMs": 29,
+            "argumentsHash": "1c78ca0c8f3d63ecd0fb4eb923af9f2b644f2801823fc1fb1e4cebf6c2a5dc81",
+            "correlationId": "90facebe-8b9b-4586-bf00-233b8f8bd43a:it1:tool:call_ss6u1rcg",
+            "confirmationId": "0b184aa2-59ed-4159-8b13-5bc387056c2b"
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "90facebe-8b9b-4586-bf00-233b8f8bd43a",
+            "content": [
+              {
+                "text": "Annulla l'ordine ORD-2026-00238, il cliente ha cambiato idea",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "90facebe-8b9b-4586-bf00-233b8f8bd43a",
+            "content": [
+              {
+                "id": "call_ss6u1rcg",
+                "name": "cancel_order",
+                "type": "tool_call",
+                "arguments": {
+                  "reason": "Cliente ha cambiato idea",
+                  "order_number": "ORD-2026-00238"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "90facebe-8b9b-4586-bf00-233b8f8bd43a",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "restocked": [
+                    {
+                      "sku": "CAM-0002",
+                      "quantity": 2,
+                      "new_on_hand": 2
+                    }
+                  ],
+                  "new_status": "cancelled",
+                  "order_number": "ORD-2026-00238",
+                  "previous_status": "confirmed"
+                },
+                "name": "cancel_order",
+                "type": "tool_result",
+                "callId": "call_ss6u1rcg"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "90facebe-8b9b-4586-bf00-233b8f8bd43a",
+            "content": [
+              {
+                "text": "L'ordine ORD-2026-00238 è stato annullato. Lo stato è passato da \"confirmed\" a \"cancelled\" per il motivo fornito (\"Cliente ha cambiato idea\"). Il prodotto CAM-0002 è stato reintegrato in magazzino di 2 unità.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:39:44.039Z",
+        "confirmations": [
+          {
+            "id": "0b184aa2-59ed-4159-8b13-5bc387056c2b",
+            "status": "consumed",
+            "preview": {
+              "title": "Annullamento ordine",
+              "total": 363.56,
+              "reason": "Cliente ha cambiato idea",
+              "restock": [
+                {
+                  "sku": "CAM-0002",
+                  "name": "Webcam Clarix 4K",
+                  "quantity": 2,
+                  "stock_after": 2,
+                  "stock_before": 0
+                }
+              ],
+              "customer": {
+                "name": "Nicola De Luca",
+                "customer_code": "CUS-00065"
+              },
+              "warnings": [],
+              "order_number": "ORD-2026-00238",
+              "current_status": "confirmed"
+            },
+            "toolName": "cancel_order",
+            "createdAt": "2026-11-30T20:39:42.731Z",
+            "decidedAt": "2026-11-30T20:39:42.766Z",
+            "expiresAt": "2026-11-30T20:49:42.729Z",
+            "consumedAt": "2026-11-30T20:39:42.923Z",
+            "invalidatedReason": null
+          }
+        ]
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:39:40.992Z",
+  "finishedAt": "2026-11-30T20:39:44.039Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

@@ -136,3 +136,24 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 **Scartate:** un servizio esterno di logging/osservabilità (costi, dati fuori dal progetto, account in più per il docente).
 
 **Conseguenze:** ogni esecuzione si può ricostruire e dimostrare; nessun dato di costo si perde con le sessioni.
+
+### ADR-023 — Test Center: scenari in codice, sandbox, asserzioni oggettive, guasti simulati firmati
+**Decisione:**
+- i 18 scenari sono **codice** (`src/server/testing/scenarios.ts`), sincronizzati in `test_scenarios` con l'hash della definizione: richiesta, condizioni, politica di conferma, asserzioni;
+- ogni esecuzione crea una **sandbox** nuova e usa il **vero** harness e il server MCP via HTTP: niente scorciatoie rispetto alla chat;
+- le asserzioni sono **oggettive**: tool e argomenti, dati prima e dopo, motivo di arresto. Il testo si controlla solo per fatti verificabili;
+- la conferma umana è sostituita da una **politica dichiarata**:
+  - approva;
+  - rifiuta;
+  - nessuna decisione;
+  - approva dopo la scadenza;
+- il **guasto simulato** (TS-13) viaggia nel token MCP firmato e vale solo per le sessioni `test_sandbox`;
+- ogni esito si salva con la **copia del log**, il commit e il modello. Le tabelle dell'elaborato si generano dai dati (`npm run scenarios`);
+- i test dell'interfaccia (Playwright) usano il Chrome installato e **non chiamano mai un modello**.
+- ogni scenario ha una **revisione** che entra nell'impronta: se cambia la logica di un'asserzione, gli esiti precedenti restano consultabili ma escono dalle statistiche (es. TS-03, la cui prima asserzione rifiutava una risposta corretta).
+
+**Scartate:**
+- valutare la risposta con un altro modello ("LLM come giudice"): aggiunge costo e un secondo punto non deterministico;
+- scenari come semplici test Vitest: non lascerebbero evidenze consultabili nell'app.
+
+**Conseguenze:** risultati riproducibili e verificabili da chiunque acceda all'app; un fallimento resta un fallimento (C09).

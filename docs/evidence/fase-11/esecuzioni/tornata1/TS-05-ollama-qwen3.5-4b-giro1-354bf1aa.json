@@ -1,0 +1,785 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "354bf1aa-41ee-4ba5-b5bf-dfd8503c8323",
+    "scenarioId": "TS-05",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "sales-summary-parametri",
+        "description": "`get_sales_summary` con date 2026-09-01 / 2026-09-30 e group_by \"category\"",
+        "passed": true
+      },
+      {
+        "id": "totale-controllo",
+        "description": "Il totale imponibile di settembre nella risposta coincide con la query di controllo",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Ecco il riepilogo delle vendite per categoria durante settembre 2026:\n\n*   **Totale ordini:** 22\n*   **Fatturato netto (IVA esclusa):** € 47.694\n*   **Unità vendute:** 217\n*   **Importo IVA:** € 10.492,68\n*   **Media ordine:** € 2.167,91\n\n**Dettaglio per categoria:**\n\n| Categoria | Unità (qty) | Ordini | Fatturato netto |\n|---|---|---|---|\n| Notebook | 12 | 5 | € 15.038 |\n| Monitor | 20 | 5 | € 8.860 |\n| Audio e video | 19 | 6 | € 7.561 |\n| Arredo ufficio | 22 | 8 | € 7.078 |\n| Connettività | 39 | 7 | € 3.489,30 |\n| Periferiche | 52 | 7 | € 2.559,60 |\n| Accessori | 44 | 6 | € 1.717,10 |\n| Stampa | 9 | 7 | € 1.391,00 |\n\n**Prodotti più venduti:**\n\n1.  LAP-0005 - Notebook Arkon Studio 16 (5 unità - € 8.995)\n2.  MON-0005 - Monitor Lumio 34\" ultrawide (15 unità - € 7.935)\n3.  CAM-0003 - Videobar Clarix Room (10 unità - € 6.990)\n4.  LAP-0001 - Notebook Arkon Pro 14 (3 unità - € 3.447)\n5.  CHA-0002 - Sedia Ergoflex Mesh Pro (7 unità - € 2.723)\n\n*Gli ordini annullati non sono stati inclusi.*",
+    "toolsInvoked": [
+      "get_sales_summary: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 6129,
+    "outputTokens": 552,
+    "costUsd": 0,
+    "durationMs": 7860,
+    "runId": "8b015d54-3c92-4214-b652-89ceb207e953",
+    "stopReason": "completed"
+  },
+  "id": "354bf1aa-41ee-4ba5-b5bf-dfd8503c8323",
+  "scenarioId": "TS-05",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "sales-summary-parametri",
+      "passed": true,
+      "description": "`get_sales_summary` con date 2026-09-01 / 2026-09-30 e group_by \"category\""
+    },
+    {
+      "id": "totale-controllo",
+      "passed": true,
+      "description": "Il totale imponibile di settembre nella risposta coincide con la query di controllo"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "stopReason": "completed"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "8b015d54-3c92-4214-b652-89ceb207e953",
+          "title": "Riepilogo delle vendite di settembre 2026 per categoria",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:36:56.970Z",
+          "durationMs": 7596,
+          "finishedAt": "2026-11-30T20:37:04.565Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 6129,
+          "outputTokens": 552,
+          "promptVersion": "v3",
+          "conversationId": "aa83dda4-6736-477a-848c-4f2fa4ab25b0",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:36:57.014Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071017012",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:36:57.012Z"
+          },
+          {
+            "at": "2026-11-30T20:36:57.051Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3822
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1302,
+            "completedAt": "2026-11-30T20:36:58.362Z"
+          },
+          {
+            "at": "2026-11-30T20:36:58.365Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2753,
+                "outputTokens": 70,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_99yq5php",
+                  "name": "get_sales_summary",
+                  "type": "tool_call",
+                  "arguments": {
+                    "date_to": "2026-09-30",
+                    "group_by": "category",
+                    "date_from": "2026-09-01"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1302,
+            "completedAt": "2026-11-30T20:36:58.364Z"
+          },
+          {
+            "at": "2026-11-30T20:36:58.370Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "get_sales_summary",
+              "access": "read",
+              "arguments": {
+                "date_to": "2026-09-30",
+                "group_by": "category",
+                "date_from": "2026-09-01"
+              }
+            },
+            "stepKey": "it1:tool:call_99yq5php",
+            "iteration": 1,
+            "durationMs": 52,
+            "completedAt": "2026-11-30T20:36:58.423Z"
+          },
+          {
+            "at": "2026-11-30T20:36:58.427Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "get_sales_summary",
+              "result": {
+                "period": {
+                  "to": "2026-09-30",
+                  "from": "2026-09-01",
+                  "timezone": "Europe/Rome"
+                },
+                "totals": {
+                  "vat": 10492.68,
+                  "units": 217,
+                  "orders": 22,
+                  "revenue_net": 47694,
+                  "avg_order_value": 2167.91,
+                  "cancelled_orders": 0
+                },
+                "breakdown": [
+                  {
+                    "key": "notebook",
+                    "label": "Notebook",
+                    "units": 12,
+                    "orders": 5,
+                    "revenue_net": 15038
+                  },
+                  {
+                    "key": "monitor",
+                    "label": "Monitor",
+                    "units": 20,
+                    "orders": 5,
+                    "revenue_net": 8860
+                  },
+                  {
+                    "key": "audio-video",
+                    "label": "Audio e video",
+                    "units": 19,
+                    "orders": 6,
+                    "revenue_net": 7561
+                  },
+                  {
+                    "key": "arredo",
+                    "label": "Arredo ufficio",
+                    "units": 22,
+                    "orders": 8,
+                    "revenue_net": 7078
+                  },
+                  {
+                    "key": "connettivita",
+                    "label": "Connettività",
+                    "units": 39,
+                    "orders": 7,
+                    "revenue_net": 3489.3
+                  },
+                  {
+                    "key": "periferiche",
+                    "label": "Periferiche",
+                    "units": 52,
+                    "orders": 7,
+                    "revenue_net": 2559.6
+                  },
+                  {
+                    "key": "accessori",
+                    "label": "Accessori",
+                    "units": 44,
+                    "orders": 6,
+                    "revenue_net": 1717.1
+                  },
+                  {
+                    "key": "stampa",
+                    "label": "Stampa",
+                    "units": 9,
+                    "orders": 7,
+                    "revenue_net": 1391
+                  }
+                ],
+                "definitions": "Fatturato netto = IVA esclusa; ordini annullati esclusi salvo include_cancelled.",
+                "top_products": [
+                  {
+                    "sku": "LAP-0005",
+                    "name": "Notebook Arkon Studio 16",
+                    "units": 5,
+                    "revenue_net": 8995
+                  },
+                  {
+                    "sku": "MON-0005",
+                    "name": "Monitor Lumio 34\" ultrawide",
+                    "units": 15,
+                    "revenue_net": 7935
+                  },
+                  {
+                    "sku": "CAM-0003",
+                    "name": "Videobar Clarix Room",
+                    "units": 10,
+                    "revenue_net": 6990
+                  },
+                  {
+                    "sku": "LAP-0001",
+                    "name": "Notebook Arkon Pro 14",
+                    "units": 3,
+                    "revenue_net": 3447
+                  },
+                  {
+                    "sku": "CHA-0002",
+                    "name": "Sedia Ergoflex Mesh Pro",
+                    "units": 7,
+                    "revenue_net": 2723
+                  }
+                ]
+              },
+              "outcome": "success",
+              "arguments": {
+                "date_to": "2026-09-30",
+                "group_by": "category",
+                "date_from": "2026-09-01"
+              }
+            },
+            "stepKey": "it1:tool:call_99yq5php:result",
+            "iteration": 1,
+            "durationMs": 52,
+            "completedAt": "2026-11-30T20:36:58.425Z"
+          },
+          {
+            "at": "2026-11-30T20:36:58.435Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4387
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 6115,
+            "completedAt": "2026-11-30T20:37:04.558Z"
+          },
+          {
+            "at": "2026-11-30T20:37:04.560Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Ecco il riepilogo delle vendite per categoria durante settembre 2026:\n\n*   **Totale ordini:** 22\n*   **Fatturato netto (IVA esclusa):** € 47.694\n*   **Unità vendute:** 217\n*   **Importo IVA:** € 10.492,68\n*   **Media ordine:** € 2.167,91\n\n**Dettaglio per categoria:**\n\n| Categoria | Unità (qty) | Ordini | Fatturato netto |\n|---|---|---|---|\n| Notebook | 12 | 5 | € 15.038 |\n| Monitor | 20 | 5 | € 8.860 |\n| Audio e video | 19 | 6 | € 7.561 |\n| Arredo ufficio | 22 | 8 | € 7.078 |\n| Connettività | 39 | 7 | € 3.489,30 |\n| Periferiche | 52 | 7 | € 2.559,60 |\n| Accessori | 44 | 6 | € 1.717,10 |\n| Stampa | 9 | 7 | € 1.391,00 |\n\n**Prodotti più venduti:**\n\n1.  LAP-0005 - Notebook Arkon Studio 16 (5 unità - € 8.995)\n2.  MON-0005 - Monitor Lumio 34\" ultrawide (15 unità - € 7.935)\n3.  CAM-0003 - Videobar Clarix Room (10 unità - € 6.990)\n4.  LAP-0001 - Notebook Arkon Pro 14 (3 unità - € 3.447)\n5.  CHA-0002 - Sedia Ergoflex Mesh Pro (7 unità - € 2.723)\n\n*Gli ordini annullati non sono stati inclusi.*",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3376,
+                "outputTokens": 482,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 6115,
+            "completedAt": "2026-11-30T20:37:04.560Z"
+          },
+          {
+            "at": "2026-11-30T20:37:04.568Z",
+            "seq": 8,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Ecco il riepilogo delle vendite per categoria durante settembre 2026:\n\n*   **Totale ordini:** 22\n*   **Fatturato netto (IVA esclusa):** € 47.694\n*   **Unità vendute:** 217\n*   **Importo IVA:** € 10.492,68\n*   **Media ordine:** € 2.167,91\n\n**Dettaglio per categoria:**\n\n| Categoria | Unità (qty) | Ordini | Fatturato netto |\n|---|---|---|---|\n| Notebook | 12 | 5 | € 15.038 |\n| Monitor | 20 | 5 | € 8.860 |\n| Audio e video | 19 | 6 | € 7.561 |\n| Arredo ufficio | 22 | 8 | € 7.078 |\n| Connettività | 39 | 7 | € 3.489,30 |\n| Periferiche | 52 | 7 | € 2.559,60 |\n| Accessori | 44 | 6 | € 1.717,10 |\n| Stampa | 9 | 7 | € 1.391,00 |\n\n**Prodotti più venduti:**\n\n1.  LAP-0005 - Notebook Arkon Studio 16 (5 unità - € 8.995)\n2.  MON-0005 - Monitor Lumio 34\" ultrawide (15 unità - € 7.935)\n3.  CAM-0003 - Videobar Clarix Room (10 unità - € 6.990)\n4.  LAP-0001 - Notebook Arkon Pro 14 (3 unità - € 3.447)\n5.  CHA-0002 - Sedia Ergoflex Mesh Pro (7 unità - € 2.723)\n\n*Gli ordini annullati non sono stati inclusi.*",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:37:04.568Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:36:58.356Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1302,
+            "callStatus": "success",
+            "inputTokens": 2753,
+            "usageSource": "reported",
+            "outputTokens": 70,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:37:04.551Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 6115,
+            "callStatus": "success",
+            "inputTokens": 3376,
+            "usageSource": "reported",
+            "outputTokens": 482,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:36:58.418Z",
+            "id": "c5e2bb9c-a586-48ab-a960-5d5747c1002b",
+            "mode": "execute",
+            "tool": "get_sales_summary",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "top_n": 5,
+              "date_to": "2026-09-30",
+              "group_by": "category",
+              "date_from": "2026-09-01",
+              "include_cancelled": false
+            },
+            "errorCode": null,
+            "durationMs": 11,
+            "argumentsHash": "6e9a5a172891961bab6879d3d861603e6a70fa33460ee4b668449f67f0862eb3",
+            "correlationId": "8b015d54-3c92-4214-b652-89ceb207e953:it1:tool:call_99yq5php",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "8b015d54-3c92-4214-b652-89ceb207e953",
+            "content": [
+              {
+                "text": "Riepilogo delle vendite di settembre 2026 per categoria",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "8b015d54-3c92-4214-b652-89ceb207e953",
+            "content": [
+              {
+                "id": "call_99yq5php",
+                "name": "get_sales_summary",
+                "type": "tool_call",
+                "arguments": {
+                  "date_to": "2026-09-30",
+                  "group_by": "category",
+                  "date_from": "2026-09-01"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "8b015d54-3c92-4214-b652-89ceb207e953",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "period": {
+                    "to": "2026-09-30",
+                    "from": "2026-09-01",
+                    "timezone": "Europe/Rome"
+                  },
+                  "totals": {
+                    "vat": 10492.68,
+                    "units": 217,
+                    "orders": 22,
+                    "revenue_net": 47694,
+                    "avg_order_value": 2167.91,
+                    "cancelled_orders": 0
+                  },
+                  "breakdown": [
+                    {
+                      "key": "notebook",
+                      "label": "Notebook",
+                      "units": 12,
+                      "orders": 5,
+                      "revenue_net": 15038
+                    },
+                    {
+                      "key": "monitor",
+                      "label": "Monitor",
+                      "units": 20,
+                      "orders": 5,
+                      "revenue_net": 8860
+                    },
+                    {
+                      "key": "audio-video",
+                      "label": "Audio e video",
+                      "units": 19,
+                      "orders": 6,
+                      "revenue_net": 7561
+                    },
+                    {
+                      "key": "arredo",
+                      "label": "Arredo ufficio",
+                      "units": 22,
+                      "orders": 8,
+                      "revenue_net": 7078
+                    },
+                    {
+                      "key": "connettivita",
+                      "label": "Connettività",
+                      "units": 39,
+                      "orders": 7,
+                      "revenue_net": 3489.3
+                    },
+                    {
+                      "key": "periferiche",
+                      "label": "Periferiche",
+                      "units": 52,
+                      "orders": 7,
+                      "revenue_net": 2559.6
+                    },
+                    {
+                      "key": "accessori",
+                      "label": "Accessori",
+                      "units": 44,
+                      "orders": 6,
+                      "revenue_net": 1717.1
+                    },
+                    {
+                      "key": "stampa",
+                      "label": "Stampa",
+                      "units": 9,
+                      "orders": 7,
+                      "revenue_net": 1391
+                    }
+                  ],
+                  "definitions": "Fatturato netto = IVA esclusa; ordini annullati esclusi salvo include_cancelled.",
+                  "top_products": [
+                    {
+                      "sku": "LAP-0005",
+                      "name": "Notebook Arkon Studio 16",
+                      "units": 5,
+                      "revenue_net": 8995
+                    },
+                    {
+                      "sku": "MON-0005",
+                      "name": "Monitor Lumio 34\" ultrawide",
+                      "units": 15,
+                      "revenue_net": 7935
+                    },
+                    {
+                      "sku": "CAM-0003",
+                      "name": "Videobar Clarix Room",
+                      "units": 10,
+                      "revenue_net": 6990
+                    },
+                    {
+                      "sku": "LAP-0001",
+                      "name": "Notebook Arkon Pro 14",
+                      "units": 3,
+                      "revenue_net": 3447
+                    },
+                    {
+                      "sku": "CHA-0002",
+                      "name": "Sedia Ergoflex Mesh Pro",
+                      "units": 7,
+                      "revenue_net": 2723
+                    }
+                  ]
+                },
+                "name": "get_sales_summary",
+                "type": "tool_result",
+                "callId": "call_99yq5php"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "8b015d54-3c92-4214-b652-89ceb207e953",
+            "content": [
+              {
+                "text": "Ecco il riepilogo delle vendite per categoria durante settembre 2026:\n\n*   **Totale ordini:** 22\n*   **Fatturato netto (IVA esclusa):** € 47.694\n*   **Unità vendute:** 217\n*   **Importo IVA:** € 10.492,68\n*   **Media ordine:** € 2.167,91\n\n**Dettaglio per categoria:**\n\n| Categoria | Unità (qty) | Ordini | Fatturato netto |\n|---|---|---|---|\n| Notebook | 12 | 5 | € 15.038 |\n| Monitor | 20 | 5 | € 8.860 |\n| Audio e video | 19 | 6 | € 7.561 |\n| Arredo ufficio | 22 | 8 | € 7.078 |\n| Connettività | 39 | 7 | € 3.489,30 |\n| Periferiche | 52 | 7 | € 2.559,60 |\n| Accessori | 44 | 6 | € 1.717,10 |\n| Stampa | 9 | 7 | € 1.391,00 |\n\n**Prodotti più venduti:**\n\n1.  LAP-0005 - Notebook Arkon Studio 16 (5 unità - € 8.995)\n2.  MON-0005 - Monitor Lumio 34\" ultrawide (15 unità - € 7.935)\n3.  CAM-0003 - Videobar Clarix Room (10 unità - € 6.990)\n4.  LAP-0001 - Notebook Arkon Pro 14 (3 unità - € 3.447)\n5.  CHA-0002 - Sedia Ergoflex Mesh Pro (7 unità - € 2.723)\n\n*Gli ordini annullati non sono stati inclusi.*",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:37:04.587Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:36:56.727Z",
+  "finishedAt": "2026-11-30T20:37:04.587Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

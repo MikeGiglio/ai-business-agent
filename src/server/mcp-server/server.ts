@@ -42,6 +42,11 @@ export async function safeExecute(
   const started = Date.now();
   let outcome: ToolOutcome;
   try {
+    // Guasto SIMULATO (solo sandbox di test, dichiarato nello scenario TS-13): il tool fallisce come per un errore
+    // interno, così si verifica che l'agente lo gestisca senza inventare dati.
+    if (tctx.session.kind === 'test_sandbox' && tctx.faults?.includes(tool.name)) {
+      throw new Error(`Guasto simulato su ${tool.name} (solo test)`);
+    }
     outcome = await tool.run(deps, tctx, input as never, meta);
   } catch (e) {
     if (isDomainError(e)) {
@@ -126,6 +131,7 @@ export function buildMcpServer(deps: ToolDeps, claims: McpTokenClaims): McpServe
           session: claims.session,
           runId: claims.runId,
           scopes: claims.scopes,
+          faults: claims.faults,
           correlationId: typeof meta[META.correlationId] === 'string' ? (meta[META.correlationId] as string) : null,
           toolCallId: typeof meta[META.toolCallId] === 'string' ? (meta[META.toolCallId] as string) : null,
         };

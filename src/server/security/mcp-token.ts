@@ -17,6 +17,11 @@ export interface McpTokenClaims {
   session: SessionContext;
   runId: string | null;
   scopes: McpScope[];
+  /**
+   * SOLO TEST (scenario TS-13): tool da far fallire con un guasto simulato. Il server lo rispetta solo se la sessione
+   * è una sandbox di test; il token è firmato col segreto del server, quindi nessun client esterno può impostarlo.
+   */
+  faults?: string[];
 }
 
 const key = (secret: string) => new TextEncoder().encode(secret);
@@ -29,6 +34,7 @@ export async function issueMcpToken(secret: string, claims: McpTokenClaims, ttlS
     acid: claims.session.accessCodeId,
     rid: claims.runId,
     scope: claims.scopes.join(' '),
+    ...(claims.faults?.length ? { flt: claims.faults.slice(0, 10) } : {}),
   })
     .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
     .setSubject(claims.session.userId)
@@ -64,6 +70,10 @@ export async function verifyMcpToken(secret: string, token: string): Promise<Mcp
       },
       runId: typeof payload.rid === 'string' ? payload.rid : null,
       scopes,
+      // I guasti simulati valgono soltanto nelle sandbox di test: altrove vengono ignorati.
+      ...(kind === 'test_sandbox' && Array.isArray(payload.flt)
+        ? { faults: (payload.flt as unknown[]).filter((f): f is string => typeof f === 'string') }
+        : {}),
     };
   } catch {
     return null;

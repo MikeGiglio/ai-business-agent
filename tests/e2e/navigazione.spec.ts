@@ -1,0 +1,79 @@
+import { expect, test } from '@playwright/test';
+
+/** Percorsi principali dell'interfaccia (FASE 11, R25): ogni sezione si apre, protezione dell'accesso, preferenze. */
+const SHOTS = 'docs/evidence/fase-11/e2e';
+
+const SECTIONS = [
+  { label: 'Panoramica', h1: 'Panoramica', slug: 'panoramica' },
+  { label: 'Ordini', h1: 'Ordini', slug: 'ordini' },
+  { label: 'Prodotti', h1: 'Prodotti', slug: 'prodotti' },
+  { label: 'Magazzino', h1: 'Magazzino', slug: 'magazzino' },
+  { label: 'Clienti', h1: 'Clienti', slug: 'clienti' },
+  { label: 'Assistente AI', h1: 'Assistente AI', slug: 'assistente' },
+  { label: "Log dell'agente", h1: "Log dell'agente", slug: 'log-agente' },
+  { label: 'Strumenti MCP', h1: 'Strumenti MCP', slug: 'strumenti-mcp' },
+  { label: 'Test Center', h1: 'Test Center', slug: 'test-center' },
+  { label: 'Architettura', h1: 'Architettura', slug: 'architettura' },
+  { label: 'Documentazione', h1: 'Documentazione', slug: 'documentazione' },
+  { label: 'Impostazioni', h1: 'Impostazioni', slug: 'impostazioni' },
+];
+
+test.describe('accesso', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test('senza sessione le pagine del gestionale riportano all’accesso', async ({ page }) => {
+    await page.goto('/panoramica');
+    await expect(page).toHaveURL(/\/\?sessione=scaduta$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Un agente che chiede prima di scrivere');
+    await expect(page.getByRole('status')).toContainText('La sessione è scaduta');
+    await page.screenshot({ path: `${SHOTS}/accesso.png` });
+  });
+
+  test('un codice demo sbagliato mostra un errore chiaro e non entra', async ({ page }) => {
+    await page.goto('/');
+    await page.getByLabel('Codice demo').fill('CODICE-SBAGLIATO');
+    await page.getByRole('button', { name: 'Entra nella demo' }).click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+  });
+});
+
+test.describe('gestionale', () => {
+  test('ogni sezione si apre dalla barra laterale, senza errori', async ({ page }) => {
+    await page.goto('/panoramica');
+    for (const s of SECTIONS) {
+      await page
+        .getByRole('complementary', { name: 'Navigazione principale' })
+        .getByRole('link', { name: s.label, exact: true })
+        .click();
+      await expect(page.getByRole('heading', { level: 1, name: s.h1 })).toBeVisible();
+      await expect(page.getByText('Qualcosa non ha funzionato')).toHaveCount(0);
+      await page.screenshot({ path: `${SHOTS}/${s.slug}.png` });
+    }
+  });
+
+  test('la barra laterale compressa resta compressa dopo il ricaricamento', async ({ page }) => {
+    await page.goto('/panoramica');
+    await page.getByRole('button', { name: 'Comprimi la barra laterale' }).click();
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Espandi la barra laterale' })).toBeVisible();
+    await page.getByRole('button', { name: 'Espandi la barra laterale' }).click();
+  });
+
+  test('il tema scuro si applica a tutta l’interfaccia', async ({ page }) => {
+    await page.goto('/panoramica');
+    await page.getByRole('button', { name: "Tema dell'interfaccia" }).click();
+    await page.getByRole('menuitemradio', { name: 'Scuro' }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.screenshot({ path: `${SHOTS}/panoramica-scuro.png` });
+    await page.getByRole('button', { name: "Tema dell'interfaccia" }).click();
+    await page.getByRole('menuitemradio', { name: 'Chiaro' }).click();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+  });
+
+  test('un ordine di un’altra sessione o inesistente dà “non trovato”', async ({ page }) => {
+    // Nota: con lo streaming di Next lo stato HTTP resta 200 (intestazioni già inviate); conta ciò che vede l'utente.
+    await page.goto('/ordini/ORD-2026-99999');
+    await expect(page.getByRole('heading', { name: 'Pagina non trovata' })).toBeVisible();
+  });
+});

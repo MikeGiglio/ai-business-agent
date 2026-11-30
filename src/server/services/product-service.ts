@@ -28,6 +28,42 @@ export interface ProductListItem {
   stock_status: StockStatus;
 }
 
+/** Parole ignorate nella ricerca testuale dei prodotti. */
+const SEARCH_STOPWORDS = new Set([
+  'da',
+  'di',
+  'del',
+  'della',
+  'dei',
+  'per',
+  'con',
+  'e',
+  'il',
+  'lo',
+  'la',
+  'i',
+  'gli',
+  'le',
+  'un',
+  'una',
+  'uno',
+  'a',
+  'in',
+  'su',
+  'tra',
+  'fra',
+  'pollici',
+  'pollice',
+  'inch',
+  'in.',
+  'pz',
+  'pezzi',
+  'pezzo',
+  'unità',
+  'modello',
+  'modelli',
+]);
+
 export class ProductService {
   constructor(private readonly db: DbOrTx) {}
 
@@ -77,42 +113,63 @@ export class ProductService {
   /** Ricerca: ogni parola del testo deve comparire in nome, marca, SKU o categoria (senza distinzione maiuscole). */
   async search(ctx: SessionContext, rawInput: unknown, opts: { maxLimit?: number; offset?: number } = {}) {
     const input = parseInput(searchProductsInput, rawInput);
-    const conditions: SQL[] = [eq(products.isActive, true)];
-    for (const token of (input.query ?? '').split(/\s+/).filter((t) => t.length > 0)) {
+    // Parole che non identificano un prodotto (unità di misura, parole vuote): ignorarle evita "0 risultati" per
+    // richieste naturali come «monitor da 27 pollici». Correzione nata dallo scenario TS-01 (FASE 11).
+    const tokens = (input.query ?? '')
+      .toLowerCase()
+      .split(/[\s,;]+/)
+      .map((t) => t.replace(/["'”″]+$/g, ''))
+      .filter((t) => t.length > 0 && !SEARCH_STOPWORDS.has(t));
+    const tokenMatch = (token: string) => {
       const like = `%${escapeLike(token)}%`;
-      conditions.push(
-        or(
-          ilike(products.name, like),
-          ilike(products.brand, like),
-          ilike(products.sku, like),
-          ilike(categories.name, like),
-        )!,
-      );
-    }
+      return or(
+        ilike(products.name, like),
+        ilike(products.brand, like),
+        ilike(products.sku, like),
+        ilike(categories.name, like),
+      )!;
+    };
+    const filters: SQL[] = [eq(products.isActive, true)];
     if (input.category)
-      conditions.push(or(eq(categories.slug, input.category.toLowerCase()), ilike(categories.name, input.category))!);
-    if (input.min_price !== undefined) conditions.push(gte(products.unitPrice, input.min_price.toFixed(2)));
-    if (input.max_price !== undefined) conditions.push(lte(products.unitPrice, input.max_price.toFixed(2)));
-    if (input.in_stock_only) conditions.push(sql`${inventory.quantityOnHand} > 0`);
+      filters.push(or(eq(categories.slug, input.category.toLowerCase()), ilike(categories.name, input.category))!);
+    if (input.min_price !== undefined) filters.push(gte(products.unitPrice, input.min_price.toFixed(2)));
+    if (input.max_price !== undefined) filters.push(lte(products.unitPrice, input.max_price.toFixed(2)));
+    if (input.in_stock_only) filters.push(sql`${inventory.quantityOnHand} > 0`);
 
-    const where = and(...conditions);
     const limit = Math.min(input.limit, opts.maxLimit ?? 25);
-    const rows = await this.baseSelect(ctx)
-      .where(where)
-      .orderBy(asc(products.sku))
-      .limit(limit)
-      .offset(opts.offset ?? 0);
-    const [count] = await this.db
-      .select({ n: sql<number>`count(*)::int` })
-      .from(products)
-      .innerJoin(categories, eq(products.categoryId, categories.id))
-      .innerJoin(inventory, and(eq(inventory.productId, products.id), eq(inventory.sessionId, ctx.sessionId)))
-      .where(where);
-    const total = count?.n ?? 0;
+    const run = async (where: SQL | undefined) => {
+      const rows = await this.baseSelect(ctx)
+        .where(where)
+        .orderBy(asc(products.sku))
+        .limit(limit)
+        .offset(opts.offset ?? 0);
+      const [count] = await this.db
+        .select({ n: sql<number>`count(*)::int` })
+        .from(products)
+        .innerJoin(categories, eq(products.categoryId, categories.id))
+        .innerJoin(inventory, and(eq(inventory.productId, products.id), eq(inventory.sessionId, ctx.sessionId)))
+        .where(where);
+      return { rows, total: count?.n ?? 0 };
+    };
+
+    // 1) Ricerca stretta: TUTTE le parole devono comparire (in nome, marca, SKU o categoria).
+    let { rows, total } = await run(and(...filters, ...tokens.map(tokenMatch)));
+    let relaxed = false;
+    // 2) Nessun risultato con più parole: si accetta ANCHE UNA sola parola e lo si dichiara nel risultato.
+    if (total === 0 && tokens.length > 1) {
+      ({ rows, total } = await run(and(...filters, or(...tokens.map(tokenMatch)))));
+      relaxed = total > 0;
+    }
     return {
       items: rows.map(ProductService.toItem),
       total_matches: total,
       truncated: total > rows.length + (opts.offset ?? 0),
+      ...(relaxed
+        ? {
+            relaxed_match: true,
+            hint: 'Nessun prodotto contiene tutte le parole cercate: questi risultati ne contengono almeno una. Verificare che siano pertinenti.',
+          }
+        : {}),
     };
   }
 

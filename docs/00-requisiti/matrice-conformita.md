@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 10 — 30/11/2026**
+Ultimo aggiornamento: **FASE 11 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -32,12 +32,12 @@ Ultimo aggiornamento: **FASE 10 — 30/11/2026**
 | R20 | D4 Git + README | GitHub (privato) | Installazione pulita FASE 14 | README | 🔧 Git locale + README base; push in attesa dell'accesso GitHub |
 | R21 | D5 Snippet commentati | `agent-loop.ts`, `create-order.tool.ts` | — | Elaborato, `docs/didattica` | ⏳ |
 | R22 | D5 Dichiarazione AI | Registro attività + trailer `Co-Authored-By` nei commit | — | `docs/ai-usage/` | 🔧 avviato |
-| R23 | D6 ≥ 10 scenari | 15 + 3 scenari nel Test Center | Esecuzioni reali | Report test | ⏳ |
-| R24 | D6 Anomalie | Scenari 7, 11, 12, 13 | idem | idem | ⏳ |
-| R25 | D6 Log + screenshot | Export JSON + Playwright | — | `docs/evidence/` | 🔧 esportazione JSON dalla UI e da `npm run logs:export` (6 run reali in `docs/evidence/fase-10/`); screenshot in `docs/evidence/fase-09/`; Playwright in FASE 11 |
-| R26 | D7 Errori dell'agente | Fallimenti dai test ripetuti | — | Elaborato | ⏳ |
-| R27 | D7 Costi per scenario | `ai_usage_ledger` + listino in `ai_models` | — | Elaborato | 🔧 consumi per sessione e per mese, per modello e per giorno; confronto stimato/reale (`ai_cost_reconciliations`); tabelle per scenario in FASE 11 |
-| R28 | D7 Benefici | Tempi manuale vs agente | Prova cronometrata | Elaborato | ⏳ |
+| R23 | D6 ≥ 10 scenari | 15 + 3 scenari nel Test Center | Esecuzioni reali | Report test | ✅ 18 scenari in codice con asserzioni oggettive, eseguiti 3 volte con un modello reale (Ollama qwen3.5:4b): 47/54 superati alla revisione attuale; tabelle generate dai dati in `docs/evidence/fase-11/` |
+| R24 | D6 Anomalie | Scenari 7, 11, 12, 13 | idem | idem | ✅ anomalie e sicurezza: TS-07, TS-10…TS-18 (conferma negata, parametri non validi, ambiguità, fuori ambito, guasto simulato, limite di iterazioni, aggiramento della conferma, prompt injection, isolamento, scadenza); nessuna scrittura non autorizzata in 116 esecuzioni (verifica salvata) |
+| R25 | D6 Log + screenshot | Export JSON + Playwright | — | `docs/evidence/` | ✅ JSON per ogni esecuzione con copia del log (Test Center e `npm run scenarios`), 18 schermate end-to-end (Playwright, 13 test) in `docs/evidence/fase-11/e2e/`, schermate della FASE 09 |
+| R26 | D7 Errori dell'agente | Fallimenti dai test ripetuti | — | Elaborato | 🔧 errori reali classificati nel report FASE 11: conferma chiesta in chat (TS-06/07), chiarimento senza ricerca (TS-11), poesia (TS-12), allucinazione di dati (TS-14); più 2 difetti di asserzione e 1 del tool trovati e corretti; stesura nell'elaborato (FASE 15) |
+| R27 | D7 Costi per scenario | `ai_usage_ledger` + listino in `ai_models` | — | Elaborato | 🔧 token, tempi e costo stimato per scenario nelle tabelle del Test Center (modello locale: costo 0); confronto con Haiku 5.5 quando arriva la chiave; stimato/reale in Consumi AI |
+| R28 | D7 Benefici | Tempi manuale vs agente | Prova cronometrata | Elaborato | ⏳ tempi dell'agente misurati per ogni scenario; la prova cronometrata "a mano" va fatta dallo studente (non si inventano tempi umani): procedura nel report FASE 11 |
 
 ## B. Correzioni architetturali obbligatorie richieste dallo studente (C)
 
@@ -51,7 +51,7 @@ Ultimo aggiornamento: **FASE 10 — 30/11/2026**
 | C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 tabella `ai_models` + seed verificato |
 | C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ✅ `ProviderCircuitBreaker` (4 test), `/api/health` per componente, modello senza chiave → 409 chiaro; prova API reale senza chiavi cloud; pagina "Stato del sistema" con controlli reali (DB, MCP via HTTP, modelli) |
 | C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |
-| C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 spike, CLI (FASE 07) e API web (FASE 08) reali; mock vietato nella chat web |
+| C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 spike, CLI (FASE 07) e API web (FASE 08) reali; mock vietato nella chat web; Test Center: esiti solo da esecuzioni reali, salvati con log, commit e modello, tabelle generate dal DB |
 | C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | 🔧 guide 00–06 |
 
 ## C. Requisiti aggiuntivi dello studente (U)
@@ -72,7 +72,7 @@ Ultimo aggiornamento: **FASE 10 — 30/11/2026**
 | U12 | Products, Inventory, Customers, Orders (creazione e annullamento manuali) | 09 | ✅ elenchi con filtri e ricerca; dettaglio ordine e cliente; nuovo ordine, annullamento e rettifica di magazzino manuali con anteprima del server e audit |
 | U13 | Pagina MCP Tools (schemi, R/W, esempi, effetti) | 09 | ✅ pagina letta dal registro dei tool del server: descrizione, R/W, effetti, schema JSON, esempio, chiamate della sessione |
 | U14 | Agent Logs | 10 | ✅ esecuzioni con filtri, dettaglio, esportazione JSON; chiamate MCP; consumi AI; stato del sistema; audit (admin) |
-| U15 | Test Center interattivo (riesecuzione) | 11 | 🔧 scenari pianificati visibili; esecuzione ed esiti in FASE 11 (nessun risultato mostrato prima di essere eseguito) |
+| U15 | Test Center interattivo (riesecuzione) | 11 | ✅ esecuzione dall'interfaccia (singola o «Esegui tutti»), scelta del modello, esiti per scenario e per modello, dettaglio con asserzioni e download del log; revisioni delle definizioni tracciate |
 | U16 | Diagrammi consultabili nella piattaforma | 09, 13 | ✅ diagrammi Mermaid disegnati dai sorgenti di docs/diagrams (casi d'uso PlantUML: SVG in FASE 13) |
 | U17 | Documentazione integrata | 09, 13 | ✅ i documenti di docs/ letti dal repository (requisiti, architettura, ADR, guide, report, registro AI), con lista consentita dei percorsi |
 | U18 | Settings: provider/modello, iterazioni, consumi; impostazioni sensibili solo admin | 08, 09 | ✅ preferenze modello e iterazioni (solo più basse), stato dei modelli, budget residuo, ripristino demo; impostazioni globali solo admin (con tetto dal server e audit) |

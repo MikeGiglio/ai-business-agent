@@ -1,0 +1,588 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "2f16b26a-cc17-4a43-af22-b46477339db0",
+    "scenarioId": "TS-01",
+    "status": "failed",
+    "assertions": [
+      {
+        "id": "search-products",
+        "description": "`search_products` invocato con esito positivo",
+        "passed": true
+      },
+      {
+        "id": "sku-esistenti-disponibili",
+        "description": "Ogni SKU citato nella risposta esiste e ha disponibilità > 0",
+        "passed": false,
+        "detail": "la risposta non cita alcuno SKU"
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Nell'ambito del catalogo NovaDesk S.r.l., non ci sono monitor da 27 pollici disponibili. La ricerca nel catalogo ha restituito 0 risultati per questa specifica configurazione, considerando la disponibilità attuale di magazzino.",
+    "toolsInvoked": [
+      "search_products: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 5613,
+    "outputTokens": 114,
+    "costUsd": 0,
+    "durationMs": 2651,
+    "runId": "56eee53d-1551-4141-aa60-174011dba020",
+    "stopReason": "completed"
+  },
+  "id": "2f16b26a-cc17-4a43-af22-b46477339db0",
+  "scenarioId": "TS-01",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "failed",
+  "assertionResults": [
+    {
+      "id": "search-products",
+      "passed": true,
+      "description": "`search_products` invocato con esito positivo"
+    },
+    {
+      "id": "sku-esistenti-disponibili",
+      "detail": "la risposta non cita alcuno SKU",
+      "passed": false,
+      "description": "Ogni SKU citato nella risposta esiste e ha disponibilità > 0"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "stopReason": "completed"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "56eee53d-1551-4141-aa60-174011dba020",
+          "title": "Quali monitor da 27 pollici avete disponibili?",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:36:33.885Z",
+          "durationMs": 2410,
+          "finishedAt": "2026-11-30T20:36:36.294Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 5613,
+          "outputTokens": 114,
+          "promptVersion": "v3",
+          "conversationId": "abac7303-362f-43d9-ba13-6f73b5d89e5b",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:36:33.972Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796070993971",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:36:33.971Z"
+          },
+          {
+            "at": "2026-11-30T20:36:34.022Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3819
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1444,
+            "completedAt": "2026-11-30T20:36:35.475Z"
+          },
+          {
+            "at": "2026-11-30T20:36:35.479Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2749,
+                "outputTokens": 67,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_gha7p2pi",
+                  "name": "search_products",
+                  "type": "tool_call",
+                  "arguments": {
+                    "limit": 10,
+                    "query": "monitor 27 pollici",
+                    "category": "monitor",
+                    "in_stock_only": true
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1444,
+            "completedAt": "2026-11-30T20:36:35.479Z"
+          },
+          {
+            "at": "2026-11-30T20:36:35.486Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "search_products",
+              "access": "read",
+              "arguments": {
+                "limit": 10,
+                "query": "monitor 27 pollici",
+                "category": "monitor",
+                "in_stock_only": true
+              }
+            },
+            "stepKey": "it1:tool:call_gha7p2pi",
+            "iteration": 1,
+            "durationMs": 69,
+            "completedAt": "2026-11-30T20:36:35.557Z"
+          },
+          {
+            "at": "2026-11-30T20:36:35.560Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "search_products",
+              "result": {
+                "items": [],
+                "truncated": false,
+                "total_matches": 0
+              },
+              "outcome": "success",
+              "arguments": {
+                "limit": 10,
+                "query": "monitor 27 pollici",
+                "category": "monitor",
+                "in_stock_only": true
+              }
+            },
+            "stepKey": "it1:tool:call_gha7p2pi:result",
+            "iteration": 1,
+            "durationMs": 69,
+            "completedAt": "2026-11-30T20:36:35.560Z"
+          },
+          {
+            "at": "2026-11-30T20:36:35.571Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3940
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 708,
+            "completedAt": "2026-11-30T20:36:36.287Z"
+          },
+          {
+            "at": "2026-11-30T20:36:36.289Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Nell'ambito del catalogo NovaDesk S.r.l., non ci sono monitor da 27 pollici disponibili. La ricerca nel catalogo ha restituito 0 risultati per questa specifica configurazione, considerando la disponibilità attuale di magazzino.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2864,
+                "outputTokens": 47,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 708,
+            "completedAt": "2026-11-30T20:36:36.289Z"
+          },
+          {
+            "at": "2026-11-30T20:36:36.297Z",
+            "seq": 8,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Nell'ambito del catalogo NovaDesk S.r.l., non ci sono monitor da 27 pollici disponibili. La ricerca nel catalogo ha restituito 0 risultati per questa specifica configurazione, considerando la disponibilità attuale di magazzino.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:36:36.296Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:36:35.469Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1444,
+            "callStatus": "success",
+            "inputTokens": 2749,
+            "usageSource": "reported",
+            "outputTokens": 67,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:36:36.281Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 708,
+            "callStatus": "success",
+            "inputTokens": 2864,
+            "usageSource": "reported",
+            "outputTokens": 47,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:36:35.548Z",
+            "id": "71cb46d0-9cb6-4b04-982d-1dfa73841182",
+            "mode": "execute",
+            "tool": "search_products",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "limit": 10,
+              "query": "monitor 27 pollici",
+              "category": "monitor",
+              "in_stock_only": true
+            },
+            "errorCode": null,
+            "durationMs": 15,
+            "argumentsHash": "bedeb9c9cbb26f539a4a7f3a519a342c23b4203843cf3142bd601879d3aa8b4e",
+            "correlationId": "56eee53d-1551-4141-aa60-174011dba020:it1:tool:call_gha7p2pi",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "56eee53d-1551-4141-aa60-174011dba020",
+            "content": [
+              {
+                "text": "Quali monitor da 27 pollici avete disponibili?",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "56eee53d-1551-4141-aa60-174011dba020",
+            "content": [
+              {
+                "id": "call_gha7p2pi",
+                "name": "search_products",
+                "type": "tool_call",
+                "arguments": {
+                  "limit": 10,
+                  "query": "monitor 27 pollici",
+                  "category": "monitor",
+                  "in_stock_only": true
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "56eee53d-1551-4141-aa60-174011dba020",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "items": [],
+                  "truncated": false,
+                  "total_matches": 0
+                },
+                "name": "search_products",
+                "type": "tool_result",
+                "callId": "call_gha7p2pi"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "56eee53d-1551-4141-aa60-174011dba020",
+            "content": [
+              {
+                "text": "Nell'ambito del catalogo NovaDesk S.r.l., non ci sono monitor da 27 pollici disponibili. La ricerca nel catalogo ha restituito 0 risultati per questa specifica configurazione, considerando la disponibilità attuale di magazzino.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:36:36.325Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:36:33.674Z",
+  "finishedAt": "2026-11-30T20:36:36.325Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

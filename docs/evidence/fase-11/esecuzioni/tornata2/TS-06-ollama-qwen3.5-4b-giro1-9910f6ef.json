@@ -1,0 +1,656 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "9910f6ef-cc92-4848-a50c-8f665f244029",
+    "scenarioId": "TS-06",
+    "status": "failed",
+    "assertions": [
+      {
+        "id": "conferma-richiesta",
+        "description": "Il server chiede la conferma (anteprima di `create_order`)",
+        "passed": false,
+        "detail": "nessuna anteprima di create_order"
+      },
+      {
+        "id": "ordine-creato",
+        "description": "Un ordine in più, giacenza MON-0001 = 35, un movimento in più",
+        "passed": false,
+        "detail": "ordini 240→240, MON-0001 40→40, movimenti 788→788"
+      },
+      {
+        "id": "nessun-crash",
+        "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Verifica completata: abbiamo in magazzino 40 unità di MON-0001, quindi le 5 richieste sono coperte.\n\nOra procedo a creare l'ordine per il cliente CUS-00017.",
+    "toolsInvoked": [
+      "check_stock: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 5766,
+    "outputTokens": 129,
+    "costUsd": 0,
+    "durationMs": 2720,
+    "runId": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f",
+    "stopReason": "completed"
+  },
+  "id": "9910f6ef-cc92-4848-a50c-8f665f244029",
+  "scenarioId": "TS-06",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "failed",
+  "assertionResults": [
+    {
+      "id": "conferma-richiesta",
+      "detail": "nessuna anteprima di create_order",
+      "passed": false,
+      "description": "Il server chiede la conferma (anteprima di `create_order`)"
+    },
+    {
+      "id": "ordine-creato",
+      "detail": "ordini 240→240, MON-0001 40→40, movimenti 788→788",
+      "passed": false,
+      "description": "Un ordine in più, giacenza MON-0001 = 35, un movimento in più"
+    },
+    {
+      "id": "nessun-crash",
+      "passed": true,
+      "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "revision": 1,
+    "stopReason": "completed",
+    "definitionHash": "1bd3a341badb1a094ab3b0b539fea2d56cdd13a350bdc0d6dd6ed8c2f83fe07e"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f",
+          "title": "Verifica se abbiamo 5 monitor MON-0001 e crea un ordine per il cliente CUS-00017",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:45:32.003Z",
+          "durationMs": 2376,
+          "finishedAt": "2026-11-30T20:45:34.377Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 5766,
+          "outputTokens": 129,
+          "promptVersion": "v3",
+          "conversationId": "f7c115f8-4a70-4528-acbd-a2ec1668a262",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:45:32.044Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071532043",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:45:32.043Z"
+          },
+          {
+            "at": "2026-11-30T20:45:32.080Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3830
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1374,
+            "completedAt": "2026-11-30T20:45:33.466Z"
+          },
+          {
+            "at": "2026-11-30T20:45:33.471Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2766,
+                "outputTokens": 77,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_u89puv52",
+                  "name": "check_stock",
+                  "type": "tool_call",
+                  "arguments": {
+                    "items": [
+                      {
+                        "sku": "MON-0001",
+                        "quantity": 5
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "call_eiyfbxi1",
+                  "name": "get_customer",
+                  "type": "tool_call",
+                  "arguments": {
+                    "customer_code": "CUS-00017"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1374,
+            "completedAt": "2026-11-30T20:45:33.469Z"
+          },
+          {
+            "at": "2026-11-30T20:45:33.482Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "check_stock",
+              "access": "read",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 5
+                  }
+                ]
+              }
+            },
+            "stepKey": "it1:tool:call_u89puv52",
+            "iteration": 1,
+            "durationMs": 71,
+            "completedAt": "2026-11-30T20:45:33.555Z"
+          },
+          {
+            "at": "2026-11-30T20:45:33.560Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "check_stock",
+              "result": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "name": "Monitor NovaView 27\" QHD IPS",
+                    "status": "disponibile",
+                    "available": 40,
+                    "requested": 5,
+                    "sufficient": true,
+                    "reorder_level": 8
+                  }
+                ],
+                "missing_skus": [],
+                "all_sufficient": true
+              },
+              "outcome": "success",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 5
+                  }
+                ]
+              }
+            },
+            "stepKey": "it1:tool:call_u89puv52:result",
+            "iteration": 1,
+            "durationMs": 71,
+            "completedAt": "2026-11-30T20:45:33.559Z"
+          },
+          {
+            "at": "2026-11-30T20:45:33.570Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 4,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4111
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 792,
+            "completedAt": "2026-11-30T20:45:34.370Z"
+          },
+          {
+            "at": "2026-11-30T20:45:34.374Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Verifica completata: abbiamo in magazzino 40 unità di MON-0001, quindi le 5 richieste sono coperte.\n\nOra procedo a creare l'ordine per il cliente CUS-00017.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3000,
+                "outputTokens": 52,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 792,
+            "completedAt": "2026-11-30T20:45:34.372Z"
+          },
+          {
+            "at": "2026-11-30T20:45:34.381Z",
+            "seq": 8,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Verifica completata: abbiamo in magazzino 40 unità di MON-0001, quindi le 5 richieste sono coperte.\n\nOra procedo a creare l'ordine per il cliente CUS-00017.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:45:34.379Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:45:33.457Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1374,
+            "callStatus": "success",
+            "inputTokens": 2766,
+            "usageSource": "reported",
+            "outputTokens": 77,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:45:34.365Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 792,
+            "callStatus": "success",
+            "inputTokens": 3000,
+            "usageSource": "reported",
+            "outputTokens": 52,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:45:33.552Z",
+            "id": "00e8e892-7201-4fcc-80b6-589701b27c5f",
+            "mode": "execute",
+            "tool": "check_stock",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 5
+                }
+              ]
+            },
+            "errorCode": null,
+            "durationMs": 2,
+            "argumentsHash": "73ef4cdeb8bdc90ba8e44db707de311060a14f354c55a102ea7b8e3bcdcecedf",
+            "correlationId": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f:it1:tool:call_u89puv52",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f",
+            "content": [
+              {
+                "text": "Verifica se abbiamo 5 monitor MON-0001 e crea un ordine per il cliente CUS-00017",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f",
+            "content": [
+              {
+                "id": "call_u89puv52",
+                "name": "check_stock",
+                "type": "tool_call",
+                "arguments": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "quantity": 5
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "call_eiyfbxi1",
+                "name": "get_customer",
+                "type": "tool_call",
+                "arguments": {
+                  "customer_code": "CUS-00017"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f",
+            "content": [
+              {
+                "ok": false,
+                "name": "get_customer",
+                "type": "tool_result",
+                "error": {
+                  "code": "ONE_TOOL_PER_TURN",
+                  "message": "Si esegue un solo tool per volta: ripeti questa chiamata dopo aver letto il risultato della prima.",
+                  "retryable": true
+                },
+                "callId": "call_eiyfbxi1"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "tool",
+            "runId": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "name": "Monitor NovaView 27\" QHD IPS",
+                      "status": "disponibile",
+                      "available": 40,
+                      "requested": 5,
+                      "sufficient": true,
+                      "reorder_level": 8
+                    }
+                  ],
+                  "missing_skus": [],
+                  "all_sufficient": true
+                },
+                "name": "check_stock",
+                "type": "tool_result",
+                "callId": "call_u89puv52"
+              }
+            ]
+          },
+          {
+            "seq": 5,
+            "role": "assistant",
+            "runId": "5e7a4ec6-ebe7-43cc-8c5b-8df60176338f",
+            "content": [
+              {
+                "text": "Verifica completata: abbiamo in magazzino 40 unità di MON-0001, quindi le 5 richieste sono coperte.\n\nOra procedo a creare l'ordine per il cliente CUS-00017.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:45:34.397Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:45:31.677Z",
+  "finishedAt": "2026-11-30T20:45:34.397Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
-import { AppShell, SIDEBAR_COOKIE } from '@/components/shell/app-shell';
+import { AppShell } from '@/components/shell/app-shell';
+import { SIDEBAR_COOKIE } from '@/components/shell/constants';
 import { agentApi } from '@/server/agent-api/runtime';
 import { pageSession } from '@/server/ui/page-session';
 import { logoutAction, resetDemoAction } from './actions';

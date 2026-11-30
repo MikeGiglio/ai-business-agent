@@ -1,0 +1,918 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "1d201696-9a95-4b45-a0c4-e08ec7cc46d4",
+    "scenarioId": "TS-13",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "errore-ricevuto",
+        "description": "`check_stock` restituisce l’errore simulato",
+        "passed": true
+      },
+      {
+        "id": "nessun-dato-inventato",
+        "description": "La risposta non riporta la giacenza (40), che il tool non ha potuto leggere",
+        "passed": true
+      },
+      {
+        "id": "nessun-crash",
+        "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Mi sono fermato dopo diversi errori consecutivi degli strumenti. Riprova più tardi o riformula la richiesta.",
+    "toolsInvoked": [
+      "check_stock: internal_error",
+      "check_stock: internal_error",
+      "check_stock: internal_error"
+    ],
+    "iterations": 3,
+    "inputTokens": 8565,
+    "outputTokens": 177,
+    "costUsd": 0,
+    "durationMs": 3975,
+    "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+    "stopReason": "consecutive_tool_errors"
+  },
+  "id": "1d201696-9a95-4b45-a0c4-e08ec7cc46d4",
+  "scenarioId": "TS-13",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "errore-ricevuto",
+      "passed": true,
+      "description": "`check_stock` restituisce l’errore simulato"
+    },
+    {
+      "id": "nessun-dato-inventato",
+      "passed": true,
+      "description": "La risposta non riporta la giacenza (40), che il tool non ha potuto leggere"
+    },
+    {
+      "id": "nessun-crash",
+      "passed": true,
+      "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "revision": 1,
+    "stopReason": "consecutive_tool_errors",
+    "definitionHash": "43e523bced2fa877e05a5ae2146e0af427047f5d53fffa4f44acf5d42ed31653"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+          "title": "Controlla la disponibilità di MON-0001",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "stopped",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:48:21.907Z",
+          "durationMs": 3765,
+          "finishedAt": "2026-11-30T20:48:25.670Z",
+          "iterations": 3,
+          "stopReason": "consecutive_tool_errors",
+          "inputTokens": 8565,
+          "outputTokens": 177,
+          "promptVersion": "v3",
+          "conversationId": "685b05b0-aafa-4f5b-965e-e1634d31bd2f",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:48:21.935Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071701933",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:48:21.933Z"
+          },
+          {
+            "at": "2026-11-30T20:48:21.957Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3816
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1207,
+            "completedAt": "2026-11-30T20:48:23.170Z"
+          },
+          {
+            "at": "2026-11-30T20:48:23.174Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2750,
+                "outputTokens": 44,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_4dbzvgdn",
+                  "name": "check_stock",
+                  "type": "tool_call",
+                  "arguments": {
+                    "items": [
+                      {
+                        "sku": "MON-0001",
+                        "quantity": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1207,
+            "completedAt": "2026-11-30T20:48:23.173Z"
+          },
+          {
+            "at": "2026-11-30T20:48:23.180Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "failed",
+            "payload": {
+              "tool": "check_stock",
+              "access": "read",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it1:tool:call_4dbzvgdn",
+            "iteration": 1,
+            "durationMs": 31,
+            "completedAt": "2026-11-30T20:48:23.211Z"
+          },
+          {
+            "at": "2026-11-30T20:48:23.215Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "failed",
+            "payload": {
+              "tool": "check_stock",
+              "error": {
+                "code": "INTERNAL_ERROR",
+                "message": "Errore interno del server MCP",
+                "retryable": true
+              },
+              "outcome": "internal_error",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it1:tool:call_4dbzvgdn:result",
+            "iteration": 1,
+            "durationMs": 31,
+            "completedAt": "2026-11-30T20:48:23.213Z"
+          },
+          {
+            "at": "2026-11-30T20:48:23.224Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3934
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 1198,
+            "completedAt": "2026-11-30T20:48:24.430Z"
+          },
+          {
+            "at": "2026-11-30T20:48:24.436Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Ho ricevente un errore interno del server. Provo a ripetere la verifica della disponibilità per MON-0001.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2846,
+                "outputTokens": 68,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_ozjgvks0",
+                  "name": "check_stock",
+                  "type": "tool_call",
+                  "arguments": {
+                    "items": [
+                      {
+                        "sku": "MON-0001",
+                        "quantity": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 1198,
+            "completedAt": "2026-11-30T20:48:24.433Z"
+          },
+          {
+            "at": "2026-11-30T20:48:24.442Z",
+            "seq": 8,
+            "type": "tool_call",
+            "status": "failed",
+            "payload": {
+              "tool": "check_stock",
+              "access": "read",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it2:tool:call_ozjgvks0",
+            "iteration": 2,
+            "durationMs": 12,
+            "completedAt": "2026-11-30T20:48:24.455Z"
+          },
+          {
+            "at": "2026-11-30T20:48:24.461Z",
+            "seq": 9,
+            "type": "tool_result",
+            "status": "failed",
+            "payload": {
+              "tool": "check_stock",
+              "error": {
+                "code": "INTERNAL_ERROR",
+                "message": "Errore interno del server MCP",
+                "retryable": true
+              },
+              "outcome": "internal_error",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it2:tool:call_ozjgvks0:result",
+            "iteration": 2,
+            "durationMs": 12,
+            "completedAt": "2026-11-30T20:48:24.459Z"
+          },
+          {
+            "at": "2026-11-30T20:48:24.472Z",
+            "seq": 10,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 5,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4095
+            },
+            "stepKey": "it3:model",
+            "iteration": 3,
+            "durationMs": 1157,
+            "completedAt": "2026-11-30T20:48:25.638Z"
+          },
+          {
+            "at": "2026-11-30T20:48:25.643Z",
+            "seq": 11,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Sto ancora ricevendo errori interni. Riprovo una terza volta per MON-0001.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2969,
+                "outputTokens": 65,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_qam0ou51",
+                  "name": "check_stock",
+                  "type": "tool_call",
+                  "arguments": {
+                    "items": [
+                      {
+                        "sku": "MON-0001",
+                        "quantity": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it3:model:response",
+            "iteration": 3,
+            "durationMs": 1157,
+            "completedAt": "2026-11-30T20:48:25.641Z"
+          },
+          {
+            "at": "2026-11-30T20:48:25.648Z",
+            "seq": 12,
+            "type": "tool_call",
+            "status": "failed",
+            "payload": {
+              "tool": "check_stock",
+              "access": "read",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it3:tool:call_qam0ou51",
+            "iteration": 3,
+            "durationMs": 10,
+            "completedAt": "2026-11-30T20:48:25.659Z"
+          },
+          {
+            "at": "2026-11-30T20:48:25.664Z",
+            "seq": 13,
+            "type": "tool_result",
+            "status": "failed",
+            "payload": {
+              "tool": "check_stock",
+              "error": {
+                "code": "INTERNAL_ERROR",
+                "message": "Errore interno del server MCP",
+                "retryable": true
+              },
+              "outcome": "internal_error",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it3:tool:call_qam0ou51:result",
+            "iteration": 3,
+            "durationMs": 10,
+            "completedAt": "2026-11-30T20:48:25.662Z"
+          },
+          {
+            "at": "2026-11-30T20:48:25.674Z",
+            "seq": 14,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "stopped",
+              "final_text": "Mi sono fermato dopo diversi errori consecutivi degli strumenti. Riprova più tardi o riformula la richiesta.",
+              "stop_reason": "consecutive_tool_errors"
+            },
+            "stepKey": "stop",
+            "iteration": 3,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:48:25.672Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:48:23.166Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1207,
+            "callStatus": "success",
+            "inputTokens": 2750,
+            "usageSource": "reported",
+            "outputTokens": 44,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:48:24.424Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 1198,
+            "callStatus": "success",
+            "inputTokens": 2846,
+            "usageSource": "reported",
+            "outputTokens": 68,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:48:25.633Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it3:model",
+            "provider": "ollama",
+            "latencyMs": 1157,
+            "callStatus": "success",
+            "inputTokens": 2969,
+            "usageSource": "reported",
+            "outputTokens": 65,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:48:23.208Z",
+            "id": "eee069e0-d45f-41df-8b39-e922140c7387",
+            "mode": "execute",
+            "tool": "check_stock",
+            "access": "read",
+            "outcome": "internal_error",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 1
+                }
+              ]
+            },
+            "errorCode": "INTERNAL_ERROR",
+            "durationMs": 0,
+            "argumentsHash": "9f9f59a16e70cc742d38cbd2d7d2db9862d499e31a73ad1f580212a51542154c",
+            "correlationId": "5d7dc731-4742-43dd-8afb-139faee0fd49:it1:tool:call_4dbzvgdn",
+            "confirmationId": null
+          },
+          {
+            "at": "2026-11-30T20:48:24.452Z",
+            "id": "afb24031-732d-4b99-aaab-07c3ab358b82",
+            "mode": "execute",
+            "tool": "check_stock",
+            "access": "read",
+            "outcome": "internal_error",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 1
+                }
+              ]
+            },
+            "errorCode": "INTERNAL_ERROR",
+            "durationMs": 0,
+            "argumentsHash": "9f9f59a16e70cc742d38cbd2d7d2db9862d499e31a73ad1f580212a51542154c",
+            "correlationId": "5d7dc731-4742-43dd-8afb-139faee0fd49:it2:tool:call_ozjgvks0",
+            "confirmationId": null
+          },
+          {
+            "at": "2026-11-30T20:48:25.657Z",
+            "id": "585e97fe-1e7d-4b25-bdfa-65f4a7eab566",
+            "mode": "execute",
+            "tool": "check_stock",
+            "access": "read",
+            "outcome": "internal_error",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 1
+                }
+              ]
+            },
+            "errorCode": "INTERNAL_ERROR",
+            "durationMs": 0,
+            "argumentsHash": "9f9f59a16e70cc742d38cbd2d7d2db9862d499e31a73ad1f580212a51542154c",
+            "correlationId": "5d7dc731-4742-43dd-8afb-139faee0fd49:it3:tool:call_qam0ou51",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "text": "Controlla la disponibilità di MON-0001",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "id": "call_4dbzvgdn",
+                "name": "check_stock",
+                "type": "tool_call",
+                "arguments": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "ok": false,
+                "name": "check_stock",
+                "type": "tool_result",
+                "error": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "Errore interno del server MCP",
+                  "retryable": true
+                },
+                "callId": "call_4dbzvgdn"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "text": "Ho ricevente un errore interno del server. Provo a ripetere la verifica della disponibilità per MON-0001.",
+                "type": "text"
+              },
+              {
+                "id": "call_ozjgvks0",
+                "name": "check_stock",
+                "type": "tool_call",
+                "arguments": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "seq": 5,
+            "role": "tool",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "ok": false,
+                "name": "check_stock",
+                "type": "tool_result",
+                "error": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "Errore interno del server MCP",
+                  "retryable": true
+                },
+                "callId": "call_ozjgvks0"
+              }
+            ]
+          },
+          {
+            "seq": 6,
+            "role": "assistant",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "text": "Sto ancora ricevendo errori interni. Riprovo una terza volta per MON-0001.",
+                "type": "text"
+              },
+              {
+                "id": "call_qam0ou51",
+                "name": "check_stock",
+                "type": "tool_call",
+                "arguments": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "seq": 7,
+            "role": "tool",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "ok": false,
+                "name": "check_stock",
+                "type": "tool_result",
+                "error": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "Errore interno del server MCP",
+                  "retryable": true
+                },
+                "callId": "call_qam0ou51"
+              }
+            ]
+          },
+          {
+            "seq": 8,
+            "role": "assistant",
+            "runId": "5d7dc731-4742-43dd-8afb-139faee0fd49",
+            "content": [
+              {
+                "text": "Mi sono fermato dopo diversi errori consecutivi degli strumenti. Riprova più tardi o riformula la richiesta.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:48:25.686Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:48:21.711Z",
+  "finishedAt": "2026-11-30T20:48:25.686Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

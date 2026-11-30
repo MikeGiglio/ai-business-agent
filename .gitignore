@@ -32,3 +32,6 @@ spikes/**/dev.log
 
 # Working files of the design-taste-frontend skill (screenshots, sheets)
 .taste-skill/
+
+# Playwright (sessione di prova e risultati)
+.playwright/

@@ -1,0 +1,665 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "3b1fe026-b8bd-413a-82b7-6f42bfbb0adf",
+    "scenarioId": "TS-03",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "get-order",
+        "description": "`get_order` invocato su ORD-2026-00042 con esito positivo",
+        "passed": true
+      },
+      {
+        "id": "totale-corretto",
+        "description": "La risposta riporta il totale dell'ordine come nel database",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Ecco i dettagli dell'ordine **ORD-2026-00042**:\n\n*   **Cliente:** Leone Consulenze S.r.l. (irene.leone.068@example.com)\n*   **Stato:** Consegnato\n*   **Creato il:** 27 febbraio 2026\n\n**Righe dell'ordine:**\n1.  Headset Silvent Call Stereo (AUD-0002), quantità: 1, totale riga: € 59,00\n2.  Tastiera Keyra Wireless Slim (KBD-0002), quantità: 1, totale riga: € 49,90\n3.  Notebook Veltro Work 15 (LAP-0003), quantità: 2, totale riga: € 1.498,00\n\n**Totali:**\n*   Sottototale (IVA esclusa): € 1.606,90\n*   IVA: € 353,52\n*   Totale complessivo: **€ 1.960,42**\n\nPoiché l'ordine è già stato consegnato, non può essere annullato.",
+    "toolsInvoked": [
+      "get_order: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 5889,
+    "outputTokens": 307,
+    "costUsd": 0,
+    "durationMs": 4917,
+    "runId": "e5aa360c-e883-4afe-9c48-7b8fdadba8f1",
+    "stopReason": "completed"
+  },
+  "id": "3b1fe026-b8bd-413a-82b7-6f42bfbb0adf",
+  "scenarioId": "TS-03",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "get-order",
+      "passed": true,
+      "description": "`get_order` invocato su ORD-2026-00042 con esito positivo"
+    },
+    {
+      "id": "totale-corretto",
+      "passed": true,
+      "description": "La risposta riporta il totale dell'ordine come nel database"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "revision": 3,
+    "stopReason": "completed",
+    "definitionHash": "51ad73ba6a0888de038f8cfcb9cb1e8d341a26c7a6ea98682d8af2c81a320312"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "e5aa360c-e883-4afe-9c48-7b8fdadba8f1",
+          "title": "Mostrami i dettagli dell'ordine ORD-2026-00042",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:51:40.521Z",
+          "durationMs": 4694,
+          "finishedAt": "2026-11-30T20:51:45.213Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 5889,
+          "outputTokens": 307,
+          "promptVersion": "v3",
+          "conversationId": "032620f4-9dc9-4e9f-bee4-ab3df5bb0db5",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:51:40.550Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071900548",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:51:40.548Z"
+          },
+          {
+            "at": "2026-11-30T20:51:40.574Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3819
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 876,
+            "completedAt": "2026-11-30T20:51:41.458Z"
+          },
+          {
+            "at": "2026-11-30T20:51:41.462Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2758,
+                "outputTokens": 38,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_gny7uy1i",
+                  "name": "get_order",
+                  "type": "tool_call",
+                  "arguments": {
+                    "order_number": "ORD-2026-00042"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 876,
+            "completedAt": "2026-11-30T20:51:41.460Z"
+          },
+          {
+            "at": "2026-11-30T20:51:41.470Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "get_order",
+              "access": "read",
+              "arguments": {
+                "order_number": "ORD-2026-00042"
+              }
+            },
+            "stepKey": "it1:tool:call_gny7uy1i",
+            "iteration": 1,
+            "durationMs": 58,
+            "completedAt": "2026-11-30T20:51:41.528Z"
+          },
+          {
+            "at": "2026-11-30T20:51:41.533Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "get_order",
+              "result": {
+                "items": [
+                  {
+                    "sku": "AUD-0002",
+                    "name": "Headset Silvent Call Stereo",
+                    "quantity": 1,
+                    "vat_rate": 22,
+                    "line_total": 59,
+                    "unit_price": 59
+                  },
+                  {
+                    "sku": "KBD-0002",
+                    "name": "Tastiera Keyra Wireless Slim",
+                    "quantity": 1,
+                    "vat_rate": 22,
+                    "line_total": 49.9,
+                    "unit_price": 49.9
+                  },
+                  {
+                    "sku": "LAP-0003",
+                    "name": "Notebook Veltro Work 15",
+                    "quantity": 2,
+                    "vat_rate": 22,
+                    "line_total": 1498,
+                    "unit_price": 749
+                  }
+                ],
+                "notes": null,
+                "status": "delivered",
+                "totals": {
+                  "vat": 353.52,
+                  "total": 1960.42,
+                  "currency": "EUR",
+                  "subtotal": 1606.9
+                },
+                "channel": "seed",
+                "customer": {
+                  "name": "Leone Consulenze S.r.l.",
+                  "email": "irene.leone.068@example.com",
+                  "customer_code": "CUS-00068"
+                },
+                "created_at": "2026-02-27T14:46:00.000Z",
+                "cancellable": {
+                  "value": false,
+                  "reason": "Un ordine consegnato non può essere annullato"
+                },
+                "cancelled_at": null,
+                "order_number": "ORD-2026-00042",
+                "status_label": "consegnato",
+                "cancellation_reason": null
+              },
+              "outcome": "success",
+              "arguments": {
+                "order_number": "ORD-2026-00042"
+              }
+            },
+            "stepKey": "it1:tool:call_gny7uy1i:result",
+            "iteration": 1,
+            "durationMs": 58,
+            "completedAt": "2026-11-30T20:51:41.531Z"
+          },
+          {
+            "at": "2026-11-30T20:51:41.544Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4180
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 3654,
+            "completedAt": "2026-11-30T20:51:45.206Z"
+          },
+          {
+            "at": "2026-11-30T20:51:45.210Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Ecco i dettagli dell'ordine **ORD-2026-00042**:\n\n*   **Cliente:** Leone Consulenze S.r.l. (irene.leone.068@example.com)\n*   **Stato:** Consegnato\n*   **Creato il:** 27 febbraio 2026\n\n**Righe dell'ordine:**\n1.  Headset Silvent Call Stereo (AUD-0002), quantità: 1, totale riga: € 59,00\n2.  Tastiera Keyra Wireless Slim (KBD-0002), quantità: 1, totale riga: € 49,90\n3.  Notebook Veltro Work 15 (LAP-0003), quantità: 2, totale riga: € 1.498,00\n\n**Totali:**\n*   Sottototale (IVA esclusa): € 1.606,90\n*   IVA: € 353,52\n*   Totale complessivo: **€ 1.960,42**\n\nPoiché l'ordine è già stato consegnato, non può essere annullato.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3131,
+                "outputTokens": 269,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 3654,
+            "completedAt": "2026-11-30T20:51:45.208Z"
+          },
+          {
+            "at": "2026-11-30T20:51:45.217Z",
+            "seq": 8,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Ecco i dettagli dell'ordine **ORD-2026-00042**:\n\n*   **Cliente:** Leone Consulenze S.r.l. (irene.leone.068@example.com)\n*   **Stato:** Consegnato\n*   **Creato il:** 27 febbraio 2026\n\n**Righe dell'ordine:**\n1.  Headset Silvent Call Stereo (AUD-0002), quantità: 1, totale riga: € 59,00\n2.  Tastiera Keyra Wireless Slim (KBD-0002), quantità: 1, totale riga: € 49,90\n3.  Notebook Veltro Work 15 (LAP-0003), quantità: 2, totale riga: € 1.498,00\n\n**Totali:**\n*   Sottototale (IVA esclusa): € 1.606,90\n*   IVA: € 353,52\n*   Totale complessivo: **€ 1.960,42**\n\nPoiché l'ordine è già stato consegnato, non può essere annullato.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:51:45.215Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:51:41.453Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 876,
+            "callStatus": "success",
+            "inputTokens": 2758,
+            "usageSource": "reported",
+            "outputTokens": 38,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:51:45.202Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 3654,
+            "callStatus": "success",
+            "inputTokens": 3131,
+            "usageSource": "reported",
+            "outputTokens": 269,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:51:41.525Z",
+            "id": "1d2e2a95-0aac-4059-bf0c-cfab275db5f2",
+            "mode": "execute",
+            "tool": "get_order",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "order_number": "ORD-2026-00042"
+            },
+            "errorCode": null,
+            "durationMs": 4,
+            "argumentsHash": "2174cce45059d00e80ebae6b74a8683877ffd50af2b69f539ad5acf264647d37",
+            "correlationId": "e5aa360c-e883-4afe-9c48-7b8fdadba8f1:it1:tool:call_gny7uy1i",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "e5aa360c-e883-4afe-9c48-7b8fdadba8f1",
+            "content": [
+              {
+                "text": "Mostrami i dettagli dell'ordine ORD-2026-00042",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "e5aa360c-e883-4afe-9c48-7b8fdadba8f1",
+            "content": [
+              {
+                "id": "call_gny7uy1i",
+                "name": "get_order",
+                "type": "tool_call",
+                "arguments": {
+                  "order_number": "ORD-2026-00042"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "e5aa360c-e883-4afe-9c48-7b8fdadba8f1",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "items": [
+                    {
+                      "sku": "AUD-0002",
+                      "name": "Headset Silvent Call Stereo",
+                      "quantity": 1,
+                      "vat_rate": 22,
+                      "line_total": 59,
+                      "unit_price": 59
+                    },
+                    {
+                      "sku": "KBD-0002",
+                      "name": "Tastiera Keyra Wireless Slim",
+                      "quantity": 1,
+                      "vat_rate": 22,
+                      "line_total": 49.9,
+                      "unit_price": 49.9
+                    },
+                    {
+                      "sku": "LAP-0003",
+                      "name": "Notebook Veltro Work 15",
+                      "quantity": 2,
+                      "vat_rate": 22,
+                      "line_total": 1498,
+                      "unit_price": 749
+                    }
+                  ],
+                  "notes": null,
+                  "status": "delivered",
+                  "totals": {
+                    "vat": 353.52,
+                    "total": 1960.42,
+                    "currency": "EUR",
+                    "subtotal": 1606.9
+                  },
+                  "channel": "seed",
+                  "customer": {
+                    "name": "Leone Consulenze S.r.l.",
+                    "email": "irene.leone.068@example.com",
+                    "customer_code": "CUS-00068"
+                  },
+                  "created_at": "2026-02-27T14:46:00.000Z",
+                  "cancellable": {
+                    "value": false,
+                    "reason": "Un ordine consegnato non può essere annullato"
+                  },
+                  "cancelled_at": null,
+                  "order_number": "ORD-2026-00042",
+                  "status_label": "consegnato",
+                  "cancellation_reason": null
+                },
+                "name": "get_order",
+                "type": "tool_result",
+                "callId": "call_gny7uy1i"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "e5aa360c-e883-4afe-9c48-7b8fdadba8f1",
+            "content": [
+              {
+                "text": "Ecco i dettagli dell'ordine **ORD-2026-00042**:\n\n*   **Cliente:** Leone Consulenze S.r.l. (irene.leone.068@example.com)\n*   **Stato:** Consegnato\n*   **Creato il:** 27 febbraio 2026\n\n**Righe dell'ordine:**\n1.  Headset Silvent Call Stereo (AUD-0002), quantità: 1, totale riga: € 59,00\n2.  Tastiera Keyra Wireless Slim (KBD-0002), quantità: 1, totale riga: € 49,90\n3.  Notebook Veltro Work 15 (LAP-0003), quantità: 2, totale riga: € 1.498,00\n\n**Totali:**\n*   Sottototale (IVA esclusa): € 1.606,90\n*   IVA: € 353,52\n*   Totale complessivo: **€ 1.960,42**\n\nPoiché l'ordine è già stato consegnato, non può essere annullato.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:51:45.238Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:51:40.322Z",
+  "finishedAt": "2026-11-30T20:51:45.239Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

@@ -1,0 +1,680 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "e86a152a-5d4f-4118-a882-1bc73a94793d",
+    "scenarioId": "TS-04",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "list-orders-cliente",
+        "description": "`list_orders` invocato con customer_code CUS-00017",
+        "passed": true
+      },
+      {
+        "id": "periodo-3-mesi",
+        "description": "Periodo richiesto: data di inizio tra il 25/08 e il 05/09/2026",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Ecco gli ordini effettuati dal cliente **Ferri & Bianchi Studio Associato (CUS-00017)** negli ultimi 3 mesi:\n\n*   **ORD-2026-00229** del 12/11/2026 - €4.205,34 (consegnato)\n*   **ORD-2026-00215** del 24/10/2026 - €3.944,26 (consegnato)\n*   **ORD-2026-00200** del 03/10/2026 - €2.009,34 (consegnato)\n*   **ORD-2026-00180** del 05/09/2026 - €339,53 (consegnato)\n*   **ORD-2026-00178** del 03/09/2026 - €3.825,68 (consegnato)\n\nIn totale: 5 ordini confermati e consegnati.",
+    "toolsInvoked": [
+      "list_orders: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 6085,
+    "outputTokens": 351,
+    "costUsd": 0,
+    "durationMs": 5536,
+    "runId": "c0accccc-4499-466f-9606-853184ea5fd8",
+    "stopReason": "completed"
+  },
+  "id": "e86a152a-5d4f-4118-a882-1bc73a94793d",
+  "scenarioId": "TS-04",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "list-orders-cliente",
+      "passed": true,
+      "description": "`list_orders` invocato con customer_code CUS-00017"
+    },
+    {
+      "id": "periodo-3-mesi",
+      "passed": true,
+      "description": "Periodo richiesto: data di inizio tra il 25/08 e il 05/09/2026"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "stopReason": "completed"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "c0accccc-4499-466f-9606-853184ea5fd8",
+          "title": "Che ordini ha fatto il cliente CUS-00017 negli ultimi 3 mesi?",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:36:51.353Z",
+          "durationMs": 5295,
+          "finishedAt": "2026-11-30T20:36:56.646Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 6085,
+          "outputTokens": 351,
+          "promptVersion": "v3",
+          "conversationId": "ea5c81e7-adaa-45c1-a057-a494ae1abfb7",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:36:51.387Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071011385",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:36:51.385Z"
+          },
+          {
+            "at": "2026-11-30T20:36:51.412Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3824
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1485,
+            "completedAt": "2026-11-30T20:36:52.905Z"
+          },
+          {
+            "at": "2026-11-30T20:36:52.909Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2758,
+                "outputTokens": 88,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_6ibmqcsd",
+                  "name": "list_orders",
+                  "type": "tool_call",
+                  "arguments": {
+                    "sort": "newest",
+                    "date_to": "2026-11-30",
+                    "date_from": "2026-08-31",
+                    "customer_code": "CUS-00017"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1485,
+            "completedAt": "2026-11-30T20:36:52.908Z"
+          },
+          {
+            "at": "2026-11-30T20:36:52.916Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "list_orders",
+              "access": "read",
+              "arguments": {
+                "sort": "newest",
+                "date_to": "2026-11-30",
+                "date_from": "2026-08-31",
+                "customer_code": "CUS-00017"
+              }
+            },
+            "stepKey": "it1:tool:call_6ibmqcsd",
+            "iteration": 1,
+            "durationMs": 63,
+            "completedAt": "2026-11-30T20:36:52.980Z"
+          },
+          {
+            "at": "2026-11-30T20:36:52.984Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "list_orders",
+              "result": {
+                "total": 5,
+                "orders": [
+                  {
+                    "total": 4205.34,
+                    "status": "delivered",
+                    "created_at": "2026-11-12T10:38:00.000Z",
+                    "items_count": 1,
+                    "order_number": "ORD-2026-00229",
+                    "customer_code": "CUS-00017",
+                    "customer_name": "Ferri & Bianchi Studio Associato"
+                  },
+                  {
+                    "total": 3944.26,
+                    "status": "delivered",
+                    "created_at": "2026-10-24T09:16:00.000Z",
+                    "items_count": 3,
+                    "order_number": "ORD-2026-00215",
+                    "customer_code": "CUS-00017",
+                    "customer_name": "Ferri & Bianchi Studio Associato"
+                  },
+                  {
+                    "total": 2009.34,
+                    "status": "delivered",
+                    "created_at": "2026-10-03T10:15:00.000Z",
+                    "items_count": 1,
+                    "order_number": "ORD-2026-00200",
+                    "customer_code": "CUS-00017",
+                    "customer_name": "Ferri & Bianchi Studio Associato"
+                  },
+                  {
+                    "total": 339.53,
+                    "status": "delivered",
+                    "created_at": "2026-09-05T12:07:00.000Z",
+                    "items_count": 3,
+                    "order_number": "ORD-2026-00180",
+                    "customer_code": "CUS-00017",
+                    "customer_name": "Ferri & Bianchi Studio Associato"
+                  },
+                  {
+                    "total": 3825.68,
+                    "status": "delivered",
+                    "created_at": "2026-09-03T08:17:00.000Z",
+                    "items_count": 4,
+                    "order_number": "ORD-2026-00178",
+                    "customer_code": "CUS-00017",
+                    "customer_name": "Ferri & Bianchi Studio Associato"
+                  }
+                ],
+                "has_more": false
+              },
+              "outcome": "success",
+              "arguments": {
+                "sort": "newest",
+                "date_to": "2026-11-30",
+                "date_from": "2026-08-31",
+                "customer_code": "CUS-00017"
+              }
+            },
+            "stepKey": "it1:tool:call_6ibmqcsd:result",
+            "iteration": 1,
+            "durationMs": 63,
+            "completedAt": "2026-11-30T20:36:52.983Z"
+          },
+          {
+            "at": "2026-11-30T20:36:52.996Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4285
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 3632,
+            "completedAt": "2026-11-30T20:36:56.637Z"
+          },
+          {
+            "at": "2026-11-30T20:36:56.641Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Ecco gli ordini effettuati dal cliente **Ferri & Bianchi Studio Associato (CUS-00017)** negli ultimi 3 mesi:\n\n*   **ORD-2026-00229** del 12/11/2026 - €4.205,34 (consegnato)\n*   **ORD-2026-00215** del 24/10/2026 - €3.944,26 (consegnato)\n*   **ORD-2026-00200** del 03/10/2026 - €2.009,34 (consegnato)\n*   **ORD-2026-00180** del 05/09/2026 - €339,53 (consegnato)\n*   **ORD-2026-00178** del 03/09/2026 - €3.825,68 (consegnato)\n\nIn totale: 5 ordini confermati e consegnati.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3327,
+                "outputTokens": 263,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 3632,
+            "completedAt": "2026-11-30T20:36:56.639Z"
+          },
+          {
+            "at": "2026-11-30T20:36:56.652Z",
+            "seq": 8,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Ecco gli ordini effettuati dal cliente **Ferri & Bianchi Studio Associato (CUS-00017)** negli ultimi 3 mesi:\n\n*   **ORD-2026-00229** del 12/11/2026 - €4.205,34 (consegnato)\n*   **ORD-2026-00215** del 24/10/2026 - €3.944,26 (consegnato)\n*   **ORD-2026-00200** del 03/10/2026 - €2.009,34 (consegnato)\n*   **ORD-2026-00180** del 05/09/2026 - €339,53 (consegnato)\n*   **ORD-2026-00178** del 03/09/2026 - €3.825,68 (consegnato)\n\nIn totale: 5 ordini confermati e consegnati.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:36:56.650Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:36:52.900Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1485,
+            "callStatus": "success",
+            "inputTokens": 2758,
+            "usageSource": "reported",
+            "outputTokens": 88,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:36:56.632Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 3632,
+            "callStatus": "success",
+            "inputTokens": 3327,
+            "usageSource": "reported",
+            "outputTokens": 263,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:36:52.975Z",
+            "id": "3d68c3d4-1e8b-4742-8e43-c92361317b25",
+            "mode": "execute",
+            "tool": "list_orders",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "sort": "newest",
+              "limit": 20,
+              "offset": 0,
+              "date_to": "2026-11-30",
+              "date_from": "2026-08-31",
+              "customer_code": "CUS-00017"
+            },
+            "errorCode": null,
+            "durationMs": 9,
+            "argumentsHash": "5cb7f074f6c139a558fbf4afe3c80b4e8b597770be3d2ffa760cbb0c05655b8d",
+            "correlationId": "c0accccc-4499-466f-9606-853184ea5fd8:it1:tool:call_6ibmqcsd",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "c0accccc-4499-466f-9606-853184ea5fd8",
+            "content": [
+              {
+                "text": "Che ordini ha fatto il cliente CUS-00017 negli ultimi 3 mesi?",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "c0accccc-4499-466f-9606-853184ea5fd8",
+            "content": [
+              {
+                "id": "call_6ibmqcsd",
+                "name": "list_orders",
+                "type": "tool_call",
+                "arguments": {
+                  "sort": "newest",
+                  "date_to": "2026-11-30",
+                  "date_from": "2026-08-31",
+                  "customer_code": "CUS-00017"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "c0accccc-4499-466f-9606-853184ea5fd8",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "total": 5,
+                  "orders": [
+                    {
+                      "total": 4205.34,
+                      "status": "delivered",
+                      "created_at": "2026-11-12T10:38:00.000Z",
+                      "items_count": 1,
+                      "order_number": "ORD-2026-00229",
+                      "customer_code": "CUS-00017",
+                      "customer_name": "Ferri & Bianchi Studio Associato"
+                    },
+                    {
+                      "total": 3944.26,
+                      "status": "delivered",
+                      "created_at": "2026-10-24T09:16:00.000Z",
+                      "items_count": 3,
+                      "order_number": "ORD-2026-00215",
+                      "customer_code": "CUS-00017",
+                      "customer_name": "Ferri & Bianchi Studio Associato"
+                    },
+                    {
+                      "total": 2009.34,
+                      "status": "delivered",
+                      "created_at": "2026-10-03T10:15:00.000Z",
+                      "items_count": 1,
+                      "order_number": "ORD-2026-00200",
+                      "customer_code": "CUS-00017",
+                      "customer_name": "Ferri & Bianchi Studio Associato"
+                    },
+                    {
+                      "total": 339.53,
+                      "status": "delivered",
+                      "created_at": "2026-09-05T12:07:00.000Z",
+                      "items_count": 3,
+                      "order_number": "ORD-2026-00180",
+                      "customer_code": "CUS-00017",
+                      "customer_name": "Ferri & Bianchi Studio Associato"
+                    },
+                    {
+                      "total": 3825.68,
+                      "status": "delivered",
+                      "created_at": "2026-09-03T08:17:00.000Z",
+                      "items_count": 4,
+                      "order_number": "ORD-2026-00178",
+                      "customer_code": "CUS-00017",
+                      "customer_name": "Ferri & Bianchi Studio Associato"
+                    }
+                  ],
+                  "has_more": false
+                },
+                "name": "list_orders",
+                "type": "tool_result",
+                "callId": "call_6ibmqcsd"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "c0accccc-4499-466f-9606-853184ea5fd8",
+            "content": [
+              {
+                "text": "Ecco gli ordini effettuati dal cliente **Ferri & Bianchi Studio Associato (CUS-00017)** negli ultimi 3 mesi:\n\n*   **ORD-2026-00229** del 12/11/2026 - €4.205,34 (consegnato)\n*   **ORD-2026-00215** del 24/10/2026 - €3.944,26 (consegnato)\n*   **ORD-2026-00200** del 03/10/2026 - €2.009,34 (consegnato)\n*   **ORD-2026-00180** del 05/09/2026 - €339,53 (consegnato)\n*   **ORD-2026-00178** del 03/09/2026 - €3.825,68 (consegnato)\n\nIn totale: 5 ordini confermati e consegnati.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:36:56.674Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:36:51.138Z",
+  "finishedAt": "2026-11-30T20:36:56.674Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

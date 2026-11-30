@@ -10,6 +10,8 @@ import { providerBreaker } from '@/server/providers/circuit-breaker';
 import { createProvider } from '@/server/providers/factory';
 import { resolveModelConfig } from '@/server/providers/registry';
 import { issueMcpToken } from '@/server/security/mcp-token';
+import { pepperHash } from '@/server/security/session';
+import { ScenarioRunner } from '@/server/testing/scenario-runner';
 import { AgentApiService } from './agent-api-service';
 
 /**
@@ -119,4 +121,38 @@ export async function dbSelfCheck() {
   } catch {
     return { ok: false as const, ms: Date.now() - started };
   }
+}
+
+let runner: ScenarioRunner | undefined;
+
+/**
+ * Esecutore degli scenari del Test Center nel server web: stesso harness, stesso server MCP via HTTP,
+ * stessi fornitori della chat. I guasti simulati viaggiano nel token firmato e valgono solo nelle sandbox.
+ */
+export function scenarioRunner(): ScenarioRunner {
+  if (runner) return runner;
+  const env = serverEnv();
+  const db = getDb();
+  const mcpUrl = new URL('/api/mcp', env.APP_BASE_URL).toString();
+  const extraHeaders: Record<string, string> = env.VERCEL_AUTOMATION_BYPASS_SECRET
+    ? { 'x-vercel-protection-bypass': env.VERCEL_AUTOMATION_BYPASS_SECRET }
+    : {};
+  const vercelEnv = process.env.VERCEL_ENV;
+  runner = new ScenarioRunner({
+    db,
+    tokenSecret: env.MCP_TOKEN_SECRET,
+    hash: pepperHash,
+    createGateway: (ctx, runId, faults) =>
+      new McpToolGateway({
+        url: mcpUrl,
+        extraHeaders,
+        tokenProvider: () =>
+          issueMcpToken(env.MCP_TOKEN_SECRET, { session: ctx, runId, scopes: ['tools:read', 'tools:write'], faults }),
+      }),
+    createProvider: (model) => providerBreaker.wrap(createProvider(model, serverProviderEnv())),
+    resolveModel: (provider, modelId) => resolveModelConfig(db, provider, modelId, { allowDisabled: true }),
+    environment: vercelEnv === 'production' ? 'production' : vercelEnv === 'preview' ? 'preview' : 'local',
+    gitSha: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.GIT_SHA ?? null,
+  });
+  return runner;
 }

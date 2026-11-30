@@ -324,3 +324,19 @@ describe("conteggi per i filtri dell'interfaccia (FASE 09)", () => {
     expect(c.consumer).toBeGreaterThan(0);
   });
 });
+
+describe('ricerca prodotti in linguaggio naturale (correzione nata dallo scenario TS-01)', () => {
+  it('«monitor 27 pollici» trova i monitor da 27": le unità di misura vengono ignorate', async () => {
+    const ctx = await newCtx();
+    const r = await new ProductService(h.db).search(ctx, { query: 'monitor 27 pollici', in_stock_only: true });
+    expect(r.items.map((i) => i.sku)).toContain('MON-0001');
+    expect(r).not.toHaveProperty('relaxed_match');
+  });
+
+  it('se nessun prodotto contiene tutte le parole, la ricerca si allarga e lo dichiara', async () => {
+    const ctx = await newCtx();
+    const r = await new ProductService(h.db).search(ctx, { query: 'monitor zzzinesistente' });
+    expect(r.total_matches).toBeGreaterThan(0);
+    expect(r).toMatchObject({ relaxed_match: true });
+  });
+});

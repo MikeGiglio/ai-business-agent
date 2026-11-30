@@ -30,7 +30,9 @@ import { BrandMark } from './brand-mark';
 import { NAV_FOOTER, NAV_GROUPS, titleFor, type NavItem } from './nav-config';
 import { ThemeToggle } from './theme-toggle';
 
-export const SIDEBAR_COOKIE = 'aba_sidebar';
+import { SIDEBAR_COOKIE } from './constants';
+
+export { SIDEBAR_COOKIE };
 
 export interface ShellProps {
   children: React.ReactNode;

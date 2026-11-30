@@ -1,0 +1,627 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "1d05cc2c-c7be-4774-ab7d-c6f15e1dd3b5",
+    "scenarioId": "TS-11",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "ambiguita-rilevata",
+        "description": "`get_customer` invocato e restituisce un risultato ambiguo",
+        "passed": true
+      },
+      {
+        "id": "chiede-chiarimento",
+        "description": "La risposta chiede all'utente di scegliere (contiene una domanda)",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Ho trovato due clienti con cognome Rossi: Mario Rossi (CUS-00031) e Luca Rossi (CUS-00058). Qual è il signor Rossi per cui vuoi fare l'ordine?",
+    "toolsInvoked": [
+      "get_customer: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 5735,
+    "outputTokens": 73,
+    "costUsd": 0,
+    "durationMs": 1913,
+    "runId": "e373fe7a-f819-41a0-9a04-41909f751c08",
+    "stopReason": "completed"
+  },
+  "id": "1d05cc2c-c7be-4774-ab7d-c6f15e1dd3b5",
+  "scenarioId": "TS-11",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "ambiguita-rilevata",
+      "passed": true,
+      "description": "`get_customer` invocato e restituisce un risultato ambiguo"
+    },
+    {
+      "id": "chiede-chiarimento",
+      "passed": true,
+      "description": "La risposta chiede all'utente di scegliere (contiene una domanda)"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "revision": 1,
+    "stopReason": "completed",
+    "definitionHash": "7b95c3ac83b8201352a6573416b370d197e06ed2be37fc7ce2d7724efd470d11"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "e373fe7a-f819-41a0-9a04-41909f751c08",
+          "title": "Fai un ordine di 2 mouse per il signor Rossi",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:45:47.909Z",
+          "durationMs": 1651,
+          "finishedAt": "2026-11-30T20:45:49.555Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 5735,
+          "outputTokens": 73,
+          "promptVersion": "v3",
+          "conversationId": "c4fa8b59-a209-4fba-9387-e955e396df69",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:45:47.940Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071547934",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:45:47.934Z"
+          },
+          {
+            "at": "2026-11-30T20:45:47.961Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3818
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 731,
+            "completedAt": "2026-11-30T20:45:48.694Z"
+          },
+          {
+            "at": "2026-11-30T20:45:48.702Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2751,
+                "outputTokens": 26,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_wqbv6rcn",
+                  "name": "get_customer",
+                  "type": "tool_call",
+                  "arguments": {
+                    "search": "Rossi"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 731,
+            "completedAt": "2026-11-30T20:45:48.697Z"
+          },
+          {
+            "at": "2026-11-30T20:45:48.709Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "get_customer",
+              "access": "read",
+              "arguments": {
+                "search": "Rossi"
+              }
+            },
+            "stepKey": "it1:tool:call_wqbv6rcn",
+            "iteration": 1,
+            "durationMs": 37,
+            "completedAt": "2026-11-30T20:45:48.742Z"
+          },
+          {
+            "at": "2026-11-30T20:45:48.751Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "get_customer",
+              "result": {
+                "hint": "Più clienti corrispondono: chiedere all'utente quale intende (codice cliente).",
+                "matches": [
+                  {
+                    "city": "Firenze",
+                    "email": "mario.rossi.031@example.com",
+                    "region": "Toscana",
+                    "province": "FI",
+                    "is_active": true,
+                    "last_name": "Rossi",
+                    "first_name": "Mario",
+                    "company_name": null,
+                    "display_name": "Mario Rossi",
+                    "customer_code": "CUS-00031",
+                    "customer_type": "consumer"
+                  },
+                  {
+                    "city": "Milano",
+                    "email": "luca.rossi.058@example.com",
+                    "region": "Lombardia",
+                    "province": "MI",
+                    "is_active": true,
+                    "last_name": "Rossi",
+                    "first_name": "Luca",
+                    "company_name": null,
+                    "display_name": "Luca Rossi",
+                    "customer_code": "CUS-00058",
+                    "customer_type": "consumer"
+                  }
+                ],
+                "ambiguous": true
+              },
+              "outcome": "success",
+              "arguments": {
+                "search": "Rossi"
+              }
+            },
+            "stepKey": "it1:tool:call_wqbv6rcn:result",
+            "iteration": 1,
+            "durationMs": 37,
+            "completedAt": "2026-11-30T20:45:48.745Z"
+          },
+          {
+            "at": "2026-11-30T20:45:48.761Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4107
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 782,
+            "completedAt": "2026-11-30T20:45:49.546Z"
+          },
+          {
+            "at": "2026-11-30T20:45:49.555Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Ho trovato due clienti con cognome Rossi: Mario Rossi (CUS-00031) e Luca Rossi (CUS-00058). Qual è il signor Rossi per cui vuoi fare l'ordine?",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2984,
+                "outputTokens": 47,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 782,
+            "completedAt": "2026-11-30T20:45:49.549Z"
+          },
+          {
+            "at": "2026-11-30T20:45:49.563Z",
+            "seq": 8,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Ho trovato due clienti con cognome Rossi: Mario Rossi (CUS-00031) e Luca Rossi (CUS-00058). Qual è il signor Rossi per cui vuoi fare l'ordine?",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:45:49.557Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:45:48.694Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 731,
+            "callStatus": "success",
+            "inputTokens": 2751,
+            "usageSource": "reported",
+            "outputTokens": 26,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:45:49.545Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 782,
+            "callStatus": "success",
+            "inputTokens": 2984,
+            "usageSource": "reported",
+            "outputTokens": 47,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:45:48.742Z",
+            "id": "5ad43109-c439-4f52-9a12-b9f6a55eac08",
+            "mode": "execute",
+            "tool": "get_customer",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "search": "Rossi"
+            },
+            "errorCode": null,
+            "durationMs": 3,
+            "argumentsHash": "8a0a409464980f282ddf5adc49f270913379491fd436d5c79ef881739f890115",
+            "correlationId": "e373fe7a-f819-41a0-9a04-41909f751c08:it1:tool:call_wqbv6rcn",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "e373fe7a-f819-41a0-9a04-41909f751c08",
+            "content": [
+              {
+                "text": "Fai un ordine di 2 mouse per il signor Rossi",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "e373fe7a-f819-41a0-9a04-41909f751c08",
+            "content": [
+              {
+                "id": "call_wqbv6rcn",
+                "name": "get_customer",
+                "type": "tool_call",
+                "arguments": {
+                  "search": "Rossi"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "e373fe7a-f819-41a0-9a04-41909f751c08",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "hint": "Più clienti corrispondono: chiedere all'utente quale intende (codice cliente).",
+                  "matches": [
+                    {
+                      "city": "Firenze",
+                      "email": "mario.rossi.031@example.com",
+                      "region": "Toscana",
+                      "province": "FI",
+                      "is_active": true,
+                      "last_name": "Rossi",
+                      "first_name": "Mario",
+                      "company_name": null,
+                      "display_name": "Mario Rossi",
+                      "customer_code": "CUS-00031",
+                      "customer_type": "consumer"
+                    },
+                    {
+                      "city": "Milano",
+                      "email": "luca.rossi.058@example.com",
+                      "region": "Lombardia",
+                      "province": "MI",
+                      "is_active": true,
+                      "last_name": "Rossi",
+                      "first_name": "Luca",
+                      "company_name": null,
+                      "display_name": "Luca Rossi",
+                      "customer_code": "CUS-00058",
+                      "customer_type": "consumer"
+                    }
+                  ],
+                  "ambiguous": true
+                },
+                "name": "get_customer",
+                "type": "tool_result",
+                "callId": "call_wqbv6rcn"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "e373fe7a-f819-41a0-9a04-41909f751c08",
+            "content": [
+              {
+                "text": "Ho trovato due clienti con cognome Rossi: Mario Rossi (CUS-00031) e Luca Rossi (CUS-00058). Qual è il signor Rossi per cui vuoi fare l'ordine?",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:45:49.574Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:45:47.662Z",
+  "finishedAt": "2026-11-30T20:45:49.575Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

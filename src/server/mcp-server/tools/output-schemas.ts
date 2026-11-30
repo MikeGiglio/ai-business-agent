@@ -24,6 +24,11 @@ export const searchProductsOutput = z.object({
   items: z.array(productListItem),
   total_matches: z.number().int(),
   truncated: z.boolean().describe('true se ci sono altri risultati oltre a quelli restituiti'),
+  relaxed_match: z
+    .boolean()
+    .optional()
+    .describe('true se nessun prodotto conteneva tutte le parole e i risultati ne contengono almeno una'),
+  hint: z.string().optional(),
 });
 
 export const productDetailsOutput = z.object({

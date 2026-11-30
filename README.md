@@ -75,8 +75,18 @@ Con `npm run dev` attivo:
   ```
 
 - esportazione in JSON delle ultime esecuzioni dell'agente (evidenze):
+
   ```powershell
   npm run logs:export -- --latest 5
+  ```
+
+- scenari di test con un modello reale (evidenze in `docs/evidence/fase-11/`):
+  ```powershell
+  npm run scenarios -- --provider ollama --model qwen3.5:4b --repeat 3
+  ```
+- test end-to-end dell'interfaccia (usa il Chrome installato, non chiama modelli):
+  ```powershell
+  npm run test:e2e
   ```
 
 Le API dell'assistente sono descritte in [`docs/didattica/06-conferme-e-sicurezza.md`](docs/didattica/06-conferme-e-sicurezza.md). Le istruzioni complete (Neon, Vercel, Ollama) arrivano con la FASE 13.

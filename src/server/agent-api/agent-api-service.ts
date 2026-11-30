@@ -32,7 +32,7 @@ import type { AiModelConfig } from '@/server/providers/model-config';
 import type { ContentBlock } from '@/server/providers/model-provider';
 import { ModelNotAvailableError, resolveModelConfig } from '@/server/providers/registry';
 import { hitRateLimit } from '@/server/security/rate-limit';
-import { SettingsService } from '@/server/services/settings-service';
+import { SettingsService, type EffectiveSettings } from '@/server/services/settings-service';
 
 export const startRunSchema = z.strictObject({
   text: z.string().min(1, 'Scrivi un messaggio.'),
@@ -138,20 +138,22 @@ export class AgentApiService {
       runUsd: Math.min(body.maxRunUsd ?? s.budgetLimits.runUsd, s.budgetLimits.runUsd),
     };
 
-    // Limite di richieste per sessione e, più largo, per indirizzo IP (aprire tante sessioni non moltiplica la quota):
-    // protegge il budget e il servizio da invii a raffica.
+    await this.consumeQuota(ctx, meta.ipHash ?? null, s.rateLimits);
+    return { kind: 'new', body, model, limits, budgetLimits } as const;
+  }
+
+  /**
+   * Limite di richieste per sessione e, più largo, per indirizzo IP (aprire tante sessioni non moltiplica la quota):
+   * protegge il budget e il servizio da invii a raffica. Usato dalla chat e dal Test Center.
+   */
+  async consumeQuota(ctx: SessionContext, ipHash: string | null, rateLimits?: EffectiveSettings['rateLimits']) {
+    const rl = rateLimits ?? (await this.settings.getAll()).rateLimits;
     const quotas: Array<[string, number, number, string]> = [
-      [`runs:hour:${ctx.sessionId}`, 3600, s.rateLimits.runsPerSessionPerHour, "nell'ultima ora"],
-      [`runs:day:${ctx.sessionId}`, 86_400, s.rateLimits.runsPerSessionPerDay, 'nelle ultime 24 ore'],
+      [`runs:hour:${ctx.sessionId}`, 3600, rl.runsPerSessionPerHour, "nell'ultima ora"],
+      [`runs:day:${ctx.sessionId}`, 86_400, rl.runsPerSessionPerDay, 'nelle ultime 24 ore'],
     ];
-    if (meta.ipHash) {
-      quotas.push([
-        `runs:ip:hour:${meta.ipHash}`,
-        3600,
-        s.rateLimits.runsPerSessionPerHour * 3,
-        "nell'ultima ora da questa rete",
-      ]);
-    }
+    if (ipHash)
+      quotas.push([`runs:ip:hour:${ipHash}`, 3600, rl.runsPerSessionPerHour * 3, "nell'ultima ora da questa rete"]);
     for (const [key, window, limit, label] of quotas) {
       const r = await hitRateLimit(this.o.db, key, window, limit);
       if (!r.allowed) {
@@ -160,7 +162,18 @@ export class AgentApiService {
         });
       }
     }
-    return { kind: 'new', body, model, limits, budgetLimits } as const;
+  }
+
+  /** Modello utilizzabile per una richiesta (stesse regole della chat): attivo, fornitore abilitato e configurato. */
+  async usableModel(provider?: string, modelId?: string): Promise<AiModelConfig> {
+    const s = await this.settings.getAll();
+    if (!s.aiEnabled) throw new HttpError(503, "L'assistente AI è disattivato dall'amministratore.");
+    const parsed = startRunSchema.shape.provider.safeParse(provider);
+    if (!parsed.success) throw new HttpError(400, 'Fornitore non valido.');
+    return this.resolveModel(
+      { text: 'x', clientRequestId: '00000000-0000-4000-8000-000000000000', provider: parsed.data, modelId },
+      s.enabledProviders,
+    );
   }
 
   private async resolveModel(body: StartRunBody, enabledProviders: string[]): Promise<AiModelConfig> {

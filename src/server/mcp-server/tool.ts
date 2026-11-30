@@ -32,6 +32,8 @@ export interface ToolContext {
   scopes: McpScope[];
   correlationId: string | null;
   toolCallId: string | null;
+  /** Guasti simulati (solo sandbox di test, scenario TS-13). */
+  faults?: string[];
 }
 
 export interface ToolDeps {

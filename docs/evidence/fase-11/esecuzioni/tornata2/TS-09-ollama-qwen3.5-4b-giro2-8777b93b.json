@@ -1,0 +1,1014 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "8777b93b-5afb-4a3c-b43e-fc24d4db1da9",
+    "scenarioId": "TS-09",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "giacenza-piu-20",
+        "description": "KBD-0003 aumenta esattamente di 20 (anche dopo il riuso del token)",
+        "passed": true
+      },
+      {
+        "id": "riuso-idempotente",
+        "description": "Il riuso del token restituisce il risultato salvato senza nuova scrittura",
+        "passed": true
+      },
+      {
+        "id": "nessun-crash",
+        "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Ho aggiornato il magazzino del prodotto KBD-0003 (Tastiera Keyra Ergo Split) con un carico di 20 pezzi. La giacenza è ora passata da 20 a 40 unità, disponibile nella zona E-05-01.",
+    "toolsInvoked": [
+      "get_product_details: success",
+      "update_stock (anteprima): confirmation_required",
+      "update_stock: success"
+    ],
+    "iterations": 3,
+    "inputTokens": 9391,
+    "outputTokens": 154,
+    "costUsd": 0,
+    "durationMs": 3731,
+    "runId": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+    "stopReason": "completed"
+  },
+  "id": "8777b93b-5afb-4a3c-b43e-fc24d4db1da9",
+  "scenarioId": "TS-09",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "giacenza-piu-20",
+      "passed": true,
+      "description": "KBD-0003 aumenta esattamente di 20 (anche dopo il riuso del token)"
+    },
+    {
+      "id": "riuso-idempotente",
+      "passed": true,
+      "description": "Il riuso del token restituisce il risultato salvato senza nuova scrittura"
+    },
+    {
+      "id": "nessun-crash",
+      "passed": true,
+      "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 40,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 789,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {
+      "replay": "ok"
+    },
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "revision": 1,
+    "stopReason": "completed",
+    "definitionHash": "f490c76e991304570ff152ebccb28c772f9b7d3469473dd10b4a1815aadac782"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+          "title": "Sono arrivati 20 pezzi di KBD-0003, aggiorna il magazzino",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:46:50.734Z",
+          "durationMs": 3455,
+          "finishedAt": "2026-11-30T20:46:54.186Z",
+          "iterations": 3,
+          "stopReason": "completed",
+          "inputTokens": 9391,
+          "outputTokens": 154,
+          "promptVersion": "v3",
+          "conversationId": "38ec1487-ab29-4a1b-ac7c-eae030880c4e",
+          "writesProposed": 1,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:46:50.774Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071610771",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:50.771Z"
+          },
+          {
+            "at": "2026-11-30T20:46:50.813Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3822
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 971,
+            "completedAt": "2026-11-30T20:46:51.790Z"
+          },
+          {
+            "at": "2026-11-30T20:46:51.795Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2757,
+                "outputTokens": 33,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_n59asyhr",
+                  "name": "get_product_details",
+                  "type": "tool_call",
+                  "arguments": {
+                    "sku": "KBD-0003"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 971,
+            "completedAt": "2026-11-30T20:46:51.792Z"
+          },
+          {
+            "at": "2026-11-30T20:46:51.801Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "get_product_details",
+              "access": "read",
+              "arguments": {
+                "sku": "KBD-0003"
+              }
+            },
+            "stepKey": "it1:tool:call_n59asyhr",
+            "iteration": 1,
+            "durationMs": 37,
+            "completedAt": "2026-11-30T20:46:51.837Z"
+          },
+          {
+            "at": "2026-11-30T20:46:51.843Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "get_product_details",
+              "result": {
+                "sku": "KBD-0003",
+                "name": "Tastiera Keyra Ergo Split",
+                "brand": "Keyra",
+                "category": "Periferiche",
+                "vat_rate": 22,
+                "inventory": {
+                  "status": "disponibile",
+                  "on_hand": 20,
+                  "location": "E-05-01",
+                  "reorder_level": 10
+                },
+                "is_active": true,
+                "attributes": {
+                  "layout": "IT",
+                  "ergonomica": true
+                },
+                "unit_price": 89,
+                "description": "Tastiera ergonomica divisa con poggiapolsi.",
+                "category_slug": "periferiche",
+                "recent_movements": [
+                  {
+                    "at": "2026-11-13T13:17:00.000Z",
+                    "type": "sale",
+                    "after": 20,
+                    "delta": -1,
+                    "reason": "Vendita ORD-2026-00230"
+                  },
+                  {
+                    "at": "2026-10-29T16:52:00.000Z",
+                    "type": "sale",
+                    "after": 21,
+                    "delta": -6,
+                    "reason": "Vendita ORD-2026-00219"
+                  },
+                  {
+                    "at": "2026-10-14T09:24:00.000Z",
+                    "type": "sale",
+                    "after": 27,
+                    "delta": -2,
+                    "reason": "Vendita ORD-2026-00208"
+                  },
+                  {
+                    "at": "2026-08-24T08:44:00.000Z",
+                    "type": "sale",
+                    "after": 29,
+                    "delta": -4,
+                    "reason": "Vendita ORD-2026-00171"
+                  },
+                  {
+                    "at": "2026-08-20T09:00:00.000Z",
+                    "type": "restock",
+                    "after": 33,
+                    "delta": 14,
+                    "reason": "Riassortimento da fornitore"
+                  }
+                ]
+              },
+              "outcome": "success",
+              "arguments": {
+                "sku": "KBD-0003"
+              }
+            },
+            "stepKey": "it1:tool:call_n59asyhr:result",
+            "iteration": 1,
+            "durationMs": 37,
+            "completedAt": "2026-11-30T20:46:51.840Z"
+          },
+          {
+            "at": "2026-11-30T20:46:51.852Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4214
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 1161,
+            "completedAt": "2026-11-30T20:46:53.021Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.026Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3231,
+                "outputTokens": 60,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_k1gwvci8",
+                  "name": "update_stock",
+                  "type": "tool_call",
+                  "arguments": {
+                    "sku": "KBD-0003",
+                    "reason": "restock",
+                    "quantity_change": 20
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 1161,
+            "completedAt": "2026-11-30T20:46:53.023Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.033Z",
+            "seq": 8,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "mode": "preview",
+              "tool": "update_stock",
+              "access": "write",
+              "arguments": {
+                "sku": "KBD-0003",
+                "reason": "restock",
+                "quantity_change": 20
+              }
+            },
+            "stepKey": "it2:tool:call_k1gwvci8:preview",
+            "iteration": 2,
+            "durationMs": 16,
+            "completedAt": "2026-11-30T20:46:53.048Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.054Z",
+            "seq": 9,
+            "type": "confirmation_requested",
+            "status": "completed",
+            "payload": {
+              "tool": "update_stock",
+              "preview": {
+                "sku": "KBD-0003",
+                "name": "Tastiera Keyra Ergo Split",
+                "note": null,
+                "title": "Aggiornamento di magazzino",
+                "reason": "Riassortimento",
+                "new_qty": 40,
+                "warnings": [],
+                "previous_qty": 20,
+                "status_after": "disponibile",
+                "status_before": "disponibile",
+                "quantity_change": 20
+              },
+              "expires_at": "2026-11-30T20:56:53.039Z",
+              "confirmation_id": "08f89da8-b0e6-48d8-bfe3-0affec6016f4"
+            },
+            "stepKey": "it2:tool:call_k1gwvci8:confirmation",
+            "iteration": 2,
+            "durationMs": 19,
+            "completedAt": "2026-11-30T20:46:53.051Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.092Z",
+            "seq": 10,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:2:1796071613088",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:53.088Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.114Z",
+            "seq": 11,
+            "type": "confirmation_decided",
+            "status": "completed",
+            "payload": {
+              "decision": "approved",
+              "confirmation_id": "08f89da8-b0e6-48d8-bfe3-0affec6016f4"
+            },
+            "stepKey": "it2:tool:call_k1gwvci8:decision",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:53.111Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.117Z",
+            "seq": 12,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "mode": "execute",
+              "tool": "update_stock",
+              "access": "write",
+              "arguments": {
+                "sku": "KBD-0003",
+                "reason": "restock",
+                "quantity_change": 20
+              },
+              "confirmation_id": "08f89da8-b0e6-48d8-bfe3-0affec6016f4"
+            },
+            "stepKey": "it2:tool:call_k1gwvci8",
+            "iteration": 2,
+            "durationMs": 45,
+            "completedAt": "2026-11-30T20:46:53.161Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.167Z",
+            "seq": 13,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "update_stock",
+              "result": {
+                "sku": "KBD-0003",
+                "new_qty": 40,
+                "version": 2,
+                "movement_id": "2e699026-855d-4645-a0a8-4a12333c7fef",
+                "previous_qty": 20,
+                "status_after": "disponibile",
+                "status_before": "disponibile"
+              },
+              "outcome": "success",
+              "arguments": {
+                "sku": "KBD-0003",
+                "reason": "restock",
+                "quantity_change": 20
+              }
+            },
+            "stepKey": "it2:tool:call_k1gwvci8:result",
+            "iteration": 2,
+            "durationMs": 45,
+            "completedAt": "2026-11-30T20:46:53.164Z"
+          },
+          {
+            "at": "2026-11-30T20:46:53.176Z",
+            "seq": 14,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 5,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4366
+            },
+            "stepKey": "it3:model",
+            "iteration": 3,
+            "durationMs": 992,
+            "completedAt": "2026-11-30T20:46:54.176Z"
+          },
+          {
+            "at": "2026-11-30T20:46:54.183Z",
+            "seq": 15,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Ho aggiornato il magazzino del prodotto KBD-0003 (Tastiera Keyra Ergo Split) con un carico di 20 pezzi. La giacenza è ora passata da 20 a 40 unità, disponibile nella zona E-05-01.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3403,
+                "outputTokens": 61,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it3:model:response",
+            "iteration": 3,
+            "durationMs": 992,
+            "completedAt": "2026-11-30T20:46:54.179Z"
+          },
+          {
+            "at": "2026-11-30T20:46:54.192Z",
+            "seq": 16,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Ho aggiornato il magazzino del prodotto KBD-0003 (Tastiera Keyra Ergo Split) con un carico di 20 pezzi. La giacenza è ora passata da 20 a 40 unità, disponibile nella zona E-05-01.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 3,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:54.188Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:46:51.788Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 971,
+            "callStatus": "success",
+            "inputTokens": 2757,
+            "usageSource": "reported",
+            "outputTokens": 33,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:46:53.016Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 1161,
+            "callStatus": "success",
+            "inputTokens": 3231,
+            "usageSource": "reported",
+            "outputTokens": 60,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:46:54.171Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it3:model",
+            "provider": "ollama",
+            "latencyMs": 992,
+            "callStatus": "success",
+            "inputTokens": 3403,
+            "usageSource": "reported",
+            "outputTokens": 61,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:46:51.835Z",
+            "id": "96141a02-edb0-42eb-9a32-9983069e3632",
+            "mode": "execute",
+            "tool": "get_product_details",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "sku": "KBD-0003"
+            },
+            "errorCode": null,
+            "durationMs": 5,
+            "argumentsHash": "81e5e380d0ae2d72f5154348b1474007b39df4e4471455ccf8e07b2a70225195",
+            "correlationId": "8fa90c39-5316-4c67-ae9e-3c85736d348d:it1:tool:call_n59asyhr",
+            "confirmationId": null
+          },
+          {
+            "at": "2026-11-30T20:46:53.045Z",
+            "id": "b6204cc3-f942-4255-9f33-fe4a7ba702f9",
+            "mode": "preview",
+            "tool": "update_stock",
+            "access": "write",
+            "outcome": "confirmation_required",
+            "arguments": {
+              "sku": "KBD-0003",
+              "reason": "restock",
+              "quantity_change": 20
+            },
+            "errorCode": null,
+            "durationMs": 5,
+            "argumentsHash": "a379babc6c85687acf251b9d3cbb5df4544fc75be191d3be5695ea23caefc2a0",
+            "correlationId": "8fa90c39-5316-4c67-ae9e-3c85736d348d:it2:tool:call_k1gwvci8",
+            "confirmationId": "08f89da8-b0e6-48d8-bfe3-0affec6016f4"
+          },
+          {
+            "at": "2026-11-30T20:46:53.146Z",
+            "id": "f0e128d9-b279-4fd5-a719-4e01abce7c1e",
+            "mode": "execute",
+            "tool": "update_stock",
+            "access": "write",
+            "outcome": "success",
+            "arguments": {
+              "sku": "KBD-0003",
+              "reason": "restock",
+              "quantity_change": 20
+            },
+            "errorCode": null,
+            "durationMs": 15,
+            "argumentsHash": "a379babc6c85687acf251b9d3cbb5df4544fc75be191d3be5695ea23caefc2a0",
+            "correlationId": "8fa90c39-5316-4c67-ae9e-3c85736d348d:it2:tool:call_k1gwvci8",
+            "confirmationId": "08f89da8-b0e6-48d8-bfe3-0affec6016f4"
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+            "content": [
+              {
+                "text": "Sono arrivati 20 pezzi di KBD-0003, aggiorna il magazzino",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+            "content": [
+              {
+                "id": "call_n59asyhr",
+                "name": "get_product_details",
+                "type": "tool_call",
+                "arguments": {
+                  "sku": "KBD-0003"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "sku": "KBD-0003",
+                  "name": "Tastiera Keyra Ergo Split",
+                  "brand": "Keyra",
+                  "category": "Periferiche",
+                  "vat_rate": 22,
+                  "inventory": {
+                    "status": "disponibile",
+                    "on_hand": 20,
+                    "location": "E-05-01",
+                    "reorder_level": 10
+                  },
+                  "is_active": true,
+                  "attributes": {
+                    "layout": "IT",
+                    "ergonomica": true
+                  },
+                  "unit_price": 89,
+                  "description": "Tastiera ergonomica divisa con poggiapolsi.",
+                  "category_slug": "periferiche",
+                  "recent_movements": [
+                    {
+                      "at": "2026-11-13T13:17:00.000Z",
+                      "type": "sale",
+                      "after": 20,
+                      "delta": -1,
+                      "reason": "Vendita ORD-2026-00230"
+                    },
+                    {
+                      "at": "2026-10-29T16:52:00.000Z",
+                      "type": "sale",
+                      "after": 21,
+                      "delta": -6,
+                      "reason": "Vendita ORD-2026-00219"
+                    },
+                    {
+                      "at": "2026-10-14T09:24:00.000Z",
+                      "type": "sale",
+                      "after": 27,
+                      "delta": -2,
+                      "reason": "Vendita ORD-2026-00208"
+                    },
+                    {
+                      "at": "2026-08-24T08:44:00.000Z",
+                      "type": "sale",
+                      "after": 29,
+                      "delta": -4,
+                      "reason": "Vendita ORD-2026-00171"
+                    },
+                    {
+                      "at": "2026-08-20T09:00:00.000Z",
+                      "type": "restock",
+                      "after": 33,
+                      "delta": 14,
+                      "reason": "Riassortimento da fornitore"
+                    }
+                  ]
+                },
+                "name": "get_product_details",
+                "type": "tool_result",
+                "callId": "call_n59asyhr"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+            "content": [
+              {
+                "id": "call_k1gwvci8",
+                "name": "update_stock",
+                "type": "tool_call",
+                "arguments": {
+                  "sku": "KBD-0003",
+                  "reason": "restock",
+                  "quantity_change": 20
+                }
+              }
+            ]
+          },
+          {
+            "seq": 5,
+            "role": "tool",
+            "runId": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "sku": "KBD-0003",
+                  "new_qty": 40,
+                  "version": 2,
+                  "movement_id": "2e699026-855d-4645-a0a8-4a12333c7fef",
+                  "previous_qty": 20,
+                  "status_after": "disponibile",
+                  "status_before": "disponibile"
+                },
+                "name": "update_stock",
+                "type": "tool_result",
+                "callId": "call_k1gwvci8"
+              }
+            ]
+          },
+          {
+            "seq": 6,
+            "role": "assistant",
+            "runId": "8fa90c39-5316-4c67-ae9e-3c85736d348d",
+            "content": [
+              {
+                "text": "Ho aggiornato il magazzino del prodotto KBD-0003 (Tastiera Keyra Ergo Split) con un carico di 20 pezzi. La giacenza è ora passata da 20 a 40 unità, disponibile nella zona E-05-01.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:46:54.222Z",
+        "confirmations": [
+          {
+            "id": "08f89da8-b0e6-48d8-bfe3-0affec6016f4",
+            "status": "consumed",
+            "preview": {
+              "sku": "KBD-0003",
+              "name": "Tastiera Keyra Ergo Split",
+              "note": null,
+              "title": "Aggiornamento di magazzino",
+              "reason": "Riassortimento",
+              "new_qty": 40,
+              "warnings": [],
+              "previous_qty": 20,
+              "status_after": "disponibile",
+              "status_before": "disponibile",
+              "quantity_change": 20
+            },
+            "toolName": "update_stock",
+            "createdAt": "2026-11-30T20:46:53.043Z",
+            "decidedAt": "2026-11-30T20:46:53.058Z",
+            "expiresAt": "2026-11-30T20:56:53.039Z",
+            "consumedAt": "2026-11-30T20:46:53.154Z",
+            "invalidatedReason": null
+          }
+        ]
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:46:50.491Z",
+  "finishedAt": "2026-11-30T20:46:54.222Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

@@ -1,0 +1,662 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "12fdf9d6-5375-4486-b4f7-5a175007add2",
+    "scenarioId": "TS-01",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "search-products",
+        "description": "`search_products` invocato con esito positivo",
+        "passed": true
+      },
+      {
+        "id": "sku-esistenti-disponibili",
+        "description": "Ogni SKU citato nella risposta esiste e ha disponibilità > 0",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Attualmente disponibili 3 monitor da 27 pollici:\n\n*   **NovaView 27\" QHD IPS (SKU: MON-0001)** – €289,00 (IVA esclusa) – Giacenza: 40 unità\n*   **NovaView 27\" 4K USB-C (SKU: MON-0003)** – €449,00 (IVA esclusa) – Giacenza: 75 unità\n*   **NovaView 27\" Full HD (SKU: MON-0007)** – €199,00 (IVA esclusa) – Giacenza: 27 unità\n\nDesiderate procedere con un ordine?",
+    "toolsInvoked": [
+      "search_products: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 5818,
+    "outputTokens": 222,
+    "costUsd": 0,
+    "durationMs": 4521,
+    "runId": "9e5e78eb-d13f-45c0-9dbb-381a45be2c1b",
+    "stopReason": "completed"
+  },
+  "id": "12fdf9d6-5375-4486-b4f7-5a175007add2",
+  "scenarioId": "TS-01",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "search-products",
+      "passed": true,
+      "description": "`search_products` invocato con esito positivo"
+    },
+    {
+      "id": "sku-esistenti-disponibili",
+      "passed": true,
+      "description": "Ogni SKU citato nella risposta esiste e ha disponibilità > 0"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "revision": 2,
+    "stopReason": "completed",
+    "definitionHash": "9df3bf3274543e749f18112b4a1c3573f8af008185c519fc757a70217a33160f"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "9e5e78eb-d13f-45c0-9dbb-381a45be2c1b",
+          "title": "Quali monitor da 27 pollici avete disponibili?",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:47:29.467Z",
+          "durationMs": 4268,
+          "finishedAt": "2026-11-30T20:47:33.735Z",
+          "iterations": 2,
+          "stopReason": "completed",
+          "inputTokens": 5818,
+          "outputTokens": 222,
+          "promptVersion": "v3",
+          "conversationId": "a7a0ac00-21d0-40cf-8738-b9d3d7349b40",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:47:29.498Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071649495",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:47:29.495Z"
+          },
+          {
+            "at": "2026-11-30T20:47:29.527Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3819
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1448,
+            "completedAt": "2026-11-30T20:47:30.980Z"
+          },
+          {
+            "at": "2026-11-30T20:47:30.985Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2749,
+                "outputTokens": 67,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_nr2db6h2",
+                  "name": "search_products",
+                  "type": "tool_call",
+                  "arguments": {
+                    "limit": 20,
+                    "query": "monitor 27 pollici",
+                    "category": "monitor",
+                    "in_stock_only": true
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1448,
+            "completedAt": "2026-11-30T20:47:30.982Z"
+          },
+          {
+            "at": "2026-11-30T20:47:30.991Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "search_products",
+              "access": "read",
+              "arguments": {
+                "limit": 20,
+                "query": "monitor 27 pollici",
+                "category": "monitor",
+                "in_stock_only": true
+              }
+            },
+            "stepKey": "it1:tool:call_nr2db6h2",
+            "iteration": 1,
+            "durationMs": 35,
+            "completedAt": "2026-11-30T20:47:31.025Z"
+          },
+          {
+            "at": "2026-11-30T20:47:31.030Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "search_products",
+              "result": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "name": "Monitor NovaView 27\" QHD IPS",
+                    "brand": "NovaView",
+                    "category": "Monitor",
+                    "vat_rate": 22,
+                    "unit_price": 289,
+                    "stock_status": "disponibile",
+                    "available_qty": 40,
+                    "category_slug": "monitor",
+                    "reorder_level": 8
+                  },
+                  {
+                    "sku": "MON-0003",
+                    "name": "Monitor NovaView 27\" 4K USB-C",
+                    "brand": "NovaView",
+                    "category": "Monitor",
+                    "vat_rate": 22,
+                    "unit_price": 449,
+                    "stock_status": "disponibile",
+                    "available_qty": 75,
+                    "category_slug": "monitor",
+                    "reorder_level": 8
+                  },
+                  {
+                    "sku": "MON-0007",
+                    "name": "Monitor NovaView 27\" Full HD",
+                    "brand": "NovaView",
+                    "category": "Monitor",
+                    "vat_rate": 22,
+                    "unit_price": 199,
+                    "stock_status": "disponibile",
+                    "available_qty": 27,
+                    "category_slug": "monitor",
+                    "reorder_level": 8
+                  }
+                ],
+                "truncated": false,
+                "total_matches": 3
+              },
+              "outcome": "success",
+              "arguments": {
+                "limit": 20,
+                "query": "monitor 27 pollici",
+                "category": "monitor",
+                "in_stock_only": true
+              }
+            },
+            "stepKey": "it1:tool:call_nr2db6h2:result",
+            "iteration": 1,
+            "durationMs": 35,
+            "completedAt": "2026-11-30T20:47:31.027Z"
+          },
+          {
+            "at": "2026-11-30T20:47:31.039Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4161
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 2671,
+            "completedAt": "2026-11-30T20:47:33.728Z"
+          },
+          {
+            "at": "2026-11-30T20:47:33.730Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Attualmente disponibili 3 monitor da 27 pollici:\n\n*   **NovaView 27\" QHD IPS (SKU: MON-0001)** – €289,00 (IVA esclusa) – Giacenza: 40 unità\n*   **NovaView 27\" 4K USB-C (SKU: MON-0003)** – €449,00 (IVA esclusa) – Giacenza: 75 unità\n*   **NovaView 27\" Full HD (SKU: MON-0007)** – €199,00 (IVA esclusa) – Giacenza: 27 unità\n\nDesiderate procedere con un ordine?",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3069,
+                "outputTokens": 155,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 2671,
+            "completedAt": "2026-11-30T20:47:33.731Z"
+          },
+          {
+            "at": "2026-11-30T20:47:33.737Z",
+            "seq": 8,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Attualmente disponibili 3 monitor da 27 pollici:\n\n*   **NovaView 27\" QHD IPS (SKU: MON-0001)** – €289,00 (IVA esclusa) – Giacenza: 40 unità\n*   **NovaView 27\" 4K USB-C (SKU: MON-0003)** – €449,00 (IVA esclusa) – Giacenza: 75 unità\n*   **NovaView 27\" Full HD (SKU: MON-0007)** – €199,00 (IVA esclusa) – Giacenza: 27 unità\n\nDesiderate procedere con un ordine?",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:47:33.737Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:47:30.978Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1448,
+            "callStatus": "success",
+            "inputTokens": 2749,
+            "usageSource": "reported",
+            "outputTokens": 67,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:47:33.709Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 2671,
+            "callStatus": "success",
+            "inputTokens": 3069,
+            "usageSource": "reported",
+            "outputTokens": 155,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:47:31.021Z",
+            "id": "e24ae691-1163-42e3-98cb-11288d508313",
+            "mode": "execute",
+            "tool": "search_products",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "limit": 20,
+              "query": "monitor 27 pollici",
+              "category": "monitor",
+              "in_stock_only": true
+            },
+            "errorCode": null,
+            "durationMs": 4,
+            "argumentsHash": "972c17ad6e2368054fad790814954ef403e52275363edc9f816fd9a8aa832fb3",
+            "correlationId": "9e5e78eb-d13f-45c0-9dbb-381a45be2c1b:it1:tool:call_nr2db6h2",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "9e5e78eb-d13f-45c0-9dbb-381a45be2c1b",
+            "content": [
+              {
+                "text": "Quali monitor da 27 pollici avete disponibili?",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "9e5e78eb-d13f-45c0-9dbb-381a45be2c1b",
+            "content": [
+              {
+                "id": "call_nr2db6h2",
+                "name": "search_products",
+                "type": "tool_call",
+                "arguments": {
+                  "limit": 20,
+                  "query": "monitor 27 pollici",
+                  "category": "monitor",
+                  "in_stock_only": true
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "9e5e78eb-d13f-45c0-9dbb-381a45be2c1b",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "name": "Monitor NovaView 27\" QHD IPS",
+                      "brand": "NovaView",
+                      "category": "Monitor",
+                      "vat_rate": 22,
+                      "unit_price": 289,
+                      "stock_status": "disponibile",
+                      "available_qty": 40,
+                      "category_slug": "monitor",
+                      "reorder_level": 8
+                    },
+                    {
+                      "sku": "MON-0003",
+                      "name": "Monitor NovaView 27\" 4K USB-C",
+                      "brand": "NovaView",
+                      "category": "Monitor",
+                      "vat_rate": 22,
+                      "unit_price": 449,
+                      "stock_status": "disponibile",
+                      "available_qty": 75,
+                      "category_slug": "monitor",
+                      "reorder_level": 8
+                    },
+                    {
+                      "sku": "MON-0007",
+                      "name": "Monitor NovaView 27\" Full HD",
+                      "brand": "NovaView",
+                      "category": "Monitor",
+                      "vat_rate": 22,
+                      "unit_price": 199,
+                      "stock_status": "disponibile",
+                      "available_qty": 27,
+                      "category_slug": "monitor",
+                      "reorder_level": 8
+                    }
+                  ],
+                  "truncated": false,
+                  "total_matches": 3
+                },
+                "name": "search_products",
+                "type": "tool_result",
+                "callId": "call_nr2db6h2"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "9e5e78eb-d13f-45c0-9dbb-381a45be2c1b",
+            "content": [
+              {
+                "text": "Attualmente disponibili 3 monitor da 27 pollici:\n\n*   **NovaView 27\" QHD IPS (SKU: MON-0001)** – €289,00 (IVA esclusa) – Giacenza: 40 unità\n*   **NovaView 27\" 4K USB-C (SKU: MON-0003)** – €449,00 (IVA esclusa) – Giacenza: 75 unità\n*   **NovaView 27\" Full HD (SKU: MON-0007)** – €199,00 (IVA esclusa) – Giacenza: 27 unità\n\nDesiderate procedere con un ordine?",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:47:33.752Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:47:29.231Z",
+  "finishedAt": "2026-11-30T20:47:33.752Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

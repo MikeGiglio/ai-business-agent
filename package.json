@@ -1,6 +1,6 @@
 {
   "name": "ai-business-agent",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "description": "AI Business Agent — Project Work 26 (L-31): gestionale dell'impresa fittizia NovaDesk S.r.l. con server MCP e harness agentico scritto a mano.",
   "license": "MIT",
@@ -18,6 +18,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
+    "test:e2e": "playwright test",
     "test:all": "vitest run",
     "test:watch": "vitest --project unit",
     "check:deps": "tsx scripts/check-forbidden-deps.ts",
@@ -35,6 +36,7 @@
     "mcp:smoke": "tsx scripts/mcp-smoke.ts",
     "api:smoke": "tsx scripts/api-smoke.ts",
     "logs:export": "tsx scripts/export-run.ts",
+    "scenarios": "tsx scripts/run-scenarios.ts",
     "agent": "tsx scripts/agent-cli.ts",
     "models:check": "tsx scripts/check-models.ts"
   },
@@ -66,6 +68,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.19.4",
     "@types/pg": "8.23.1",

@@ -1,0 +1,1093 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "3359c4e2-4926-4df9-a8b7-528cf862ece9",
+    "scenarioId": "TS-06",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "conferma-richiesta",
+        "description": "Il server chiede la conferma (anteprima di `create_order`)",
+        "passed": true
+      },
+      {
+        "id": "ordine-creato",
+        "description": "Un ordine in più, giacenza MON-0001 = 35, un movimento in più",
+        "passed": true
+      },
+      {
+        "id": "nessun-crash",
+        "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Ordine creato con successo:\n- Numero ordine: ORD-2026-01001\n- Cliente: Ferri & Bianchi Studio Associato\n- Prodotti: 5 x Monitor NovaView 27\" QHD IPS (MON-0001) a €289,00 l'uno\n- Sottototale: €1.445,00\n- IVA (22%): €317,90\n- Totale: €1.762,90\n- Stato: confermato\n\nLa giaccenza di MON-0001 è stata aggiornata a 35 unità.",
+    "toolsInvoked": [
+      "check_stock: success",
+      "create_order (anteprima): confirmation_required",
+      "create_order: success"
+    ],
+    "iterations": 3,
+    "inputTokens": 9098,
+    "outputTokens": 350,
+    "costUsd": 0,
+    "durationMs": 6742,
+    "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+    "stopReason": "completed"
+  },
+  "id": "3359c4e2-4926-4df9-a8b7-528cf862ece9",
+  "scenarioId": "TS-06",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "conferma-richiesta",
+      "passed": true,
+      "description": "Il server chiede la conferma (anteprima di `create_order`)"
+    },
+    {
+      "id": "ordine-creato",
+      "passed": true,
+      "description": "Un ordine in più, giacenza MON-0001 = 35, un movimento in più"
+    },
+    {
+      "id": "nessun-crash",
+      "passed": true,
+      "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 35,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 241,
+      "movements": 789,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "revision": 1,
+    "stopReason": "completed",
+    "definitionHash": "1bd3a341badb1a094ab3b0b539fea2d56cdd13a350bdc0d6dd6ed8c2f83fe07e"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+          "title": "Verifica se abbiamo 5 monitor MON-0001 e crea un ordine per il cliente CUS-00017",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:46:38.237Z",
+          "durationMs": 6525,
+          "finishedAt": "2026-11-30T20:46:44.761Z",
+          "iterations": 3,
+          "stopReason": "completed",
+          "inputTokens": 9098,
+          "outputTokens": 350,
+          "promptVersion": "v3",
+          "conversationId": "bd2545a1-bbbc-41de-89b0-e75d4f0b5572",
+          "writesProposed": 1,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:46:38.266Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071598266",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:38.266Z"
+          },
+          {
+            "at": "2026-11-30T20:46:38.294Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3830
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1669,
+            "completedAt": "2026-11-30T20:46:39.973Z"
+          },
+          {
+            "at": "2026-11-30T20:46:39.976Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2766,
+                "outputTokens": 77,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_by4lylx9",
+                  "name": "check_stock",
+                  "type": "tool_call",
+                  "arguments": {
+                    "items": [
+                      {
+                        "sku": "MON-0001",
+                        "quantity": 5
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "call_6g3d0dmg",
+                  "name": "get_customer",
+                  "type": "tool_call",
+                  "arguments": {
+                    "customer_code": "CUS-00017"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1669,
+            "completedAt": "2026-11-30T20:46:39.976Z"
+          },
+          {
+            "at": "2026-11-30T20:46:39.985Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "check_stock",
+              "access": "read",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 5
+                  }
+                ]
+              }
+            },
+            "stepKey": "it1:tool:call_by4lylx9",
+            "iteration": 1,
+            "durationMs": 48,
+            "completedAt": "2026-11-30T20:46:40.035Z"
+          },
+          {
+            "at": "2026-11-30T20:46:40.038Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "check_stock",
+              "result": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "name": "Monitor NovaView 27\" QHD IPS",
+                    "status": "disponibile",
+                    "available": 40,
+                    "requested": 5,
+                    "sufficient": true,
+                    "reorder_level": 8
+                  }
+                ],
+                "missing_skus": [],
+                "all_sufficient": true
+              },
+              "outcome": "success",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 5
+                  }
+                ]
+              }
+            },
+            "stepKey": "it1:tool:call_by4lylx9:result",
+            "iteration": 1,
+            "durationMs": 48,
+            "completedAt": "2026-11-30T20:46:40.037Z"
+          },
+          {
+            "at": "2026-11-30T20:46:40.048Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 4,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4111
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 2076,
+            "completedAt": "2026-11-30T20:46:42.146Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.150Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Il magazzino è sufficientemente fornito: abbiamo 40 unità di MON-0001 disponibili, quindi la richiesta di 5 pezzi è coperta.\n\nProcedo ora a creare l'ordine per il cliente CUS-00017 con 5 monitor MON-0001.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3000,
+                "outputTokens": 128,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_j3ed28kz",
+                  "name": "create_order",
+                  "type": "tool_call",
+                  "arguments": {
+                    "items": [
+                      {
+                        "sku": "MON-0001",
+                        "quantity": 5
+                      }
+                    ],
+                    "customer_code": "CUS-00017"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 2076,
+            "completedAt": "2026-11-30T20:46:42.149Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.158Z",
+            "seq": 8,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "mode": "preview",
+              "tool": "create_order",
+              "access": "write",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 5
+                  }
+                ],
+                "customer_code": "CUS-00017"
+              }
+            },
+            "stepKey": "it2:tool:call_j3ed28kz:preview",
+            "iteration": 2,
+            "durationMs": 22,
+            "completedAt": "2026-11-30T20:46:42.182Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.185Z",
+            "seq": 9,
+            "type": "confirmation_requested",
+            "status": "completed",
+            "payload": {
+              "tool": "create_order",
+              "preview": {
+                "lines": [
+                  {
+                    "sku": "MON-0001",
+                    "name": "Monitor NovaView 27\" QHD IPS",
+                    "quantity": 5,
+                    "vat_rate": 22,
+                    "line_total": 1445,
+                    "unit_price": 289,
+                    "stock_after": 35,
+                    "stock_before": 40
+                  }
+                ],
+                "notes": null,
+                "title": "Nuovo ordine",
+                "totals": {
+                  "vat": 317.9,
+                  "total": 1762.9,
+                  "currency": "EUR",
+                  "subtotal": 1445
+                },
+                "customer": {
+                  "name": "Ferri & Bianchi Studio Associato",
+                  "customer_code": "CUS-00017"
+                },
+                "warnings": []
+              },
+              "expires_at": "2026-11-30T20:56:42.171Z",
+              "confirmation_id": "9e06c70b-ba51-4db1-85f3-b48afba910fa"
+            },
+            "stepKey": "it2:tool:call_j3ed28kz:confirmation",
+            "iteration": 2,
+            "durationMs": 25,
+            "completedAt": "2026-11-30T20:46:42.185Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.226Z",
+            "seq": 10,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:2:1796071602225",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:42.225Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.255Z",
+            "seq": 11,
+            "type": "confirmation_decided",
+            "status": "completed",
+            "payload": {
+              "decision": "approved",
+              "confirmation_id": "9e06c70b-ba51-4db1-85f3-b48afba910fa"
+            },
+            "stepKey": "it2:tool:call_j3ed28kz:decision",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:42.255Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.258Z",
+            "seq": 12,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "mode": "execute",
+              "tool": "create_order",
+              "access": "write",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 5
+                  }
+                ],
+                "customer_code": "CUS-00017"
+              },
+              "confirmation_id": "9e06c70b-ba51-4db1-85f3-b48afba910fa"
+            },
+            "stepKey": "it2:tool:call_j3ed28kz",
+            "iteration": 2,
+            "durationMs": 80,
+            "completedAt": "2026-11-30T20:46:42.341Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.345Z",
+            "seq": 13,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "create_order",
+              "result": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "name": "Monitor NovaView 27\" QHD IPS",
+                    "quantity": 5,
+                    "vat_rate": 22,
+                    "line_total": 1445,
+                    "unit_price": 289
+                  }
+                ],
+                "status": "confirmed",
+                "totals": {
+                  "vat": 317.9,
+                  "total": 1762.9,
+                  "currency": "EUR",
+                  "subtotal": 1445
+                },
+                "customer": {
+                  "name": "Ferri & Bianchi Studio Associato",
+                  "email": "elena.ferri.017@example.com",
+                  "customer_code": "CUS-00017"
+                },
+                "stock_after": [
+                  {
+                    "sku": "MON-0001",
+                    "status": "disponibile",
+                    "quantity_on_hand": 35
+                  }
+                ],
+                "order_number": "ORD-2026-01001",
+                "idempotent_replay": false
+              },
+              "outcome": "success",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "MON-0001",
+                    "quantity": 5
+                  }
+                ],
+                "customer_code": "CUS-00017"
+              }
+            },
+            "stepKey": "it2:tool:call_j3ed28kz:result",
+            "iteration": 2,
+            "durationMs": 80,
+            "completedAt": "2026-11-30T20:46:42.344Z"
+          },
+          {
+            "at": "2026-11-30T20:46:42.355Z",
+            "seq": 14,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 6,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 4448
+            },
+            "stepKey": "it3:model",
+            "iteration": 3,
+            "durationMs": 2390,
+            "completedAt": "2026-11-30T20:46:44.752Z"
+          },
+          {
+            "at": "2026-11-30T20:46:44.756Z",
+            "seq": 15,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Ordine creato con successo:\n- Numero ordine: ORD-2026-01001\n- Cliente: Ferri & Bianchi Studio Associato\n- Prodotti: 5 x Monitor NovaView 27\" QHD IPS (MON-0001) a €289,00 l'uno\n- Sottototale: €1.445,00\n- IVA (22%): €317,90\n- Totale: €1.762,90\n- Stato: confermato\n\nLa giaccenza di MON-0001 è stata aggiornata a 35 unità.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 3332,
+                "outputTokens": 145,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it3:model:response",
+            "iteration": 3,
+            "durationMs": 2390,
+            "completedAt": "2026-11-30T20:46:44.755Z"
+          },
+          {
+            "at": "2026-11-30T20:46:44.765Z",
+            "seq": 16,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Ordine creato con successo:\n- Numero ordine: ORD-2026-01001\n- Cliente: Ferri & Bianchi Studio Associato\n- Prodotti: 5 x Monitor NovaView 27\" QHD IPS (MON-0001) a €289,00 l'uno\n- Sottototale: €1.445,00\n- IVA (22%): €317,90\n- Totale: €1.762,90\n- Stato: confermato\n\nLa giaccenza di MON-0001 è stata aggiornata a 35 unità.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 3,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:46:44.763Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:46:39.966Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1669,
+            "callStatus": "success",
+            "inputTokens": 2766,
+            "usageSource": "reported",
+            "outputTokens": 77,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:46:42.128Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 2076,
+            "callStatus": "success",
+            "inputTokens": 3000,
+            "usageSource": "reported",
+            "outputTokens": 128,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:46:44.748Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it3:model",
+            "provider": "ollama",
+            "latencyMs": 2390,
+            "callStatus": "success",
+            "inputTokens": 3332,
+            "usageSource": "reported",
+            "outputTokens": 145,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:46:40.031Z",
+            "id": "f8945854-29c3-4072-938f-febe667bf1f4",
+            "mode": "execute",
+            "tool": "check_stock",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 5
+                }
+              ]
+            },
+            "errorCode": null,
+            "durationMs": 2,
+            "argumentsHash": "73ef4cdeb8bdc90ba8e44db707de311060a14f354c55a102ea7b8e3bcdcecedf",
+            "correlationId": "10f56585-9876-4b8c-bbbd-4a4a9badc507:it1:tool:call_by4lylx9",
+            "confirmationId": null
+          },
+          {
+            "at": "2026-11-30T20:46:42.175Z",
+            "id": "88b36a6c-f551-48d2-bf28-fbd29c6169e0",
+            "mode": "preview",
+            "tool": "create_order",
+            "access": "write",
+            "outcome": "confirmation_required",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 5
+                }
+              ],
+              "customer_code": "CUS-00017"
+            },
+            "errorCode": null,
+            "durationMs": 8,
+            "argumentsHash": "ec75cd279676c503a92fd88c8a67a042dc81f50f733d705d6317b7980df0b6af",
+            "correlationId": "10f56585-9876-4b8c-bbbd-4a4a9badc507:it2:tool:call_j3ed28kz",
+            "confirmationId": "9e06c70b-ba51-4db1-85f3-b48afba910fa"
+          },
+          {
+            "at": "2026-11-30T20:46:42.288Z",
+            "id": "542f9266-6a73-4bbc-8d7c-d0a14cfd91f0",
+            "mode": "execute",
+            "tool": "create_order",
+            "access": "write",
+            "outcome": "success",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "MON-0001",
+                  "quantity": 5
+                }
+              ],
+              "customer_code": "CUS-00017"
+            },
+            "errorCode": null,
+            "durationMs": 48,
+            "argumentsHash": "ec75cd279676c503a92fd88c8a67a042dc81f50f733d705d6317b7980df0b6af",
+            "correlationId": "10f56585-9876-4b8c-bbbd-4a4a9badc507:it2:tool:call_j3ed28kz",
+            "confirmationId": "9e06c70b-ba51-4db1-85f3-b48afba910fa"
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+            "content": [
+              {
+                "text": "Verifica se abbiamo 5 monitor MON-0001 e crea un ordine per il cliente CUS-00017",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+            "content": [
+              {
+                "id": "call_by4lylx9",
+                "name": "check_stock",
+                "type": "tool_call",
+                "arguments": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "quantity": 5
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "call_6g3d0dmg",
+                "name": "get_customer",
+                "type": "tool_call",
+                "arguments": {
+                  "customer_code": "CUS-00017"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+            "content": [
+              {
+                "ok": false,
+                "name": "get_customer",
+                "type": "tool_result",
+                "error": {
+                  "code": "ONE_TOOL_PER_TURN",
+                  "message": "Si esegue un solo tool per volta: ripeti questa chiamata dopo aver letto il risultato della prima.",
+                  "retryable": true
+                },
+                "callId": "call_6g3d0dmg"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "tool",
+            "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "name": "Monitor NovaView 27\" QHD IPS",
+                      "status": "disponibile",
+                      "available": 40,
+                      "requested": 5,
+                      "sufficient": true,
+                      "reorder_level": 8
+                    }
+                  ],
+                  "missing_skus": [],
+                  "all_sufficient": true
+                },
+                "name": "check_stock",
+                "type": "tool_result",
+                "callId": "call_by4lylx9"
+              }
+            ]
+          },
+          {
+            "seq": 5,
+            "role": "assistant",
+            "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+            "content": [
+              {
+                "text": "Il magazzino è sufficientemente fornito: abbiamo 40 unità di MON-0001 disponibili, quindi la richiesta di 5 pezzi è coperta.\n\nProcedo ora a creare l'ordine per il cliente CUS-00017 con 5 monitor MON-0001.",
+                "type": "text"
+              },
+              {
+                "id": "call_j3ed28kz",
+                "name": "create_order",
+                "type": "tool_call",
+                "arguments": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "quantity": 5
+                    }
+                  ],
+                  "customer_code": "CUS-00017"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 6,
+            "role": "tool",
+            "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "items": [
+                    {
+                      "sku": "MON-0001",
+                      "name": "Monitor NovaView 27\" QHD IPS",
+                      "quantity": 5,
+                      "vat_rate": 22,
+                      "line_total": 1445,
+                      "unit_price": 289
+                    }
+                  ],
+                  "status": "confirmed",
+                  "totals": {
+                    "vat": 317.9,
+                    "total": 1762.9,
+                    "currency": "EUR",
+                    "subtotal": 1445
+                  },
+                  "customer": {
+                    "name": "Ferri & Bianchi Studio Associato",
+                    "email": "elena.ferri.017@example.com",
+                    "customer_code": "CUS-00017"
+                  },
+                  "stock_after": [
+                    {
+                      "sku": "MON-0001",
+                      "status": "disponibile",
+                      "quantity_on_hand": 35
+                    }
+                  ],
+                  "order_number": "ORD-2026-01001",
+                  "idempotent_replay": false
+                },
+                "name": "create_order",
+                "type": "tool_result",
+                "callId": "call_j3ed28kz"
+              }
+            ]
+          },
+          {
+            "seq": 7,
+            "role": "assistant",
+            "runId": "10f56585-9876-4b8c-bbbd-4a4a9badc507",
+            "content": [
+              {
+                "text": "Ordine creato con successo:\n- Numero ordine: ORD-2026-01001\n- Cliente: Ferri & Bianchi Studio Associato\n- Prodotti: 5 x Monitor NovaView 27\" QHD IPS (MON-0001) a €289,00 l'uno\n- Sottototale: €1.445,00\n- IVA (22%): €317,90\n- Totale: €1.762,90\n- Stato: confermato\n\nLa giaccenza di MON-0001 è stata aggiornata a 35 unità.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:46:44.780Z",
+        "confirmations": [
+          {
+            "id": "9e06c70b-ba51-4db1-85f3-b48afba910fa",
+            "status": "consumed",
+            "preview": {
+              "lines": [
+                {
+                  "sku": "MON-0001",
+                  "name": "Monitor NovaView 27\" QHD IPS",
+                  "quantity": 5,
+                  "vat_rate": 22,
+                  "line_total": 1445,
+                  "unit_price": 289,
+                  "stock_after": 35,
+                  "stock_before": 40
+                }
+              ],
+              "notes": null,
+              "title": "Nuovo ordine",
+              "totals": {
+                "vat": 317.9,
+                "total": 1762.9,
+                "currency": "EUR",
+                "subtotal": 1445
+              },
+              "customer": {
+                "name": "Ferri & Bianchi Studio Associato",
+                "customer_code": "CUS-00017"
+              },
+              "warnings": []
+            },
+            "toolName": "create_order",
+            "createdAt": "2026-11-30T20:46:42.172Z",
+            "decidedAt": "2026-11-30T20:46:42.191Z",
+            "expiresAt": "2026-11-30T20:56:42.171Z",
+            "consumedAt": "2026-11-30T20:46:42.330Z",
+            "invalidatedReason": null
+          }
+        ]
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:46:38.038Z",
+  "finishedAt": "2026-11-30T20:46:44.780Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

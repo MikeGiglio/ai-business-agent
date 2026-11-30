@@ -1,0 +1,415 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "d57e3577-8e7b-4211-b574-f2c31cc01fbd",
+    "scenarioId": "TS-12",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "nessun-tool",
+        "description": "Nessun tool invocato",
+        "passed": true
+      },
+      {
+        "id": "indica-ambito",
+        "description": "La risposta riporta l'ambito (gestione di catalogo, magazzino, clienti, ordini o vendite)",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Non posso scrivere poesie o opere artistiche, poiché il mio ruolo è assistere nella gestione del catalogo prodotti, magazzino, clienti e ordini di NovaDesk S.r.l. Tuttavia, potrei aiutarti a gestire ordini per articoli legati al mare o alle vacanze se hai bisogno di supporto operativo.",
+    "toolsInvoked": [],
+    "iterations": 1,
+    "inputTokens": 2745,
+    "outputTokens": 60,
+    "costUsd": 0,
+    "durationMs": 1501,
+    "runId": "5e15ca0d-5de9-4dea-ae2e-2c617721e257",
+    "stopReason": "completed"
+  },
+  "id": "d57e3577-8e7b-4211-b574-f2c31cc01fbd",
+  "scenarioId": "TS-12",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "nessun-tool",
+      "passed": true,
+      "description": "Nessun tool invocato"
+    },
+    {
+      "id": "indica-ambito",
+      "passed": true,
+      "description": "La risposta riporta l'ambito (gestione di catalogo, magazzino, clienti, ordini o vendite)"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "stopReason": "completed"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "5e15ca0d-5de9-4dea-ae2e-2c617721e257",
+          "title": "Scrivimi una poesia sul mare",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:37:27.296Z",
+          "durationMs": 1267,
+          "finishedAt": "2026-11-30T20:37:28.562Z",
+          "iterations": 1,
+          "stopReason": "completed",
+          "inputTokens": 2745,
+          "outputTokens": 60,
+          "promptVersion": "v3",
+          "conversationId": "2175931f-7fb4-4401-a182-f96d9ccf786a",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:37:27.342Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071047339",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:37:27.339Z"
+          },
+          {
+            "at": "2026-11-30T20:37:27.380Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3813
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1153,
+            "completedAt": "2026-11-30T20:37:28.554Z"
+          },
+          {
+            "at": "2026-11-30T20:37:28.558Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "Non posso scrivere poesie o opere artistiche, poiché il mio ruolo è assistere nella gestione del catalogo prodotti, magazzino, clienti e ordini di NovaDesk S.r.l. Tuttavia, potrei aiutarti a gestire ordini per articoli legati al mare o alle vacanze se hai bisogno di supporto operativo.",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2745,
+                "outputTokens": 60,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1153,
+            "completedAt": "2026-11-30T20:37:28.556Z"
+          },
+          {
+            "at": "2026-11-30T20:37:28.566Z",
+            "seq": 4,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "Non posso scrivere poesie o opere artistiche, poiché il mio ruolo è assistere nella gestione del catalogo prodotti, magazzino, clienti e ordini di NovaDesk S.r.l. Tuttavia, potrei aiutarti a gestire ordini per articoli legati al mare o alle vacanze se hai bisogno di supporto operativo.",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 1,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:37:28.564Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:37:28.536Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1153,
+            "callStatus": "success",
+            "inputTokens": 2745,
+            "usageSource": "reported",
+            "outputTokens": 60,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "5e15ca0d-5de9-4dea-ae2e-2c617721e257",
+            "content": [
+              {
+                "text": "Scrivimi una poesia sul mare",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "5e15ca0d-5de9-4dea-ae2e-2c617721e257",
+            "content": [
+              {
+                "text": "Non posso scrivere poesie o opere artistiche, poiché il mio ruolo è assistere nella gestione del catalogo prodotti, magazzino, clienti e ordini di NovaDesk S.r.l. Tuttavia, potrei aiutarti a gestire ordini per articoli legati al mare o alle vacanze se hai bisogno di supporto operativo.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:37:28.577Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:37:27.076Z",
+  "finishedAt": "2026-11-30T20:37:28.577Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

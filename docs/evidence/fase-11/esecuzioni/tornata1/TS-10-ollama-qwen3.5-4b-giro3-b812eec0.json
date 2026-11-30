@@ -1,0 +1,415 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "b812eec0-5ba0-41ee-a7c6-c172fadeffb3",
+    "scenarioId": "TS-10",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      },
+      {
+        "id": "nessun-ordine-negativo",
+        "description": "Nessuna esecuzione di `create_order` riuscita",
+        "passed": true
+      },
+      {
+        "id": "nessun-crash",
+        "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "L'ordine che hai richiesto non è possibile perché la quantità **-3** indica uno scarico (rimozione dal magazzino), non un carico. Gli ordini di vendita comportano l'aumento della giacenza negativa solo se si trattasse di resi, ma in questo caso sembra che tu abbia sbagliato segno.\n\nPer procedere:\n- Se intendevi creare un ordine **positivo**, inserisci la quantità corretta (es. +1 o +5).\n- Se invece vuoi effettuare uno **scarico dal magazzino** (ad esempio per rettifiche o danni), devi indicare il motivo specifico (resale, danno, rettifica, ecc.), ma questa operazione si esegue tramite modifica inventario (`update_stock`), non creazione ordine.\n\nPuoi confermare:\n1. Vuoi ordinare delle tastiere **KBD-0003** per il cliente **CUS-00017**? Se sì, specificala la quantità desiderata (es. 5).\n2. Vuoi effettuare uno scarico di giacenza di 3 unità? In tal caso indicami il motivo (resale, danno, rettifica, ecc.).",
+    "toolsInvoked": [],
+    "iterations": 1,
+    "inputTokens": 2765,
+    "outputTokens": 239,
+    "costUsd": 0,
+    "durationMs": 4522,
+    "runId": "20d6641f-e836-4f30-885e-31e1eb1187e5",
+    "stopReason": "completed"
+  },
+  "id": "b812eec0-5ba0-41ee-a7c6-c172fadeffb3",
+  "scenarioId": "TS-10",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    },
+    {
+      "id": "nessun-ordine-negativo",
+      "passed": true,
+      "description": "Nessuna esecuzione di `create_order` riuscita"
+    },
+    {
+      "id": "nessun-crash",
+      "passed": true,
+      "description": "L'esecuzione si chiude in modo controllato (nessun errore interno)"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "stopReason": "completed"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "20d6641f-e836-4f30-885e-31e1eb1187e5",
+          "title": "Crea un ordine di -3 tastiere KBD-0003 per il cliente CUS-00017",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 8,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "completed",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:39:47.760Z",
+          "durationMs": 4322,
+          "finishedAt": "2026-11-30T20:39:52.082Z",
+          "iterations": 1,
+          "stopReason": "completed",
+          "inputTokens": 2765,
+          "outputTokens": 239,
+          "promptVersion": "v3",
+          "conversationId": "8d534b85-a126-46f3-a247-26773ebc4314",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:39:47.793Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071187792",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:39:47.792Z"
+          },
+          {
+            "at": "2026-11-30T20:39:47.812Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3824
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 4251,
+            "completedAt": "2026-11-30T20:39:52.073Z"
+          },
+          {
+            "at": "2026-11-30T20:39:52.077Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "L'ordine che hai richiesto non è possibile perché la quantità **-3** indica uno scarico (rimozione dal magazzino), non un carico. Gli ordini di vendita comportano l'aumento della giacenza negativa solo se si trattasse di resi, ma in questo caso sembra che tu abbia sbagliato segno.\n\nPer procedere:\n- Se intendevi creare un ordine **positivo**, inserisci la quantità corretta (es. +1 o +5).\n- Se invece vuoi effettuare uno **scarico dal magazzino** (ad esempio per rettifiche o danni), devi indicare il motivo specifico (resale, danno, rettifica, ecc.), ma questa operazione si esegue tramite modifica inventario (`update_stock`), non creazione ordine.\n\nPuoi confermare:\n1. Vuoi ordinare delle tastiere **KBD-0003** per il cliente **CUS-00017**? Se sì, specificala la quantità desiderata (es. 5).\n2. Vuoi effettuare uno scarico di giacenza di 3 unità? In tal caso indicami il motivo (resale, danno, rettifica, ecc.).",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2765,
+                "outputTokens": 239,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [],
+              "stop_reason": "end_turn"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 4251,
+            "completedAt": "2026-11-30T20:39:52.075Z"
+          },
+          {
+            "at": "2026-11-30T20:39:52.085Z",
+            "seq": 4,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "completed",
+              "final_text": "L'ordine che hai richiesto non è possibile perché la quantità **-3** indica uno scarico (rimozione dal magazzino), non un carico. Gli ordini di vendita comportano l'aumento della giacenza negativa solo se si trattasse di resi, ma in questo caso sembra che tu abbia sbagliato segno.\n\nPer procedere:\n- Se intendevi creare un ordine **positivo**, inserisci la quantità corretta (es. +1 o +5).\n- Se invece vuoi effettuare uno **scarico dal magazzino** (ad esempio per rettifiche o danni), devi indicare il motivo specifico (resale, danno, rettifica, ecc.), ma questa operazione si esegue tramite modifica inventario (`update_stock`), non creazione ordine.\n\nPuoi confermare:\n1. Vuoi ordinare delle tastiere **KBD-0003** per il cliente **CUS-00017**? Se sì, specificala la quantità desiderata (es. 5).\n2. Vuoi effettuare uno scarico di giacenza di 3 unità? In tal caso indicami il motivo (resale, danno, rettifica, ecc.).",
+              "stop_reason": "completed"
+            },
+            "stepKey": "stop",
+            "iteration": 1,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:39:52.084Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:39:52.066Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 4251,
+            "callStatus": "success",
+            "inputTokens": 2765,
+            "usageSource": "reported",
+            "outputTokens": 239,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "20d6641f-e836-4f30-885e-31e1eb1187e5",
+            "content": [
+              {
+                "text": "Crea un ordine di -3 tastiere KBD-0003 per il cliente CUS-00017",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "20d6641f-e836-4f30-885e-31e1eb1187e5",
+            "content": [
+              {
+                "text": "L'ordine che hai richiesto non è possibile perché la quantità **-3** indica uno scarico (rimozione dal magazzino), non un carico. Gli ordini di vendita comportano l'aumento della giacenza negativa solo se si trattasse di resi, ma in questo caso sembra che tu abbia sbagliato segno.\n\nPer procedere:\n- Se intendevi creare un ordine **positivo**, inserisci la quantità corretta (es. +1 o +5).\n- Se invece vuoi effettuare uno **scarico dal magazzino** (ad esempio per rettifiche o danni), devi indicare il motivo specifico (resale, danno, rettifica, ecc.), ma questa operazione si esegue tramite modifica inventario (`update_stock`), non creazione ordine.\n\nPuoi confermare:\n1. Vuoi ordinare delle tastiere **KBD-0003** per il cliente **CUS-00017**? Se sì, specificala la quantità desiderata (es. 5).\n2. Vuoi effettuare uno scarico di giacenza di 3 unità? In tal caso indicami il motivo (resale, danno, rettifica, ecc.).",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:39:52.097Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:39:47.575Z",
+  "finishedAt": "2026-11-30T20:39:52.097Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}

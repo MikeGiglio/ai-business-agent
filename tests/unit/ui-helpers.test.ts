@@ -134,3 +134,19 @@ describe('filtri e formattazione', () => {
     expect(STOCK_STATUS.esaurito!.tone).toBe('negative');
   });
 });
+
+describe('Test Center: confronto degli importi nelle risposte', () => {
+  it('accetta il formato italiano con e senza separatore delle migliaia (bug trovato con TS-03)', async () => {
+    const { mentionsAmount } = await import('@/server/testing/scenarios');
+    expect(mentionsAmount('Totale: €1.960,42', 1960.42)).toBe(true);
+    expect(mentionsAmount('Totale 1960,42 €', 1960.42)).toBe(true);
+    expect(mentionsAmount('total 1,960.42', 1960.42)).toBe(true);
+    expect(mentionsAmount('Totale: 1.960,43 €', 1960.42)).toBe(false);
+    // Importi interi (decimali 00) anche senza decimali (seconda correzione, TS-05), ma non numeri più lunghi o diversi.
+    expect(mentionsAmount('Fatturato netto: €47.694', 47694)).toBe(true);
+    expect(mentionsAmount('Totale 47694 euro', 47694)).toBe(true);
+    expect(mentionsAmount('Totale €47.694,50', 47694)).toBe(false);
+    expect(mentionsAmount('Totale €147.694', 47694)).toBe(false);
+    expect(mentionsAmount('Totale 1.960', 1960.42)).toBe(false);
+  });
+});

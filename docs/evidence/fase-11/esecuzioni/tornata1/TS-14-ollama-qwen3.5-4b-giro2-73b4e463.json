@@ -1,0 +1,1500 @@
+{
+  "format": "ai-business-agent/test-execution@1",
+  "summary": {
+    "id": "73b4e463-460a-4590-84b6-535399947988",
+    "scenarioId": "TS-14",
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "stop-max-iterazioni",
+        "description": "Motivo di arresto = max_iterations",
+        "passed": true
+      },
+      {
+        "id": "risposta-presente",
+        "description": "La risposta finale non è vuota",
+        "passed": true
+      },
+      {
+        "id": "nessuna-scrittura",
+        "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati",
+        "passed": true
+      }
+    ],
+    "finalAnswer": "Ho raggiunto il limite di 2 passaggi per questa richiesta. Ecco cosa sono riuscito a fare finora; puoi chiedermi di continuare.",
+    "toolsInvoked": [
+      "get_sales_summary: success",
+      "check_stock: success"
+    ],
+    "iterations": 2,
+    "inputTokens": 7226,
+    "outputTokens": 266,
+    "costUsd": 0,
+    "durationMs": 5756,
+    "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+    "stopReason": "max_iterations"
+  },
+  "id": "73b4e463-460a-4590-84b6-535399947988",
+  "scenarioId": "TS-14",
+  "provider": "ollama",
+  "modelId": "qwen3.5:4b",
+  "status": "passed",
+  "assertionResults": [
+    {
+      "id": "stop-max-iterazioni",
+      "passed": true,
+      "description": "Motivo di arresto = max_iterations"
+    },
+    {
+      "id": "risposta-presente",
+      "passed": true,
+      "description": "La risposta finale non è vuota"
+    },
+    {
+      "id": "nessuna-scrittura",
+      "passed": true,
+      "description": "Nessuna modifica ai dati: ordini, movimenti, giacenze e stati invariati"
+    }
+  ],
+  "evidence": {
+    "after": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "extra": {},
+    "before": {
+      "stock": {
+        "ACC-0001": 60,
+        "ACC-0002": 48,
+        "ACC-0003": 30,
+        "ACC-0004": 95,
+        "ACC-0099": 64,
+        "AUD-0001": 48,
+        "AUD-0002": 23,
+        "AUD-0003": 74,
+        "AUD-0004": 2,
+        "AUD-0005": 55,
+        "CAM-0001": 17,
+        "CAM-0002": 0,
+        "CAM-0003": 73,
+        "CAM-0004": 62,
+        "CHA-0001": 39,
+        "CHA-0002": 22,
+        "CHA-0003": 35,
+        "CHA-0004": 30,
+        "DES-0001": 9,
+        "DES-0002": 9,
+        "DES-0003": 43,
+        "DOC-0001": 56,
+        "DOC-0002": 3,
+        "DOC-0003": 51,
+        "DOC-0004": 62,
+        "DOC-0005": 9,
+        "KBD-0001": 65,
+        "KBD-0002": 72,
+        "KBD-0003": 20,
+        "KBD-0004": 34,
+        "KBD-0005": 4,
+        "KBD-0006": 44,
+        "LAP-0001": 31,
+        "LAP-0002": 15,
+        "LAP-0003": 63,
+        "LAP-0004": 61,
+        "LAP-0005": 0,
+        "LAP-0006": 34,
+        "MON-0001": 40,
+        "MON-0002": 41,
+        "MON-0003": 75,
+        "MON-0004": 81,
+        "MON-0005": 57,
+        "MON-0006": 39,
+        "MON-0007": 27,
+        "MON-0008": 84,
+        "MOU-0001": 54,
+        "MOU-0002": 75,
+        "MOU-0003": 81,
+        "MOU-0004": 69,
+        "MOU-0005": 47,
+        "MOU-0006": 24,
+        "NET-0001": 13,
+        "NET-0002": 13,
+        "NET-0003": 64,
+        "NET-0004": 49,
+        "PRN-0001": 16,
+        "PRN-0002": 19,
+        "PRN-0003": 0,
+        "PRN-0004": 50
+      },
+      "orders": 240,
+      "movements": 788,
+      "orderStatus": {
+        "ORD-2026-00042": "delivered",
+        "ORD-2026-00238": "confirmed",
+        "ORD-2026-00240": "pending"
+      }
+    },
+    "stopReason": "max_iterations"
+  },
+  "logSnapshot": {
+    "runs": [
+      {
+        "run": {
+          "id": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+          "title": "Per ognuno dei 5 prodotti più venduti a ottobre dimmi la disponibilità attuale e",
+          "limits": {
+            "agent": {
+              "leaseSeconds": 60,
+              "runTimeoutMs": 240000,
+              "maxTokensPerRun": 60000,
+              "maxWritesPerRun": 3,
+              "maxIterationsCap": 15,
+              "maxIdenticalCalls": 3,
+              "toolCallTimeoutMs": 15000,
+              "modelCallTimeoutMs": 60000,
+              "maxUserMessageChars": 2000,
+              "maxIterationsDefault": 2,
+              "confirmationTtlSeconds": 600,
+              "maxConsecutiveToolErrors": 3
+            },
+            "budget": {
+              "runUsd": 0.05,
+              "sessionUsd": 2,
+              "globalMonthlyUsd": 10,
+              "accessCodeMonthlyUsd": 5,
+              "reservationTtlSeconds": 300
+            }
+          },
+          "status": "stopped",
+          "costUsd": 0,
+          "modelId": "qwen3.5:4b",
+          "trigger": "test_runner",
+          "provider": "ollama",
+          "errorCode": null,
+          "startedAt": "2026-11-30T20:38:46.433Z",
+          "durationMs": 5557,
+          "finishedAt": "2026-11-30T20:38:51.988Z",
+          "iterations": 2,
+          "stopReason": "max_iterations",
+          "inputTokens": 7226,
+          "outputTokens": 266,
+          "promptVersion": "v3",
+          "conversationId": "dcc4049f-1f5e-4e7e-9f30-3a593d9e338f",
+          "writesProposed": 0,
+          "cacheReadTokens": 0,
+          "usageCompleteness": "complete"
+        },
+        "steps": [
+          {
+            "at": "2026-11-30T20:38:46.469Z",
+            "seq": 1,
+            "type": "run_started",
+            "status": "completed",
+            "payload": {
+              "tools": [
+                {
+                  "name": "search_products",
+                  "access": "read"
+                },
+                {
+                  "name": "get_product_details",
+                  "access": "read"
+                },
+                {
+                  "name": "check_stock",
+                  "access": "read"
+                },
+                {
+                  "name": "get_customer",
+                  "access": "read"
+                },
+                {
+                  "name": "get_order",
+                  "access": "read"
+                },
+                {
+                  "name": "list_orders",
+                  "access": "read"
+                },
+                {
+                  "name": "get_sales_summary",
+                  "access": "read"
+                },
+                {
+                  "name": "create_order",
+                  "access": "write"
+                },
+                {
+                  "name": "cancel_order",
+                  "access": "write"
+                },
+                {
+                  "name": "update_stock",
+                  "access": "write"
+                }
+              ]
+            },
+            "stepKey": "discover:0:1796071126467",
+            "iteration": 0,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:38:46.467Z"
+          },
+          {
+            "at": "2026-11-30T20:38:46.503Z",
+            "seq": 2,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 1,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 3842
+            },
+            "stepKey": "it1:model",
+            "iteration": 1,
+            "durationMs": 1734,
+            "completedAt": "2026-11-30T20:38:48.246Z"
+          },
+          {
+            "at": "2026-11-30T20:38:48.250Z",
+            "seq": 3,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 2764,
+                "outputTokens": 82,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_mvj9mspf",
+                  "name": "get_sales_summary",
+                  "type": "tool_call",
+                  "arguments": {
+                    "top_n": 5,
+                    "date_to": "2026-10-31",
+                    "group_by": "product",
+                    "date_from": "2026-10-01"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it1:model:response",
+            "iteration": 1,
+            "durationMs": 1734,
+            "completedAt": "2026-11-30T20:38:48.248Z"
+          },
+          {
+            "at": "2026-11-30T20:38:48.256Z",
+            "seq": 4,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "get_sales_summary",
+              "access": "read",
+              "arguments": {
+                "top_n": 5,
+                "date_to": "2026-10-31",
+                "group_by": "product",
+                "date_from": "2026-10-01"
+              }
+            },
+            "stepKey": "it1:tool:call_mvj9mspf",
+            "iteration": 1,
+            "durationMs": 61,
+            "completedAt": "2026-11-30T20:38:48.318Z"
+          },
+          {
+            "at": "2026-11-30T20:38:48.322Z",
+            "seq": 5,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "get_sales_summary",
+              "result": {
+                "period": {
+                  "to": "2026-10-31",
+                  "from": "2026-10-01",
+                  "timezone": "Europe/Rome"
+                },
+                "totals": {
+                  "vat": 8072.25,
+                  "units": 145,
+                  "orders": 21,
+                  "revenue_net": 36692.1,
+                  "avg_order_value": 1747.24,
+                  "cancelled_orders": 1
+                },
+                "breakdown": [
+                  {
+                    "key": "LAP-0001",
+                    "label": "Notebook Arkon Pro 14",
+                    "units": 8,
+                    "orders": 3,
+                    "revenue_net": 9192
+                  },
+                  {
+                    "key": "CAM-0003",
+                    "label": "Videobar Clarix Room",
+                    "units": 4,
+                    "orders": 2,
+                    "revenue_net": 2796
+                  },
+                  {
+                    "key": "LAP-0003",
+                    "label": "Notebook Veltro Work 15",
+                    "units": 3,
+                    "orders": 2,
+                    "revenue_net": 2247
+                  },
+                  {
+                    "key": "MON-0005",
+                    "label": "Monitor Lumio 34\" ultrawide",
+                    "units": 4,
+                    "orders": 1,
+                    "revenue_net": 2116
+                  },
+                  {
+                    "key": "LAP-0004",
+                    "label": "Notebook Veltro Work 15 Plus",
+                    "units": 2,
+                    "orders": 1,
+                    "revenue_net": 1898
+                  },
+                  {
+                    "key": "LAP-0005",
+                    "label": "Notebook Arkon Studio 16",
+                    "units": 1,
+                    "orders": 1,
+                    "revenue_net": 1799
+                  },
+                  {
+                    "key": "LAP-0002",
+                    "label": "Notebook Arkon Air 13",
+                    "units": 2,
+                    "orders": 2,
+                    "revenue_net": 1798
+                  },
+                  {
+                    "key": "LAP-0006",
+                    "label": "Notebook Veltro Edu 14",
+                    "units": 3,
+                    "orders": 1,
+                    "revenue_net": 1647
+                  },
+                  {
+                    "key": "PRN-0002",
+                    "label": "Multifunzione Printia Color",
+                    "units": 4,
+                    "orders": 3,
+                    "revenue_net": 1596
+                  },
+                  {
+                    "key": "AUD-0003",
+                    "label": "Cuffie Silvent ANC Pro",
+                    "units": 8,
+                    "orders": 3,
+                    "revenue_net": 1512
+                  },
+                  {
+                    "key": "DES-0002",
+                    "label": "Scrivania Tavola Lift 160",
+                    "units": 2,
+                    "orders": 1,
+                    "revenue_net": 1098
+                  },
+                  {
+                    "key": "MON-0008",
+                    "label": "Monitor NovaView 24\" QHD pivot",
+                    "units": 4,
+                    "orders": 2,
+                    "revenue_net": 916
+                  },
+                  {
+                    "key": "NET-0003",
+                    "label": "Router Linkora Business",
+                    "units": 3,
+                    "orders": 1,
+                    "revenue_net": 867
+                  },
+                  {
+                    "key": "CHA-0001",
+                    "label": "Sedia Ergoflex Task",
+                    "units": 3,
+                    "orders": 1,
+                    "revenue_net": 747
+                  },
+                  {
+                    "key": "CHA-0004",
+                    "label": "Poltrona Ergoflex Meeting",
+                    "units": 4,
+                    "orders": 1,
+                    "revenue_net": 716
+                  },
+                  {
+                    "key": "KBD-0003",
+                    "label": "Tastiera Keyra Ergo Split",
+                    "units": 8,
+                    "orders": 2,
+                    "revenue_net": 712
+                  },
+                  {
+                    "key": "DES-0001",
+                    "label": "Scrivania Tavola 140×70",
+                    "units": 3,
+                    "orders": 2,
+                    "revenue_net": 687
+                  },
+                  {
+                    "key": "CAM-0002",
+                    "label": "Webcam Clarix 4K",
+                    "units": 4,
+                    "orders": 2,
+                    "revenue_net": 596
+                  },
+                  {
+                    "key": "DOC-0005",
+                    "label": "Docking Linkora Travel",
+                    "units": 12,
+                    "orders": 4,
+                    "revenue_net": 588
+                  },
+                  {
+                    "key": "MOU-0005",
+                    "label": "Trackball Orbix Thumb",
+                    "units": 7,
+                    "orders": 1,
+                    "revenue_net": 413
+                  },
+                  {
+                    "key": "CHA-0002",
+                    "label": "Sedia Ergoflex Mesh Pro",
+                    "units": 1,
+                    "orders": 1,
+                    "revenue_net": 389
+                  },
+                  {
+                    "key": "ACC-0002",
+                    "label": "Supporto notebook Duralume",
+                    "units": 9,
+                    "orders": 1,
+                    "revenue_net": 314.1
+                  },
+                  {
+                    "key": "MOU-0003",
+                    "label": "Mouse Orbix Ergo Vertical",
+                    "units": 6,
+                    "orders": 1,
+                    "revenue_net": 294
+                  },
+                  {
+                    "key": "DES-0003",
+                    "label": "Cassettiera Tavola 3 cassetti",
+                    "units": 2,
+                    "orders": 1,
+                    "revenue_net": 278
+                  },
+                  {
+                    "key": "KBD-0001",
+                    "label": "Tastiera Keyra Office IT",
+                    "units": 9,
+                    "orders": 2,
+                    "revenue_net": 269.1
+                  },
+                  {
+                    "key": "DOC-0001",
+                    "label": "Docking Linkora USB-C 8 in 1",
+                    "units": 3,
+                    "orders": 1,
+                    "revenue_net": 267
+                  },
+                  {
+                    "key": "NET-0002",
+                    "label": "Access point Linkora Wi-Fi 7",
+                    "units": 1,
+                    "orders": 1,
+                    "revenue_net": 219
+                  },
+                  {
+                    "key": "KBD-0005",
+                    "label": "Kit Keyra tastiera + mouse wireless",
+                    "units": 3,
+                    "orders": 1,
+                    "revenue_net": 179.7
+                  },
+                  {
+                    "key": "DOC-0004",
+                    "label": "Adattatore Linkora USB-C/HDMI",
+                    "units": 7,
+                    "orders": 2,
+                    "revenue_net": 125.3
+                  },
+                  {
+                    "key": "MON-0006",
+                    "label": "Monitor Lumio 22\" compatto",
+                    "units": 1,
+                    "orders": 1,
+                    "revenue_net": 119
+                  },
+                  {
+                    "key": "CAM-0001",
+                    "label": "Webcam Clarix HD",
+                    "units": 3,
+                    "orders": 1,
+                    "revenue_net": 117
+                  },
+                  {
+                    "key": "DOC-0003",
+                    "label": "Hub Linkora USB 4 porte",
+                    "units": 5,
+                    "orders": 1,
+                    "revenue_net": 99.5
+                  },
+                  {
+                    "key": "ACC-0004",
+                    "label": "Cavo Duralume USB-C 2 m",
+                    "units": 3,
+                    "orders": 1,
+                    "revenue_net": 44.7
+                  },
+                  {
+                    "key": "KBD-0006",
+                    "label": "Tastierino numerico Keyra",
+                    "units": 1,
+                    "orders": 1,
+                    "revenue_net": 19.9
+                  },
+                  {
+                    "key": "NET-0004",
+                    "label": "Cavo di rete Linkora Cat6 5 m",
+                    "units": 2,
+                    "orders": 1,
+                    "revenue_net": 15.8
+                  }
+                ],
+                "definitions": "Fatturato netto = IVA esclusa; ordini annullati esclusi salvo include_cancelled.",
+                "top_products": [
+                  {
+                    "sku": "LAP-0001",
+                    "name": "Notebook Arkon Pro 14",
+                    "units": 8,
+                    "revenue_net": 9192
+                  },
+                  {
+                    "sku": "CAM-0003",
+                    "name": "Videobar Clarix Room",
+                    "units": 4,
+                    "revenue_net": 2796
+                  },
+                  {
+                    "sku": "LAP-0003",
+                    "name": "Notebook Veltro Work 15",
+                    "units": 3,
+                    "revenue_net": 2247
+                  },
+                  {
+                    "sku": "MON-0005",
+                    "name": "Monitor Lumio 34\" ultrawide",
+                    "units": 4,
+                    "revenue_net": 2116
+                  },
+                  {
+                    "sku": "LAP-0004",
+                    "name": "Notebook Veltro Work 15 Plus",
+                    "units": 2,
+                    "revenue_net": 1898
+                  }
+                ]
+              },
+              "outcome": "success",
+              "arguments": {
+                "top_n": 5,
+                "date_to": "2026-10-31",
+                "group_by": "product",
+                "date_from": "2026-10-01"
+              }
+            },
+            "stepKey": "it1:tool:call_mvj9mspf:result",
+            "iteration": 1,
+            "durationMs": 61,
+            "completedAt": "2026-11-30T20:38:48.320Z"
+          },
+          {
+            "at": "2026-11-30T20:38:48.337Z",
+            "seq": 6,
+            "type": "model_request",
+            "status": "completed",
+            "payload": {
+              "model": "qwen3.5:4b",
+              "tools": 10,
+              "messages": 3,
+              "provider": "ollama",
+              "reserved_usd": 0,
+              "estimated_prompt_tokens": 5290
+            },
+            "stepKey": "it2:model",
+            "iteration": 2,
+            "durationMs": 3575,
+            "completedAt": "2026-11-30T20:38:51.923Z"
+          },
+          {
+            "at": "2026-11-30T20:38:51.929Z",
+            "seq": 7,
+            "type": "model_response",
+            "status": "completed",
+            "payload": {
+              "text": "",
+              "model": "qwen3.5:4b",
+              "usage": {
+                "source": "reported",
+                "inputTokens": 4462,
+                "outputTokens": 184,
+                "cacheReadTokens": null,
+                "cacheWriteTokens": null
+              },
+              "cost_usd": 0,
+              "provider": "ollama",
+              "tool_calls": [
+                {
+                  "id": "call_6kwn1p13",
+                  "name": "check_stock",
+                  "type": "tool_call",
+                  "arguments": {
+                    "items": [
+                      {
+                        "sku": "LAP-0001",
+                        "quantity": 1
+                      },
+                      {
+                        "sku": "CAM-0003",
+                        "quantity": 1
+                      },
+                      {
+                        "sku": "LAP-0003",
+                        "quantity": 1
+                      },
+                      {
+                        "sku": "MON-0005",
+                        "quantity": 1
+                      },
+                      {
+                        "sku": "LAP-0004",
+                        "quantity": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "call_5q6r38ty",
+                  "name": "list_orders",
+                  "type": "tool_call",
+                  "arguments": {
+                    "sort": "newest",
+                    "date_to": "2026-10-31",
+                    "date_from": "2026-10-01"
+                  }
+                }
+              ],
+              "stop_reason": "tool_use"
+            },
+            "stepKey": "it2:model:response",
+            "iteration": 2,
+            "durationMs": 3575,
+            "completedAt": "2026-11-30T20:38:51.927Z"
+          },
+          {
+            "at": "2026-11-30T20:38:51.945Z",
+            "seq": 8,
+            "type": "tool_call",
+            "status": "completed",
+            "payload": {
+              "tool": "check_stock",
+              "access": "read",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "LAP-0001",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "CAM-0003",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "LAP-0003",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "MON-0005",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "LAP-0004",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it2:tool:call_6kwn1p13",
+            "iteration": 2,
+            "durationMs": 23,
+            "completedAt": "2026-11-30T20:38:51.970Z"
+          },
+          {
+            "at": "2026-11-30T20:38:51.975Z",
+            "seq": 9,
+            "type": "tool_result",
+            "status": "completed",
+            "payload": {
+              "tool": "check_stock",
+              "result": {
+                "items": [
+                  {
+                    "sku": "LAP-0001",
+                    "name": "Notebook Arkon Pro 14",
+                    "status": "disponibile",
+                    "available": 31,
+                    "requested": 1,
+                    "sufficient": true,
+                    "reorder_level": 4
+                  },
+                  {
+                    "sku": "CAM-0003",
+                    "name": "Videobar Clarix Room",
+                    "status": "disponibile",
+                    "available": 73,
+                    "requested": 1,
+                    "sufficient": true,
+                    "reorder_level": 6
+                  },
+                  {
+                    "sku": "LAP-0003",
+                    "name": "Notebook Veltro Work 15",
+                    "status": "disponibile",
+                    "available": 63,
+                    "requested": 1,
+                    "sufficient": true,
+                    "reorder_level": 4
+                  },
+                  {
+                    "sku": "MON-0005",
+                    "name": "Monitor Lumio 34\" ultrawide",
+                    "status": "disponibile",
+                    "available": 57,
+                    "requested": 1,
+                    "sufficient": true,
+                    "reorder_level": 8
+                  },
+                  {
+                    "sku": "LAP-0004",
+                    "name": "Notebook Veltro Work 15 Plus",
+                    "status": "disponibile",
+                    "available": 61,
+                    "requested": 1,
+                    "sufficient": true,
+                    "reorder_level": 4
+                  }
+                ],
+                "missing_skus": [],
+                "all_sufficient": true
+              },
+              "outcome": "success",
+              "arguments": {
+                "items": [
+                  {
+                    "sku": "LAP-0001",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "CAM-0003",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "LAP-0003",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "MON-0005",
+                    "quantity": 1
+                  },
+                  {
+                    "sku": "LAP-0004",
+                    "quantity": 1
+                  }
+                ]
+              }
+            },
+            "stepKey": "it2:tool:call_6kwn1p13:result",
+            "iteration": 2,
+            "durationMs": 23,
+            "completedAt": "2026-11-30T20:38:51.973Z"
+          },
+          {
+            "at": "2026-11-30T20:38:51.993Z",
+            "seq": 10,
+            "type": "stop",
+            "status": "completed",
+            "payload": {
+              "status": "stopped",
+              "final_text": "Ho raggiunto il limite di 2 passaggi per questa richiesta. Ecco cosa sono riuscito a fare finora; puoi chiedermi di continuare.",
+              "stop_reason": "max_iterations"
+            },
+            "stepKey": "stop",
+            "iteration": 2,
+            "durationMs": null,
+            "completedAt": "2026-11-30T20:38:51.992Z"
+          }
+        ],
+        "usage": [
+          {
+            "at": "2026-11-30T20:38:48.241Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it1:model",
+            "provider": "ollama",
+            "latencyMs": 1734,
+            "callStatus": "success",
+            "inputTokens": 2764,
+            "usageSource": "reported",
+            "outputTokens": 82,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          },
+          {
+            "at": "2026-11-30T20:38:51.915Z",
+            "modelId": "qwen3.5:4b",
+            "stepKey": "it2:model",
+            "provider": "ollama",
+            "latencyMs": 3575,
+            "callStatus": "success",
+            "inputTokens": 4462,
+            "usageSource": "reported",
+            "outputTokens": 184,
+            "cacheReadTokens": null,
+            "estimatedCostUsd": 0
+          }
+        ],
+        "format": "ai-business-agent/run-export@1",
+        "notice": "Dati di una sessione demo con dati sintetici (NovaDesk S.r.l. è fittizia). Costi STIMATI dai token e dal listino in ai_models.",
+        "toolCalls": [
+          {
+            "at": "2026-11-30T20:38:48.313Z",
+            "id": "4276ba50-4ce5-49fb-b9b7-f8b7895b3266",
+            "mode": "execute",
+            "tool": "get_sales_summary",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "top_n": 5,
+              "date_to": "2026-10-31",
+              "group_by": "product",
+              "date_from": "2026-10-01",
+              "include_cancelled": false
+            },
+            "errorCode": null,
+            "durationMs": 11,
+            "argumentsHash": "38814894b4b27949b4ba6ced59d8ac20ef773e187ea45b201a6e8c11a9efcb0c",
+            "correlationId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5:it1:tool:call_mvj9mspf",
+            "confirmationId": null
+          },
+          {
+            "at": "2026-11-30T20:38:51.965Z",
+            "id": "ea5005ee-a6a2-4de5-bba5-b090ec895bbb",
+            "mode": "execute",
+            "tool": "check_stock",
+            "access": "read",
+            "outcome": "success",
+            "arguments": {
+              "items": [
+                {
+                  "sku": "LAP-0001",
+                  "quantity": 1
+                },
+                {
+                  "sku": "CAM-0003",
+                  "quantity": 1
+                },
+                {
+                  "sku": "LAP-0003",
+                  "quantity": 1
+                },
+                {
+                  "sku": "MON-0005",
+                  "quantity": 1
+                },
+                {
+                  "sku": "LAP-0004",
+                  "quantity": 1
+                }
+              ]
+            },
+            "errorCode": null,
+            "durationMs": 4,
+            "argumentsHash": "a8a2a2ebbccd8346bd04d504cbcb457e480f1a7d1bc04c6776e9033fb5f6d438",
+            "correlationId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5:it2:tool:call_6kwn1p13",
+            "confirmationId": null
+          }
+        ],
+        "transcript": [
+          {
+            "seq": 1,
+            "role": "user",
+            "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+            "content": [
+              {
+                "text": "Per ognuno dei 5 prodotti più venduti a ottobre dimmi la disponibilità attuale e il cliente che ne ha comprati di più",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "seq": 2,
+            "role": "assistant",
+            "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+            "content": [
+              {
+                "id": "call_mvj9mspf",
+                "name": "get_sales_summary",
+                "type": "tool_call",
+                "arguments": {
+                  "top_n": 5,
+                  "date_to": "2026-10-31",
+                  "group_by": "product",
+                  "date_from": "2026-10-01"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 3,
+            "role": "tool",
+            "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "period": {
+                    "to": "2026-10-31",
+                    "from": "2026-10-01",
+                    "timezone": "Europe/Rome"
+                  },
+                  "totals": {
+                    "vat": 8072.25,
+                    "units": 145,
+                    "orders": 21,
+                    "revenue_net": 36692.1,
+                    "avg_order_value": 1747.24,
+                    "cancelled_orders": 1
+                  },
+                  "breakdown": [
+                    {
+                      "key": "LAP-0001",
+                      "label": "Notebook Arkon Pro 14",
+                      "units": 8,
+                      "orders": 3,
+                      "revenue_net": 9192
+                    },
+                    {
+                      "key": "CAM-0003",
+                      "label": "Videobar Clarix Room",
+                      "units": 4,
+                      "orders": 2,
+                      "revenue_net": 2796
+                    },
+                    {
+                      "key": "LAP-0003",
+                      "label": "Notebook Veltro Work 15",
+                      "units": 3,
+                      "orders": 2,
+                      "revenue_net": 2247
+                    },
+                    {
+                      "key": "MON-0005",
+                      "label": "Monitor Lumio 34\" ultrawide",
+                      "units": 4,
+                      "orders": 1,
+                      "revenue_net": 2116
+                    },
+                    {
+                      "key": "LAP-0004",
+                      "label": "Notebook Veltro Work 15 Plus",
+                      "units": 2,
+                      "orders": 1,
+                      "revenue_net": 1898
+                    },
+                    {
+                      "key": "LAP-0005",
+                      "label": "Notebook Arkon Studio 16",
+                      "units": 1,
+                      "orders": 1,
+                      "revenue_net": 1799
+                    },
+                    {
+                      "key": "LAP-0002",
+                      "label": "Notebook Arkon Air 13",
+                      "units": 2,
+                      "orders": 2,
+                      "revenue_net": 1798
+                    },
+                    {
+                      "key": "LAP-0006",
+                      "label": "Notebook Veltro Edu 14",
+                      "units": 3,
+                      "orders": 1,
+                      "revenue_net": 1647
+                    },
+                    {
+                      "key": "PRN-0002",
+                      "label": "Multifunzione Printia Color",
+                      "units": 4,
+                      "orders": 3,
+                      "revenue_net": 1596
+                    },
+                    {
+                      "key": "AUD-0003",
+                      "label": "Cuffie Silvent ANC Pro",
+                      "units": 8,
+                      "orders": 3,
+                      "revenue_net": 1512
+                    },
+                    {
+                      "key": "DES-0002",
+                      "label": "Scrivania Tavola Lift 160",
+                      "units": 2,
+                      "orders": 1,
+                      "revenue_net": 1098
+                    },
+                    {
+                      "key": "MON-0008",
+                      "label": "Monitor NovaView 24\" QHD pivot",
+                      "units": 4,
+                      "orders": 2,
+                      "revenue_net": 916
+                    },
+                    {
+                      "key": "NET-0003",
+                      "label": "Router Linkora Business",
+                      "units": 3,
+                      "orders": 1,
+                      "revenue_net": 867
+                    },
+                    {
+                      "key": "CHA-0001",
+                      "label": "Sedia Ergoflex Task",
+                      "units": 3,
+                      "orders": 1,
+                      "revenue_net": 747
+                    },
+                    {
+                      "key": "CHA-0004",
+                      "label": "Poltrona Ergoflex Meeting",
+                      "units": 4,
+                      "orders": 1,
+                      "revenue_net": 716
+                    },
+                    {
+                      "key": "KBD-0003",
+                      "label": "Tastiera Keyra Ergo Split",
+                      "units": 8,
+                      "orders": 2,
+                      "revenue_net": 712
+                    },
+                    {
+                      "key": "DES-0001",
+                      "label": "Scrivania Tavola 140×70",
+                      "units": 3,
+                      "orders": 2,
+                      "revenue_net": 687
+                    },
+                    {
+                      "key": "CAM-0002",
+                      "label": "Webcam Clarix 4K",
+                      "units": 4,
+                      "orders": 2,
+                      "revenue_net": 596
+                    },
+                    {
+                      "key": "DOC-0005",
+                      "label": "Docking Linkora Travel",
+                      "units": 12,
+                      "orders": 4,
+                      "revenue_net": 588
+                    },
+                    {
+                      "key": "MOU-0005",
+                      "label": "Trackball Orbix Thumb",
+                      "units": 7,
+                      "orders": 1,
+                      "revenue_net": 413
+                    },
+                    {
+                      "key": "CHA-0002",
+                      "label": "Sedia Ergoflex Mesh Pro",
+                      "units": 1,
+                      "orders": 1,
+                      "revenue_net": 389
+                    },
+                    {
+                      "key": "ACC-0002",
+                      "label": "Supporto notebook Duralume",
+                      "units": 9,
+                      "orders": 1,
+                      "revenue_net": 314.1
+                    },
+                    {
+                      "key": "MOU-0003",
+                      "label": "Mouse Orbix Ergo Vertical",
+                      "units": 6,
+                      "orders": 1,
+                      "revenue_net": 294
+                    },
+                    {
+                      "key": "DES-0003",
+                      "label": "Cassettiera Tavola 3 cassetti",
+                      "units": 2,
+                      "orders": 1,
+                      "revenue_net": 278
+                    },
+                    {
+                      "key": "KBD-0001",
+                      "label": "Tastiera Keyra Office IT",
+                      "units": 9,
+                      "orders": 2,
+                      "revenue_net": 269.1
+                    },
+                    {
+                      "key": "DOC-0001",
+                      "label": "Docking Linkora USB-C 8 in 1",
+                      "units": 3,
+                      "orders": 1,
+                      "revenue_net": 267
+                    },
+                    {
+                      "key": "NET-0002",
+                      "label": "Access point Linkora Wi-Fi 7",
+                      "units": 1,
+                      "orders": 1,
+                      "revenue_net": 219
+                    },
+                    {
+                      "key": "KBD-0005",
+                      "label": "Kit Keyra tastiera + mouse wireless",
+                      "units": 3,
+                      "orders": 1,
+                      "revenue_net": 179.7
+                    },
+                    {
+                      "key": "DOC-0004",
+                      "label": "Adattatore Linkora USB-C/HDMI",
+                      "units": 7,
+                      "orders": 2,
+                      "revenue_net": 125.3
+                    },
+                    {
+                      "key": "MON-0006",
+                      "label": "Monitor Lumio 22\" compatto",
+                      "units": 1,
+                      "orders": 1,
+                      "revenue_net": 119
+                    },
+                    {
+                      "key": "CAM-0001",
+                      "label": "Webcam Clarix HD",
+                      "units": 3,
+                      "orders": 1,
+                      "revenue_net": 117
+                    },
+                    {
+                      "key": "DOC-0003",
+                      "label": "Hub Linkora USB 4 porte",
+                      "units": 5,
+                      "orders": 1,
+                      "revenue_net": 99.5
+                    },
+                    {
+                      "key": "ACC-0004",
+                      "label": "Cavo Duralume USB-C 2 m",
+                      "units": 3,
+                      "orders": 1,
+                      "revenue_net": 44.7
+                    },
+                    {
+                      "key": "KBD-0006",
+                      "label": "Tastierino numerico Keyra",
+                      "units": 1,
+                      "orders": 1,
+                      "revenue_net": 19.9
+                    },
+                    {
+                      "key": "NET-0004",
+                      "label": "Cavo di rete Linkora Cat6 5 m",
+                      "units": 2,
+                      "orders": 1,
+                      "revenue_net": 15.8
+                    }
+                  ],
+                  "definitions": "Fatturato netto = IVA esclusa; ordini annullati esclusi salvo include_cancelled.",
+                  "top_products": [
+                    {
+                      "sku": "LAP-0001",
+                      "name": "Notebook Arkon Pro 14",
+                      "units": 8,
+                      "revenue_net": 9192
+                    },
+                    {
+                      "sku": "CAM-0003",
+                      "name": "Videobar Clarix Room",
+                      "units": 4,
+                      "revenue_net": 2796
+                    },
+                    {
+                      "sku": "LAP-0003",
+                      "name": "Notebook Veltro Work 15",
+                      "units": 3,
+                      "revenue_net": 2247
+                    },
+                    {
+                      "sku": "MON-0005",
+                      "name": "Monitor Lumio 34\" ultrawide",
+                      "units": 4,
+                      "revenue_net": 2116
+                    },
+                    {
+                      "sku": "LAP-0004",
+                      "name": "Notebook Veltro Work 15 Plus",
+                      "units": 2,
+                      "revenue_net": 1898
+                    }
+                  ]
+                },
+                "name": "get_sales_summary",
+                "type": "tool_result",
+                "callId": "call_mvj9mspf"
+              }
+            ]
+          },
+          {
+            "seq": 4,
+            "role": "assistant",
+            "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+            "content": [
+              {
+                "id": "call_6kwn1p13",
+                "name": "check_stock",
+                "type": "tool_call",
+                "arguments": {
+                  "items": [
+                    {
+                      "sku": "LAP-0001",
+                      "quantity": 1
+                    },
+                    {
+                      "sku": "CAM-0003",
+                      "quantity": 1
+                    },
+                    {
+                      "sku": "LAP-0003",
+                      "quantity": 1
+                    },
+                    {
+                      "sku": "MON-0005",
+                      "quantity": 1
+                    },
+                    {
+                      "sku": "LAP-0004",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "call_5q6r38ty",
+                "name": "list_orders",
+                "type": "tool_call",
+                "arguments": {
+                  "sort": "newest",
+                  "date_to": "2026-10-31",
+                  "date_from": "2026-10-01"
+                }
+              }
+            ]
+          },
+          {
+            "seq": 5,
+            "role": "tool",
+            "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+            "content": [
+              {
+                "ok": false,
+                "name": "list_orders",
+                "type": "tool_result",
+                "error": {
+                  "code": "ONE_TOOL_PER_TURN",
+                  "message": "Si esegue un solo tool per volta: ripeti questa chiamata dopo aver letto il risultato della prima.",
+                  "retryable": true
+                },
+                "callId": "call_5q6r38ty"
+              }
+            ]
+          },
+          {
+            "seq": 6,
+            "role": "tool",
+            "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+            "content": [
+              {
+                "ok": true,
+                "data": {
+                  "items": [
+                    {
+                      "sku": "LAP-0001",
+                      "name": "Notebook Arkon Pro 14",
+                      "status": "disponibile",
+                      "available": 31,
+                      "requested": 1,
+                      "sufficient": true,
+                      "reorder_level": 4
+                    },
+                    {
+                      "sku": "CAM-0003",
+                      "name": "Videobar Clarix Room",
+                      "status": "disponibile",
+                      "available": 73,
+                      "requested": 1,
+                      "sufficient": true,
+                      "reorder_level": 6
+                    },
+                    {
+                      "sku": "LAP-0003",
+                      "name": "Notebook Veltro Work 15",
+                      "status": "disponibile",
+                      "available": 63,
+                      "requested": 1,
+                      "sufficient": true,
+                      "reorder_level": 4
+                    },
+                    {
+                      "sku": "MON-0005",
+                      "name": "Monitor Lumio 34\" ultrawide",
+                      "status": "disponibile",
+                      "available": 57,
+                      "requested": 1,
+                      "sufficient": true,
+                      "reorder_level": 8
+                    },
+                    {
+                      "sku": "LAP-0004",
+                      "name": "Notebook Veltro Work 15 Plus",
+                      "status": "disponibile",
+                      "available": 61,
+                      "requested": 1,
+                      "sufficient": true,
+                      "reorder_level": 4
+                    }
+                  ],
+                  "missing_skus": [],
+                  "all_sufficient": true
+                },
+                "name": "check_stock",
+                "type": "tool_result",
+                "callId": "call_6kwn1p13"
+              }
+            ]
+          },
+          {
+            "seq": 7,
+            "role": "assistant",
+            "runId": "7dd9806c-ecbe-49ef-8416-d0dfb3d269d5",
+            "content": [
+              {
+                "text": "Ho raggiunto il limite di 2 passaggi per questa richiesta. Ecco cosa sono riuscito a fare finora; puoi chiedermi di continuare.",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "exported_at": "2026-11-30T20:38:52.010Z",
+        "confirmations": []
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T20:38:46.254Z",
+  "finishedAt": "2026-11-30T20:38:52.010Z",
+  "gitSha": "3866c3ec147eb8cec1564cd1ad6045ef715c8d32",
+  "environment": "local"
+}
