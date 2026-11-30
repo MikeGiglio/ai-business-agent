@@ -29,3 +29,6 @@ blob-report/
 spikes/**/node_modules/
 spikes/**/.next/
 spikes/**/dev.log
+
+# Working files of the design-taste-frontend skill (screenshots, sheets)
+.taste-skill/

@@ -51,6 +51,15 @@ Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistent
    npm run db:setup
    ```
 
+### Usare l'interfaccia
+
+Apri http://localhost:3210 e inserisci il codice demo (variabile `DEMO_BOOTSTRAP_CODE` in `.env.local`). Ogni accesso crea una sessione isolata con i dati iniziali. Sezioni:
+
+- **Gestionale:** Panoramica, Ordini, Prodotti, Magazzino, Clienti;
+- **Agente:** Assistente AI, Log dell'agente, Strumenti MCP, Test Center;
+- **Progetto:** Architettura, Documentazione;
+- **Impostazioni.**
+
 ### Provare l'agente senza interfaccia grafica
 
 Con `npm run dev` attivo:

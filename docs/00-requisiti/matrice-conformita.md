@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 08 — 30/11/2026**
+Ultimo aggiornamento: **FASE 09 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -14,7 +14,7 @@ Ultimo aggiornamento: **FASE 08 — 30/11/2026**
 | R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL 17 (Neon / Docker), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB, seed e Business Services (56 test) |
 | R03 | A2/O2 Server MCP a oggetti con schemi | `@modelcontextprotocol/server` 2.4.0, tool come classi TS, schemi Zod → JSON Schema 2020-12 | Integration `tools/list` | `tool-mcp.md`, classi UML | ✅ 16 test MCP + prova HTTP reale |
 | R04 | ≥ 4 tool, ≥ 1 di scrittura | 10 tool: 7 lettura, 3 scrittura | Test per tool | `docs/tools/README.md` (generato) | ✅ |
-| R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | ✅ CLI + API web con streaming SSE, provate via HTTP reale con Ollama (4 esecuzioni: API sempre corrette; flusso di scrittura del modello riuscito 2/3 con prompt v3); pagine web in FASE 09 |
+| R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | ✅ CLI + interfaccia web (Assistente AI con streaming, timeline e conferma) provata nel browser con Ollama |
 | R06 | H1 Max iterazioni + arresto esplicito | `StopConditionEvaluator`, 13 condizioni | Unit + scenario 14 | `harness-e-hitl.md`, guida 04 | ✅ 13 condizioni testate |
 | R07 | H2 Tool assenti / falliti / parametri non validi | Ajv 2020 (harness) + Zod (server) + involucro errori | Unit + scenari 10, 13 | `harness-e-hitl.md` §5 | ✅ harness + server |
 | R08 | H3 Conferma umana prima delle scritture | Controllo nell'harness + blocco nel server con token monouso in `_meta` | Scenari 6, 7, 15, 18 | `harness-e-hitl.md` §7 | ✅ sospensione + enforcement (TS-06/07/15/16) + API `POST /api/confirmations/:id` (cookie, Origin, idempotente, token mai al browser) |
@@ -64,18 +64,18 @@ Ultimo aggiornamento: **FASE 08 — 30/11/2026**
 | U04 | Budget mensile configurabile (iniziale 10 $) | 08 | 🔧 prenotazione atomica + `GET /api/agent/budget`; l'operatore può solo abbassare il budget del run (pagina Settings in FASE 09) |
 | U05 | Neon PostgreSQL dedicato solo al progetto | 12 | ⏳ (serve accesso Neon) |
 | U06 | Repository GitHub privato | 02 | ⏳ (serve accesso GitHub) |
-| U07 | Interfaccia in italiano, aspetto SaaS professionale | 09 | ⏳ |
-| U08 | Sidebar comprimibile, tema chiaro/scuro, responsive | 09 | ⏳ |
-| U09 | Dashboard (prodotti, clienti, ordini, ricavi, magazzino, attività agente) | 09 | ⏳ |
-| U10 | AI Assistant: conversazioni, timeline, chiamate MCP in tempo reale, token, costi, tempi | 09 | ⏳ |
-| U11 | Finestra di conferma delle scritture | 08, 09 | 🔧 API e anteprima del server ✅ (finestra grafica in FASE 09) |
-| U12 | Products, Inventory, Customers, Orders (creazione e annullamento manuali) | 09 | ⏳ |
-| U13 | Pagina MCP Tools (schemi, R/W, esempi, effetti) | 09 | ⏳ |
-| U14 | Agent Logs | 10 | ⏳ |
-| U15 | Test Center interattivo (riesecuzione) | 11 | ⏳ |
-| U16 | Diagrammi consultabili nella piattaforma | 09, 13 | ⏳ |
-| U17 | Documentazione integrata | 09, 13 | ⏳ |
-| U18 | Settings: provider/modello, iterazioni, consumi; impostazioni sensibili solo admin | 08, 09 | 🔧 scelta del modello e limiti "solo più bassi" via API ✅ (pagina in FASE 09) |
+| U07 | Interfaccia in italiano, aspetto SaaS professionale | 09 | ✅ 14 sezioni in italiano, stile "framed sheet" (skill design-taste-frontend); ispettore: 0 errori su 11 pagine a 1440/768/390 |
+| U08 | Sidebar comprimibile, tema chiaro/scuro, responsive | 09 | ✅ barra laterale comprimibile (preferenza in cookie), tema chiaro/scuro/sistema, telefono con menu a pannello e tabelle ridotte |
+| U09 | Dashboard (prodotti, clienti, ordini, ricavi, magazzino, attività agente) | 09 | ✅ Panoramica: ordini da evadere, scorte da riordinare, conferme in attesa, ricavi, grafico mensile, attività dell'agente |
+| U10 | AI Assistant: conversazioni, timeline, chiamate MCP in tempo reale, token, costi, tempi | 09 | ✅ conversazioni, chat, timeline dei passi in tempo reale (SSE), token, costo stimato, durata, scelta del modello |
+| U11 | Finestra di conferma delle scritture | 08, 09 | ✅ finestra con anteprima del server, conto alla rovescia, Approva/Rifiuta, chat bloccata; provata dal vero (approvazione e rifiuto) |
+| U12 | Products, Inventory, Customers, Orders (creazione e annullamento manuali) | 09 | ✅ elenchi con filtri e ricerca; dettaglio ordine e cliente; nuovo ordine, annullamento e rettifica di magazzino manuali con anteprima del server e audit |
+| U13 | Pagina MCP Tools (schemi, R/W, esempi, effetti) | 09 | ✅ pagina letta dal registro dei tool del server: descrizione, R/W, effetti, schema JSON, esempio, chiamate della sessione |
+| U14 | Agent Logs | 10 | 🔧 elenco dei run con esito, modello, prompt, token, costi e durate (filtri ed esportazione in FASE 10) |
+| U15 | Test Center interattivo (riesecuzione) | 11 | 🔧 scenari pianificati visibili; esecuzione ed esiti in FASE 11 (nessun risultato mostrato prima di essere eseguito) |
+| U16 | Diagrammi consultabili nella piattaforma | 09, 13 | ✅ diagrammi Mermaid disegnati dai sorgenti di docs/diagrams (casi d'uso PlantUML: SVG in FASE 13) |
+| U17 | Documentazione integrata | 09, 13 | ✅ i documenti di docs/ letti dal repository (requisiti, architettura, ADR, guide, report, registro AI), con lista consentita dei percorsi |
+| U18 | Settings: provider/modello, iterazioni, consumi; impostazioni sensibili solo admin | 08, 09 | ✅ preferenze modello e iterazioni (solo più basse), stato dei modelli, budget residuo, ripristino demo; impostazioni globali solo admin (con tetto dal server e audit) |
 | U19 | Provider: Haiku 5.5 principale, Sonnet 5.5 avanzato, OpenAI/Gemini/Ollama alternativi | 07 | 🔧 ID verificati |
 | U20 | Modalità locale documentata (PostgreSQL + Ollama) | 02, 13 | 🧪 Docker + Ollama verificati |
 | U21 | Rate limiting, limiti di token e iterazioni | 04, 08 | ✅ run per sessione (ora/giorno, doppio invio non conteggiato), chiamate MCP al minuto, limiti di token e iterazioni |

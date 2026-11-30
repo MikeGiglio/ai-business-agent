@@ -328,6 +328,19 @@ describe('letture per la UI', () => {
     expect((await api.listConversations(ctx))[0]!.id).toBe(out.conversationId);
   });
 
+  it('ultime attività: solo i run della sessione, con titolo della conversazione e costi', async () => {
+    const api = service(() => ({ text: '[SIMULATO] ok' }));
+    const ctx = await newCtx();
+    const other = await newCtx();
+    await startRun(api, ctx, body('prima domanda'));
+    await startRun(api, ctx, body('seconda domanda'));
+    await startRun(api, other, body('di un altro'));
+    const runs = await api.recentRuns(ctx, 10);
+    expect(runs).toHaveLength(2);
+    expect(runs.map((r) => r.title).sort()).toEqual(['prima domanda', 'seconda domanda']);
+    expect(runs.every((r) => typeof r.costUsd === 'number' && r.status === 'completed')).toBe(true);
+  });
+
   it('budget della sessione leggibile', async () => {
     const api = service([]);
     const status = await api.budgetStatus(await newCtx());

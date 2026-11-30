@@ -294,3 +294,33 @@ describe('SalesService', () => {
     await expectDomainError(svc.summary(ctx, { date_from: '2024-01-01', date_to: '2026-01-01' }), 'VALIDATION_ERROR');
   });
 });
+
+describe("conteggi per i filtri dell'interfaccia (FASE 09)", () => {
+  it('ordini per stato: la somma coincide con il totale della sessione e cambia dopo un nuovo ordine', async () => {
+    const ctx = await newCtx();
+    const svc = new OrderService(h.db);
+    const before = await svc.statusCounts(ctx);
+    const total = Object.values(before).reduce((a, n) => a + n, 0);
+    const [n] = await h.db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(orders)
+      .where(eq(orders.sessionId, ctx.sessionId));
+    expect(total).toBe(n!.n);
+    await h.db.transaction((tx) =>
+      new OrderService(tx).createOrder(
+        ctx,
+        { customer_code: 'CUS-00017', items: [{ sku: 'MON-0001', quantity: 1 }] },
+        { channel: 'web_ui', actor: 'user', idempotencyKey: crypto.randomUUID() },
+      ),
+    );
+    const after = await svc.statusCounts(ctx);
+    expect(Object.values(after).reduce((a, x) => a + x, 0)).toBe(total + 1);
+  });
+
+  it('clienti per tipo: aziende + privati = 120 (catalogo comune)', async () => {
+    const c = await new CustomerService(h.db).typeCounts();
+    expect(c.business + c.consumer).toBe(120);
+    expect(c.business).toBeGreaterThan(0);
+    expect(c.consumer).toBeGreaterThan(0);
+  });
+});

@@ -302,6 +302,33 @@ export class AgentApiService {
     return { expiredReservations, ...runs };
   }
 
+  /** Ultimi run della sessione (Panoramica, Log dell'agente): stato, modello, token, costo stimato, durata. */
+  async recentRuns(ctx: SessionContext, limit = 5) {
+    const rows = await this.o.db
+      .select({
+        id: agentRuns.id,
+        conversationId: agentRuns.conversationId,
+        title: agentConversations.title,
+        status: agentRuns.status,
+        stopReason: agentRuns.stopReason,
+        provider: agentRuns.provider,
+        modelId: agentRuns.modelId,
+        promptVersion: agentRuns.promptVersion,
+        iterations: agentRuns.iterationCount,
+        inputTokens: agentRuns.inputTokens,
+        outputTokens: agentRuns.outputTokens,
+        costUsd: agentRuns.estimatedCostUsd,
+        durationMs: agentRuns.durationMs,
+        startedAt: agentRuns.startedAt,
+      })
+      .from(agentRuns)
+      .innerJoin(agentConversations, eq(agentConversations.id, agentRuns.conversationId))
+      .where(eq(agentRuns.sessionId, ctx.sessionId))
+      .orderBy(desc(agentRuns.startedAt))
+      .limit(Math.min(limit, 200));
+    return rows.map((r) => ({ ...r, costUsd: Number(r.costUsd), startedAt: r.startedAt.toISOString() }));
+  }
+
   // ────────────────────────────────────────────── conversazioni
 
   async listConversations(ctx: SessionContext) {

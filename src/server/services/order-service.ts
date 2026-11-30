@@ -112,6 +112,16 @@ export class OrderService {
     };
   }
 
+  /** Conteggio degli ordini per stato (filtri dell'elenco nell'interfaccia). */
+  async statusCounts(ctx: SessionContext): Promise<Record<string, number>> {
+    const rows = await this.db
+      .select({ status: orders.status, n: sql<number>`count(*)::int` })
+      .from(orders)
+      .where(eq(orders.sessionId, ctx.sessionId))
+      .groupBy(orders.status);
+    return Object.fromEntries(rows.map((r) => [r.status, r.n]));
+  }
+
   async list(ctx: SessionContext, rawInput: unknown) {
     const input = parseInput(listOrdersInput, rawInput);
     const conditions: SQL[] = [eq(orders.sessionId, ctx.sessionId)];

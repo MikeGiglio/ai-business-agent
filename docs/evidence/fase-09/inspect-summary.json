@@ -1,0 +1,108 @@
+{
+  "tool": "design-taste-frontend inspect.mjs (copia locale con cookie di sessione)",
+  "widths": [
+    1440,
+    768,
+    390
+  ],
+  "build": "next build + next start (produzione, localhost:3210)",
+  "executed_at": "2026-11-30T20:32:08.088992+01:00",
+  "allowed": {
+    "clienti": [
+      "placeholder-data: email @example.com richieste dalla traccia (nessun dato reale)"
+    ]
+  },
+  "pages": [
+    {
+      "page": "/",
+      "mode": "page",
+      "fail": 0,
+      "warn": 1,
+      "findings": [
+        {
+          "level": "WARN",
+          "id": "app-title-size",
+          "width": 1440,
+          "message": "The h1 is 48px (\"Un agente che chiede prima di scrivere\")."
+        }
+      ]
+    },
+    {
+      "page": "/panoramica",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/ordini",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/prodotti",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/magazzino",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/clienti",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/assistente",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/strumenti-mcp",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/log-agente",
+      "mode": "app",
+      "fail": 0,
+      "warn": 1,
+      "findings": [
+        {
+          "level": "WARN",
+          "id": "hero-void",
+          "width": 1440,
+          "message": "44% of the first screen is one empty block (1200×480px at 240,420)."
+        }
+      ]
+    },
+    {
+      "page": "/documentazione",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "page": "/impostazioni",
+      "mode": "app",
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    }
+  ]
+}

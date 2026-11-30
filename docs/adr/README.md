@@ -108,3 +108,15 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 **Scartate:** WebSocket (non adatti alle funzioni serverless di Vercel); polling continuo (più richieste, più costi, latenza percepita).
 
 **Conseguenze:** una sola richiesta HTTP per ogni "pezzo" di lavoro dell'agente; robustezza a connessioni perse; la UI della FASE 09 usa solo queste API.
+
+### ADR-021 — Interfaccia: dati dal server, scritture con anteprima, assistente solo via API
+**Decisione:**
+- le pagine del gestionale sono **Server Components** che leggono i Business Services con la sessione del cookie (niente API intermedie per le letture);
+- le scritture manuali passano da **Server Actions** e seguono lo stesso percorso dell'agente: anteprima calcolata dal server → conferma esplicita → transazione → audit;
+- l'Assistente AI usa **solo** le API della FASE 08 (streaming SSE, conferme): l'interfaccia non ha scorciatoie verso i dati che l'agente non abbia;
+- direzione visiva "framed sheet" scelta con la skill design-taste-frontend (stile assegnato dallo script, non improvvisato) e verificata con il suo ispettore in un browser vero, su build di produzione, a 1440/768/390 px;
+- IBM Plex Sans per il testo e IBM Plex Mono **solo** per i codici del dominio (SKU, ORD-…, CUS-…): il "volto" del prodotto.
+
+**Scartate:** una libreria di grafici (bastano poche righe di SVG secondo le regole); componenti "sidebar" già pronti (troppo vincolanti per lo stile scelto).
+
+**Conseguenze:** la stessa regola di sicurezza (nessuna scrittura senza anteprima e conferma) vale per l'utente e per l'agente; l'interfaccia resta coerente e accessibile (tema chiaro/scuro, tastiera, contrasto).

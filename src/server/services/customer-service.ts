@@ -105,6 +105,16 @@ export class CustomerService {
     };
   }
 
+  /** Conteggio dei clienti per tipo (aziende, privati): filtri dell'elenco. */
+  async typeCounts(): Promise<{ business: number; consumer: number }> {
+    const rows = await this.db
+      .select({ type: customers.customerType, n: sql<number>`count(*)::int` })
+      .from(customers)
+      .groupBy(customers.customerType);
+    const map = Object.fromEntries(rows.map((r) => [r.type, r.n]));
+    return { business: map.business ?? 0, consumer: map.consumer ?? 0 };
+  }
+
   /** Elenco paginato per l'interfaccia. */
   async list(
     _ctx: SessionContext,
