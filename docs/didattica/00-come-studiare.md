@@ -23,6 +23,7 @@ Questa cartella ti serve per **capire, verificare e spiegare con parole tue** og
 | 8 | `07-interfaccia.md`: come è costruita l'interfaccia e come parla con l'agente | FASE 09 ✅ |
 | 9 | `08-log-e-monitoraggio.md`: i tre registri, il correlationId, costi stimati e reali | FASE 10 ✅ |
 | 10 | `09-test.md`: come si leggono gli esiti degli scenari | FASE 11 ✅ |
+| 11 | `10-pubblicazione.md`: Vercel, Neon, segreti e indirizzo pubblico | FASE 12 ✅ |
 
 ## Concetti di base in 5 minuti
 

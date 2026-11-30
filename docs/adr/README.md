@@ -23,6 +23,11 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 | ADR-017 | Harness e server MCP scritti a classi |
 | ADR-018 | TypeScript 6.0.3 e Drizzle 0.45 (non le ultimissime) |
 | ADR-019 | Casi d'uso in PlantUML, altri diagrammi in Mermaid |
+| ADR-020 | API web dell'assistente: decisione + ripresa e streaming SSE |
+| ADR-021 | Interfaccia: dati dal server, scritture con anteprima, assistente solo via API |
+| ADR-022 | Log: tre registri collegati, esportazione, costi reali separati |
+| ADR-023 | Test Center: scenari in codice, sandbox, asserzioni oggettive, guasti simulati firmati |
+| ADR-024 | Pubblicazione: Vercel nel team MG Production, Neon dal Marketplace, deploy da riga di comando |
 
 ---
 
@@ -157,3 +162,27 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 - scenari come semplici test Vitest: non lascerebbero evidenze consultabili nell'app.
 
 **Conseguenze:** risultati riproducibili e verificabili da chiunque acceda all'app; un fallimento resta un fallimento (C09).
+
+### ADR-024 — Pubblicazione: Vercel nel team MG Production, Neon dal Marketplace, deploy da riga di comando
+**Contesto:** il docente deve aprire una sola URL senza installare nulla (U01). Il database deve essere dedicato al progetto (U05) e gratuito. I segreti non devono finire nel repository né nel browser (U22). Lo studente ha scelto l'account Vercel `mikegiglio`, il team **MG Production** e "Neon da Vercel".
+
+**Decisione:**
+- un progetto Vercel `ai-business-agent` (ADR-001) con funzioni a Francoforte (`fra1`, vicino al database) e un cron giornaliero (`/api/cron/cleanup`, 03:00 UTC: la pulizia di sessioni scadute e audit non ha bisogno di girare più spesso);
+- database **Neon** creato dal Marketplace di Vercel, piano gratuito, regione `fra1`, collegato **solo** all'ambiente Production: le variabili `DATABASE_URL` (pooled) e `DATABASE_URL_UNPOOLED` (migrazioni) le scrive l'integrazione;
+- l'**indirizzo pubblico** dell'app viene dalle variabili della piattaforma (`VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL` nelle preview), mai dall'header `Host`: è l'indirizzo a cui l'harness chiama il server MCP, quindi non deve essere manipolabile da una richiesta (anti-SSRF, ADR-004);
+- i **segreti** li genera `npm run prod:env` sul PC dello studente: vanno in un file ignorato da git e su Vercel come *Secret*, senza mai comparire a schermo. Le chiavi dei fornitori AI le inserisce lo studente con `vercel env add`;
+- migrazioni e seed di produzione si lanciano dal PC con l'opzione `--prod` degli script, sull'URL *unpooled*;
+- il **deploy** si fa da riga di comando (`vercel deploy --prod`, con il commit in `GIT_SHA`); il repository GitHub resta privato e separato;
+- connessione al database con `sslmode=verify-full` esplicito: oggi equivale a `require`, ma non cambierà significato con la prossima versione del driver `pg`.
+
+**Scartate:**
+- un database Neon creato a mano fuori da Vercel: più passaggi per lo studente e variabili da copiare a mano;
+- deploy automatico da GitHub a ogni push: richiede di autorizzare l'app di Vercel sull'account GitHub. Resta un'opzione;
+- un dominio personalizzato: non serve al docente e avrebbe un costo;
+- Ollama online: richiederebbe un server con GPU a pagamento. In produzione l'assistente usa solo fornitori cloud con chiave.
+
+**Conseguenze:**
+- l'app online funziona anche senza chiavi AI (C07): gestionale, MCP, log, Test Center e documentazione sono consultabili;
+- ogni deploy dichiara il commit da cui nasce;
+- Neon ha creato PostgreSQL 18.7 mentre in locale c'è la 17 (ADR-008): l'allineamento si fa nella FASE 14.
+

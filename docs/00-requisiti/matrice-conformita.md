@@ -4,14 +4,14 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 11 — 30/11/2026**
+Ultimo aggiornamento: **FASE 12 — 01/12/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
 | ID | Requisito (fonte) | Implementazione prevista | Verifica | Documentazione | Stato |
 |---|---|---|---|---|---|
 | R01 | A0 Impresa, processo, compiti dell'agente | NovaDesk S.r.l. (fittizia, nome verificato); processo "evasione ordini e gestione magazzino" in back-office | Scenari 1–9 | Elaborato cap. 1–2, pagina Presentazione | ⏳ |
-| R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL 17 (Neon / Docker), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB, seed e Business Services (56 test) |
+| R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL (Neon 18.7 in produzione, Docker 17 in locale), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB, seed e Business Services (56 test); in produzione su Neon con 26 tabelle e dati fittizi (FASE 12) |
 | R03 | A2/O2 Server MCP a oggetti con schemi | `@modelcontextprotocol/server` 2.4.0, tool come classi TS, schemi Zod → JSON Schema 2020-12 | Integration `tools/list` | `tool-mcp.md`, classi UML | ✅ 16 test MCP + prova HTTP reale |
 | R04 | ≥ 4 tool, ≥ 1 di scrittura | 10 tool: 7 lettura, 3 scrittura | Test per tool | `docs/tools/README.md` (generato) | ✅ |
 | R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | ✅ CLI + interfaccia web (Assistente AI con streaming, timeline e conferma) provata nel browser con Ollama |
@@ -29,7 +29,7 @@ Ultimo aggiornamento: **FASE 11 — 30/11/2026**
 | R17 | D2 Sequenza UML del ciclo | Mermaid `sequenceDiagram` (scenario 6) | Confronto con log reale | `docs/diagrams/sequenza-ciclo.mmd` | 🔧 bozza |
 | R18 | D2 Schema ER | Mermaid `erDiagram` allineato alle migrazioni | Controllo FASE 14 | `docs/diagrams/er.mmd` | ✅ generato dallo schema (`npm run docs:er`) |
 | R19 | D3 Documentazione tool | Generata dal registro tool | Generata dal registro | `docs/tools/README.md` | ✅ |
-| R20 | D4 Git + README | GitHub (privato) | Installazione pulita FASE 14 | README | 🔧 Git locale + README base; push in attesa dell'accesso GitHub |
+| R20 | D4 Git + README | GitHub (privato) | Installazione pulita FASE 14 | README | ✅ repository GitHub **privato** `MikeGiglio/ai-business-agent` con storia completa e tag di fase; README con avvio locale e pubblicazione (installazione pulita da rifare in FASE 14) |
 | R21 | D5 Snippet commentati | `agent-loop.ts`, `create-order.tool.ts` | — | Elaborato, `docs/didattica` | ⏳ |
 | R22 | D5 Dichiarazione AI | Registro attività + trailer `Co-Authored-By` nei commit | — | `docs/ai-usage/` | 🔧 avviato |
 | R23 | D6 ≥ 10 scenari | 15 + 3 scenari nel Test Center | Esecuzioni reali | Report test | ✅ 18 scenari in codice con asserzioni oggettive, eseguiti 3 volte con un modello reale (Ollama qwen3.5:4b): 47/54 superati alla revisione attuale; tabelle generate dai dati in `docs/evidence/fase-11/` |
@@ -49,7 +49,7 @@ Ultimo aggiornamento: **FASE 11 — 30/11/2026**
 | C04 | Conferma invalidata se cambiano i dati dell'anteprima | `preview_fingerprint` dai valori e dalle `version` delle righe; ricalcolo all'approvazione e dentro la transazione di scrittura | Test: modifico lo stock dopo l'anteprima → `CONFIRMATION_STALE` | `harness-e-hitl.md` §7.3 | ✅ 2 test (approvazione ed esecuzione) |
 | C05 | Idempotenza e recupero delle esecuzioni interrotte | `client_request_id`, lease sul run, diario dei passi con chiave univoca, scrittura idempotente per `confirmation_id` con risultato salvato, stato `interrupted` + ripresa | Test: crash simulato a metà scrittura, nuova chiamata → stesso risultato, nessun duplicato | `harness-e-hitl.md` §9 | ✅ test crash e concorrenza |
 | C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 tabella `ai_models` + seed verificato |
-| C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ✅ `ProviderCircuitBreaker` (4 test), `/api/health` per componente, modello senza chiave → 409 chiaro; prova API reale senza chiavi cloud; pagina "Stato del sistema" con controlli reali (DB, MCP via HTTP, modelli) |
+| C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ✅ `ProviderCircuitBreaker` (4 test), `/api/health` per componente, modello senza chiave → 409 chiaro; prova API reale senza chiavi cloud; pagina "Stato del sistema" con controlli reali (DB, MCP via HTTP, modelli); verificato anche online (FASE 12): gestionale, MCP e documentazione funzionano senza alcuna chiave AI |
 | C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |
 | C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 spike, CLI (FASE 07) e API web (FASE 08) reali; mock vietato nella chat web; Test Center: esiti solo da esecuzioni reali, salvati con log, commit e modello, tabelle generate dal DB |
 | C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | 🔧 guide 00–06 |
@@ -58,12 +58,12 @@ Ultimo aggiornamento: **FASE 11 — 30/11/2026**
 
 | ID | Requisito | Fase | Stato |
 |---|---|---|---|
-| U01 | Applicazione online su Vercel, nessuna installazione per il docente | 12 | ⏳ |
-| U02 | Codice demo dedicato, nessun account esterno per il docente | 04, 12 | ✅ API e test (online in FASE 12) |
+| U01 | Applicazione online su Vercel, nessuna installazione per il docente | 12 | ✅ https://ai-business-agent-lime.vercel.app (team MG Production, `fra1`); health, MCP, accesso demo e 12 sezioni verificati dal vero; assistente AI in attesa della chiave Anthropic |
+| U02 | Codice demo dedicato, nessun account esterno per il docente | 04, 12 | ✅ online: accesso reale dello studente dal telefono con il codice demo (codice salvato solo come hash, 50 sessioni massime) |
 | U03 | Sessioni demo isolate + ripristino della propria sessione | 03, 04 | ✅ test integrazione |
 | U04 | Budget mensile configurabile (iniziale 10 $) | 08 | 🔧 prenotazione atomica + `GET /api/agent/budget`; l'operatore può solo abbassare il budget del run (pagina Settings in FASE 09) |
-| U05 | Neon PostgreSQL dedicato solo al progetto | 12 | ⏳ (serve accesso Neon) |
-| U06 | Repository GitHub privato | 02 | ⏳ (serve accesso GitHub) |
+| U05 | Neon PostgreSQL dedicato solo al progetto | 12 | ✅ `ai-business-agent-db` (piano gratuito, `fra1`) creato dal Marketplace di Vercel e collegato solo a questo progetto |
+| U06 | Repository GitHub privato | 02, 12 | ✅ privato; storia controllata per segreti prima del primo push |
 | U07 | Interfaccia in italiano, aspetto SaaS professionale | 09 | ✅ 14 sezioni in italiano, stile "framed sheet" (skill design-taste-frontend); ispettore: 0 errori su 11 pagine a 1440/768/390 |
 | U08 | Sidebar comprimibile, tema chiaro/scuro, responsive | 09 | ✅ barra laterale comprimibile (preferenza in cookie), tema chiaro/scuro/sistema, telefono con menu a pannello e tabelle ridotte |
 | U09 | Dashboard (prodotti, clienti, ordini, ricavi, magazzino, attività agente) | 09 | ✅ Panoramica: ordini da evadere, scorte da riordinare, conferme in attesa, ricavi, grafico mensile, attività dell'agente |
@@ -79,5 +79,5 @@ Ultimo aggiornamento: **FASE 11 — 30/11/2026**
 | U19 | Provider: Haiku 5.5 principale, Sonnet 5.5 avanzato, OpenAI/Gemini/Ollama alternativi | 07 | 🔧 ID verificati |
 | U20 | Modalità locale documentata (PostgreSQL + Ollama) | 02, 13 | 🧪 Docker + Ollama verificati |
 | U21 | Rate limiting, limiti di token e iterazioni | 04, 08 | ✅ run per sessione (ora/giorno, doppio invio non conteggiato), chiamate MCP al minuto, limiti di token e iterazioni |
-| U22 | Nessun segreto nel repository o nel browser | 02 | ✅ `.gitignore`, env lato server validato (Zod), gitleaks in CI |
+| U22 | Nessun segreto nel repository o nel browser | 02 | ✅ `.gitignore`, `.vercelignore`, env lato server validato (Zod), gitleaks in CI; segreti di produzione generati da `npm run prod:env` senza mai mostrarli, su Vercel come *Secret* |
 | U23 | Commit descrittivi, report e registro AI per fase | tutte | 🔧 |

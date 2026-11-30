@@ -5,6 +5,8 @@ Integrazione di AI agent nel sistema informativo di un'impresa: server **MCP** (
 
 > NovaDesk S.r.l. è un'impresa **interamente fittizia**, creata per questo Project Work. Dati, persone e ordini sono sintetici. Ogni riferimento a imprese reali è casuale.
 
+**Online:** https://ai-business-agent-lime.vercel.app (accesso con il codice demo).
+
 **Stato:** in sviluppo. Avanzamento per fasi in [`docs/report/`](docs/report/); requisiti e conformità in [`docs/00-requisiti/matrice-conformita.md`](docs/00-requisiti/matrice-conformita.md).
 
 ## Cos'è
@@ -19,7 +21,7 @@ Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistent
 | Componente          | Tecnologia                                                                        |
 | ------------------- | --------------------------------------------------------------------------------- |
 | Web app e API       | Next.js 16.4, React 19, TypeScript 6 (strict), Tailwind 4, shadcn/ui              |
-| Database            | PostgreSQL 17 (Neon in produzione, Docker in locale), Drizzle ORM 0.45            |
+| Database            | PostgreSQL (Neon 18 in produzione, Docker 17 in locale), Drizzle ORM 0.45         |
 | Server e client MCP | `@modelcontextprotocol/server` / `client` 2.4 (protocollo 2026-07-28)             |
 | Modelli             | Claude Haiku 5.5 (principale), Claude Sonnet 5.5, OpenAI, Gemini, Ollama (locale) |
 | Test                | Vitest, Playwright                                                                |
@@ -89,7 +91,43 @@ Con `npm run dev` attivo:
   npm run test:e2e
   ```
 
-Le API dell'assistente sono descritte in [`docs/didattica/06-conferme-e-sicurezza.md`](docs/didattica/06-conferme-e-sicurezza.md). Le istruzioni complete (Neon, Vercel, Ollama) arrivano con la FASE 13.
+Le API dell'assistente sono descritte in [`docs/didattica/06-conferme-e-sicurezza.md`](docs/didattica/06-conferme-e-sicurezza.md). Le istruzioni complete per l'installazione da zero arrivano con la FASE 13.
+
+## Pubblicazione (Vercel + Neon)
+
+L'app è pubblicata sul progetto Vercel `ai-business-agent` (team MG Production, regione `fra1`), con un database Neon dedicato creato dal Marketplace di Vercel. Scelte e motivazioni: ADR-024; verifica: [`docs/evidence/fase-12/verifica-deploy.md`](docs/evidence/fase-12/verifica-deploy.md).
+
+Prerequisito: progetto collegato una volta con `npx vercel@latest link`, che crea la cartella `.vercel/`, ignorata da git.
+
+1. Genera i segreti di produzione mancanti. Restano in `.env.production.local`, ignorato da git, e non vengono mai stampati:
+   ```powershell
+   npm run prod:env
+   ```
+2. (Facoltativo) Imposta l'amministratore. La password non si vede mentre la scrivi e viene salvato solo l'hash:
+   ```powershell
+   npm run prod:env -- --admin
+   ```
+3. Invia le variabili a Vercel:
+   ```powershell
+   npm run prod:env -- --push
+   ```
+4. Aggiungi la chiave di un fornitore AI. Il comando la chiede da terminale; non scriverla in nessun file:
+   ```powershell
+   npx vercel@latest env add ANTHROPIC_API_KEY production
+   ```
+5. Copia gli URL del database creati dall'integrazione Neon in `.env.vercel.local`, ignorato da git. Bastano le righe `DATABASE_URL` e `DATABASE_URL_UNPOOLED`. Poi applica migrazioni e dati sintetici:
+   ```powershell
+   npm run db:migrate -- --prod
+   ```
+   ```powershell
+   npm run db:seed -- --prod
+   ```
+6. Pubblica, dichiarando il commit:
+   ```powershell
+   npx vercel@latest deploy --prod --env GIT_SHA=$(git rev-parse HEAD)
+   ```
+
+Ogni nuova variabile d'ambiente vale dal deploy successivo. Senza chiavi AI l'app funziona lo stesso: l'assistente risulta solo "non disponibile".
 
 ## Controlli di qualità
 

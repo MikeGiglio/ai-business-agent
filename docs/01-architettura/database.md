@@ -1,6 +1,6 @@
 # Progettazione del database — v1.1 (FASE 01)
 
-PostgreSQL 17 (Neon in produzione, Docker in locale) · ORM Drizzle 0.45 · driver `pg`.
+PostgreSQL 18.7 su Neon in produzione, 17 in Docker in locale (allineamento in FASE 14) · ORM Drizzle 0.45 · driver `pg`.
 Questa versione integra le correzioni **C01** (storico consumi indipendente), **C02** (budget atomico), **C03** (nessun riferimento tra sessioni), **C04** (versioni per invalidare le conferme), **C05** (idempotenza e recupero), **C06** (modelli configurabili).
 
 ## 1. Convenzioni
