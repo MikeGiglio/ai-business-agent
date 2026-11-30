@@ -18,7 +18,7 @@ Tutto quello che segue è stato letto dal sito pubblicato, dai log di Vercel o d
 
 ## 2. Database di produzione dopo migrazioni e seed
 
-Comandi: `npm run db:migrate -- --prod` e `npm run db:seed -- --prod` (leggono `.env.production.local` e `.env.vercel.local`, ignorati da git).
+Comandi: `npm run db:migrate -- --prod` e `npm run db:seed -- --prod` (leggono `.env.production.local`, dalla FASE 13 `.env.deploy.local`, e `.env.vercel.local`, ignorati da git).
 
 | Controllo | Risultato |
 |---|---|

@@ -1,47 +1,58 @@
-%% Sequenza di un ciclo agentico completo con tool di lettura e di scrittura (scenario TS-06) — bozza FASE 01
+%% Sequenza del ciclo agentico con lettura, conferma umana e scrittura (scenario TS-06) — allineato al codice (FASE 13)
+%% Confrontato con un'esecuzione reale: docs/evidence/fase-11/esecuzioni/tornata2/TS-06-ollama-qwen3.5-4b-giro2-3359c4e2.json
+%% (iterazione 1 check_stock · iterazione 2 create_order in anteprima, conferma, ripresa ed execute · iterazione 3 risposta finale)
 sequenceDiagram
   autonumber
   actor U as Operatore
-  participant UI as Web App
-  participant H as Agent Harness
+  participant UI as Web App (browser)
+  participant API as AgentApiService (/api/agent, /api/confirmations)
+  participant H as AgentHarness + AgentLoop
   participant B as BudgetGuard
-  participant LLM as ModelProvider (Claude Haiku 5.5)
-  participant C as MCP Client
-  participant S as MCP Server
-  participant BS as Business Services
+  participant P as ModelProvider
+  participant G as McpToolGateway (client MCP)
+  participant S as Server MCP (/api/mcp)
+  participant W as executeWriteTool + OrderService
   participant DB as PostgreSQL
 
-  U->>UI: "Verifica 5 monitor MON-0001 e crea un ordine per CUS-00017"
-  UI->>H: startRun(testo, clientRequestId)
-  H->>C: tools/list
-  C->>S: POST /api/mcp (JWT)
-  S-->>C: 10 tool + schemi JSON
-  loop iterazioni (max 8)
-    H->>B: reserve(costo massimo stimato)
-    B->>DB: UPDATE budget_counters … WHERE spent+reserved+x ≤ limit
-    H->>LLM: messaggi + tool
-    LLM-->>H: tool_call check_stock({MON-0001, 5})
-    H->>B: settle(costo reale) + ai_usage_ledger
-    H->>H: Ajv2020 valida gli argomenti · tool di lettura
-    H->>C: tools/call check_stock
-    C->>S: POST /api/mcp
-    S->>BS: InventoryService.check()
-    BS->>DB: SELECT
-    S-->>H: {available: 40, sufficient: true}
-  end
-  LLM-->>H: tool_call create_order({CUS-00017, MON-0001×5})
-  H->>C: tools/call create_order (_meta mode=preview)
-  C->>S: POST /api/mcp
-  S->>DB: INSERT pending_confirmations (hash argomenti, impronta dati)
-  S-->>H: confirmation_required + anteprima
-  H-->>UI: evento confirmation_required (run sospeso)
+  U->>UI: "Verifica 5 MON-0001 e crea un ordine per CUS-00017"
+  UI->>API: POST /api/agent/runs (testo, client_request_id)
+  API->>H: startRun(ctx, input, sink)
+  H->>G: discover()
+  G->>S: tools/list (token JWT della sessione)
+  S-->>G: 10 tool con schemi JSON
+  Note over H: iterazione 1
+  H->>B: reserve(ambiti, costo massimo stimato)
+  B->>DB: UPDATE budget_counters ... WHERE spent + reserved + x <= limite
+  H->>P: messaggi + tool
+  P-->>H: tool call check_stock({MON-0001, 5})
+  H->>B: settle(costo reale) e riga in ai_usage_ledger
+  H->>H: ParameterValidator.validate() (Ajv 2020)
+  H->>G: call("check_stock", args)
+  G->>S: tools/call
+  S->>DB: SELECT giacenze
+  S-->>H: disponibili 40, sufficiente
+  Note over H: iterazione 2
+  H->>P: messaggi + risultato del tool
+  P-->>H: tool call create_order({CUS-00017, MON-0001 x 5})
+  H->>G: call("create_order", args, mode preview)
+  G->>S: tools/call (_meta: mode = preview)
+  S->>W: executeWriteTool(): buildPreview() con buildCreateSnapshot()
+  W->>DB: INSERT pending_confirmations (hash degli argomenti, impronta dei dati)
+  S-->>H: confirmation_required + anteprima calcolata dal server
+  H-->>UI: evento SSE confirmation_required (run in awaiting_confirmation)
   U->>UI: Approva
-  UI->>DB: verifica impronta, stato approved, hash del token
-  UI->>H: resumeAfterDecision
-  H->>C: tools/call create_order (_meta mode=execute + token)
-  C->>S: POST /api/mcp
-  S->>DB: BEGIN · lock conferma · lock giacenze · confronto impronta · INSERT ordine · UPDATE giacenza · movimento · conferma consumed · COMMIT
-  S-->>H: {order_number: ORD-2026-01001, stock 40→35}
-  H->>LLM: tool_result
-  LLM-->>H: risposta finale (nessuna tool call)
-  H-->>UI: run completed (token, costo stimato, durata)
+  UI->>API: POST /api/confirmations/:id {decision: approve}
+  API->>DB: ConfirmationService.decide(): stato approved
+  API->>H: resume(ctx, runId)
+  H->>G: discover() (nuova richiesta HTTP: il server MCP è senza stato)
+  H->>G: call("create_order", args, mode execute, token ricalcolato dal server)
+  G->>S: tools/call (_meta: mode = execute + token)
+  S->>W: executeWriteTool()
+  W->>DB: BEGIN · FOR UPDATE su conferma e giacenze · confronto dell'impronta
+  W->>DB: createOrder(): INSERT ordine e righe · UPDATE giacenza · movimento · conferma consumed · COMMIT
+  S-->>H: ORD-2026-01001, giacenza 40 -> 35
+  Note over H: iterazione 3
+  H->>P: messaggi + risultato della scrittura
+  P-->>H: risposta finale senza tool call
+  H->>DB: agent_runs: completed (token, costo stimato, durata)
+  H-->>UI: evento SSE run_finished

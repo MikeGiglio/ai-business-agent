@@ -1,9 +1,9 @@
 /**
  * Prepara e invia le variabili d'ambiente di PRODUZIONE senza mai stamparne i valori.
- * I valori stanno solo in `.env.production.local` (ignorato da git) e su Vercel.
+ * I valori stanno solo in `.env.deploy.local` (ignorato da git) e su Vercel.
  *
  * Uso:
- *   npm run prod:env                 crea/completa .env.production.local con i segreti casuali che mancano
+ *   npm run prod:env                 crea/completa .env.deploy.local con i segreti casuali che mancano
  *   npm run prod:env -- --admin      chiede email e password dell'amministratore (la password non si vede
  *                                    mentre la scrivi) e salva solo l'HASH della password
  *   npm run prod:env -- --push       invia a Vercel (ambiente Production) tutte le variabili del file
@@ -16,7 +16,9 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { hashPassword } from '../src/server/security/crypto';
 
-const FILE = '.env.production.local';
+// NON chiamarlo `.env.production.local`: Next.js lo caricherebbe da solo in `next build`/`next start`
+// anche in locale, sostituendo i segreti di sviluppo con quelli di produzione (problema trovato in FASE 13).
+const FILE = '.env.deploy.local';
 const args = new Set(process.argv.slice(2));
 
 function readEnvFile(): Map<string, string> {

@@ -12,9 +12,17 @@ const INFO: Record<string, { title: string; text: string }> = {
     title: 'Architettura dei componenti',
     text: "Monolite modulare: interfaccia web e server MCP sono due ingressi sugli stessi Business Services. L'harness raggiunge i dati solo tramite MCP su HTTP.",
   },
+  'classi-mcp.mmd': {
+    title: 'Classi del server MCP',
+    text: 'I tool come classi (lettura e scrittura), il registro, il server senza stato e i servizi che chiamano. Ricavato dal codice.',
+  },
+  'classi-harness.mmd': {
+    title: "Classi dell'harness e dei fornitori AI",
+    text: "Il ciclo agentico, il budget, il salvataggio dei passi, l'astrazione ModelProvider con i suoi adattatori e il client MCP. Ricavato dal codice.",
+  },
   'sequenza-ciclo.mmd': {
     title: 'Sequenza del ciclo agentico (scenario ordine con conferma)',
-    text: 'Dalla domanda dell’utente alla scrittura confermata: modello, client MCP, server MCP, database e conferma umana.',
+    text: 'Dalla domanda alla scrittura confermata, con i nomi dei metodi reali. Confrontata con un’esecuzione vera di TS-06.',
   },
   'stato-run.mmd': {
     title: "Stati di un'esecuzione dell'agente",
@@ -26,7 +34,7 @@ const INFO: Record<string, { title: string; text: string }> = {
   },
   'use-case.puml': {
     title: "Casi d'uso",
-    text: "Sorgente PlantUML: l'immagine SVG viene esportata nella FASE 13 (Mermaid non ha un diagramma dei casi d'uso stabile).",
+    text: "Sorgente PlantUML: Mermaid non ha un diagramma dei casi d'uso stabile.",
   },
 };
 
@@ -34,7 +42,15 @@ const INFO: Record<string, { title: string; text: string }> = {
 export default async function ArchitecturePage() {
   await pageSession();
   const diagrams = await listDiagrams();
-  const order = ['architettura.mmd', 'sequenza-ciclo.mmd', 'stato-run.mmd', 'er.mmd', 'use-case.puml'];
+  const order = [
+    'architettura.mmd',
+    'use-case.puml',
+    'classi-mcp.mmd',
+    'classi-harness.mmd',
+    'sequenza-ciclo.mmd',
+    'stato-run.mmd',
+    'er.mmd',
+  ];
   diagrams.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
   return (
     <Page>

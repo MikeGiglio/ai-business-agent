@@ -1,0 +1,191 @@
+%% Diagramma delle classi del server MCP, delle conferme e dei Business Services — allineato al codice (FASE 13)
+classDiagram
+  direction TB
+
+  class NovaDeskTool {
+    <<abstract>>
+    +name string
+    +title string
+    +description string
+    +inputSchema ZodType
+    +outputSchema ZodType
+    +effects string
+    +example Record
+    +access string
+    +annotations() object
+    +meta() Record
+    +run(deps, tctx, input, meta)* Promise~ToolOutcome~
+  }
+
+  class ReadTool {
+    +access = read
+    -handler(deps, tctx, input) Promise~Record~
+    -summarize(data) string
+    +run(deps, tctx, input) Promise~ToolOutcome~
+  }
+
+  class WriteTool {
+    +access = write
+    +operation WriteOperation
+    -executor(tool, deps, tctx, input, meta) Promise~ToolOutcome~
+    +run(deps, tctx, input, meta) Promise~ToolOutcome~
+  }
+
+  class ToolRegistry {
+    -tools NovaDeskTool[]
+    -byName Map
+    +all() NovaDeskTool[]
+    +get(name) NovaDeskTool
+  }
+
+  class McpServerModule["mcp-server/server.ts"] {
+    <<module>>
+    +MCP_SERVER_INFO object
+    +createMcpHttpHandler(deps, opts) Function
+    +buildMcpServer(deps, claims) McpServer
+    +safeExecute(deps, tool, tctx, input, meta) Promise~ToolOutcome~
+  }
+
+  class WriteExecutorModule["mcp-server/write-executor.ts"] {
+    <<module>>
+    +executeWriteTool(tool, deps, tctx, input, meta) Promise~ToolOutcome~
+  }
+
+  class ToolDeps {
+    <<interface>>
+    +db Database
+    +confirmations ConfirmationService
+    +tokenSecret string
+  }
+
+  class ToolContext {
+    <<interface>>
+    +session SessionContext
+    +runId string
+    +scopes McpScope[]
+    +correlationId string
+    +toolCallId string
+    +faults string[]
+  }
+
+  class ToolOutcome {
+    <<interface>>
+    +outcome ToolOutcomeKind
+    +isError boolean
+    +data Record
+    +summary string
+    +errorCode string
+    +confirmationId string
+    +executionId string
+  }
+
+  class WriteOperation {
+    <<interface>>
+    +toolName string
+    +schema ZodType
+    +buildPreview(db, ctx, input, lock) Promise~PreviewResult~
+    +commit(tx, ctx, input, opts) Promise~Record~
+  }
+
+  class ConfirmationService {
+    -db Database
+    -opts object
+    +createPending(tx, ctx, p) Promise~object~
+    +get(ctx, id) Promise~object~
+    +decide(ctx, id, decision, actor) Promise~DecisionResult~
+    +expireOverdue(now) Promise~number~
+    +listOpen(ctx) Promise~object[]~
+  }
+
+  class HashingModule["confirmation/hashing.ts"] {
+    <<module>>
+    +argumentsHash(toolName, input) string
+    +previewFingerprint(snapshot) string
+    +confirmationToken(secret, confirmationId) string
+    +tokenHash(token) string
+  }
+
+  class ProductService {
+    -db DbOrTx
+    +search(ctx, rawInput, opts) Promise~object~
+    +getBySku(ctx, rawInput) Promise~object~
+  }
+
+  class InventoryService {
+    -db DbOrTx
+    +checkStock(ctx, rawInput) Promise~object~
+    +buildAdjustSnapshot(ctx, rawInput, opts) Promise~object~
+    +adjustStock(ctx, rawInput, opts) Promise~object~
+  }
+
+  class CustomerService {
+    -db DbOrTx
+    +find(ctx, rawInput) Promise~object~
+  }
+
+  class OrderService {
+    -db DbOrTx
+    +getByNumber(ctx, rawInput) Promise~object~
+    +list(ctx, rawInput) Promise~object~
+    +buildCreateSnapshot(ctx, rawInput, opts) Promise~object~
+    +createOrder(ctx, rawInput, opts) Promise~object~
+    +buildCancelSnapshot(ctx, rawInput, opts) Promise~object~
+    +cancelOrder(ctx, rawInput, opts) Promise~object~
+  }
+
+  class SalesService {
+    -db DbOrTx
+    +summary(ctx, rawInput) Promise~object~
+  }
+
+  class AuditService {
+    -db DbOrTx
+    +record(entry) Promise~void~
+  }
+
+  class DomainError {
+    +code DomainErrorCode
+    +details Record
+    +retryable boolean
+    +toJSON() object
+  }
+
+  %% Gerarchia dei tool
+  NovaDeskTool <|-- ReadTool
+  NovaDeskTool <|-- WriteTool
+  ToolRegistry o-- "10" NovaDeskTool : tools
+  NovaDeskTool ..> ToolDeps : usa
+  NovaDeskTool ..> ToolContext : usa
+  NovaDeskTool ..> ToolOutcome : restituisce
+
+  %% Server MCP
+  McpServerModule ..> ToolRegistry : TOOL_REGISTRY.all()
+  McpServerModule ..> NovaDeskTool : safeExecute chiama run()
+  McpServerModule ..> HashingModule : argumentsHash
+  McpServerModule ..> DomainError : converte in esito
+
+  %% Scrittura con conferma
+  WriteTool --> "1" WriteOperation : operation
+  WriteTool ..> WriteExecutorModule : run() delega a executeWriteTool
+  WriteExecutorModule ..> WriteOperation : buildPreview e commit
+  WriteExecutorModule ..> ConfirmationService : createPending
+  WriteExecutorModule ..> HashingModule : verifica hash e token
+  WriteExecutorModule ..> DomainError : isDomainError
+  ToolDeps --> "1" ConfirmationService : confirmations
+  ConfirmationService ..> WriteOperation : WRITE_OPERATIONS, ricontrollo impronta
+  ConfirmationService ..> HashingModule : usa
+  ConfirmationService ..> AuditService : record
+  ConfirmationService ..> DomainError : lancia
+
+  %% Business Services chiamati dai tool
+  ReadTool ..> ProductService : search_products, get_product_details
+  ReadTool ..> InventoryService : check_stock
+  ReadTool ..> CustomerService : get_customer
+  ReadTool ..> OrderService : get_order, list_orders
+  ReadTool ..> SalesService : get_sales_summary
+  WriteOperation ..> OrderService : create_order, cancel_order
+  WriteOperation ..> InventoryService : update_stock
+
+  note for ReadTool "7 istanze in tools/read-tools.ts:\nsearch_products, get_product_details, check_stock,\nget_customer, get_order, list_orders, get_sales_summary.\nIl servizio nasce nell'handler di ogni istanza."
+  note for WriteTool "3 istanze in tools/write-tools.ts:\ncreate_order, cancel_order, update_stock.\nExecutor iniettato = executeWriteTool."
+  note for WriteOperation "Implementata dai 3 oggetti di WRITE_OPERATIONS\nin services/write-operations.ts"

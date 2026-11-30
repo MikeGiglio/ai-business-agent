@@ -4,7 +4,7 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 12 — 01/12/2026**
+Ultimo aggiornamento: **FASE 13 — 01/12/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
@@ -24,11 +24,11 @@ Ultimo aggiornamento: **FASE 12 — 01/12/2026**
 | R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🔧 Ollama reale ✅ (TS-02, TS-06, CLI e API web); Gemini in attesa della chiave |
 | R13 | Niente dati reali | Seme fisso, email solo `@example.com/.org`, nome impresa verificato | CHECK SQL + test | `database.md` | ✅ vincolo email nel DB + test |
 | R14 | D1 Contesto e motivazioni | — | — | Elaborato | ⏳ |
-| R15 | D2 Casi d'uso UML | PlantUML | — | `docs/diagrams/use-case.puml` | 🔧 bozza |
-| R16 | D2 Classi UML MCP + harness | Mermaid `classDiagram` allineato al codice | Revisione FASE 14 | `docs/diagrams/` | ⏳ |
-| R17 | D2 Sequenza UML del ciclo | Mermaid `sequenceDiagram` (scenario 6) | Confronto con log reale | `docs/diagrams/sequenza-ciclo.mmd` | 🔧 bozza |
+| R15 | D2 Casi d'uso UML | PlantUML | — | `docs/diagrams/use-case.puml` | 🔧 allineato al software (FASE 13): 19 casi d'uso, ognuno legato a una pagina, un'API o un tool reale; attori operatore, amministratore, modello, Vercel Cron. Immagine SVG da esportare (serve uno strumento PlantUML) |
+| R16 | D2 Classi UML MCP + harness | Mermaid `classDiagram` allineato al codice | Revisione FASE 14 | `docs/diagrams/` | ✅ `classi-mcp.mmd` (19 classi) e `classi-harness.mmd` (22 classi) ricavati dal codice e ricontrollati sui sorgenti; disegnati nella pagina Architettura (test end-to-end) |
+| R17 | D2 Sequenza UML del ciclo | Mermaid `sequenceDiagram` (scenario 6) | Confronto con log reale | `docs/diagrams/sequenza-ciclo.mmd` | ✅ nomi dei metodi reali; confrontata con un'esecuzione vera di TS-06 (iterazioni, anteprima, ripresa, scrittura) |
 | R18 | D2 Schema ER | Mermaid `erDiagram` allineato alle migrazioni | Controllo FASE 14 | `docs/diagrams/er.mmd` | ✅ generato dallo schema (`npm run docs:er`) |
-| R19 | D3 Documentazione tool | Generata dal registro tool | Generata dal registro | `docs/tools/README.md` | ✅ |
+| R19 | D3 Documentazione tool | Generata dal registro tool | Generata dal registro | `docs/tools/README.md` | ✅ rigenerata in FASE 13: mancavano `relaxed_match` e `hint` aggiunti in FASE 11 |
 | R20 | D4 Git + README | GitHub (privato) | Installazione pulita FASE 14 | README | ✅ repository GitHub **privato** `MikeGiglio/ai-business-agent` con storia completa e tag di fase; README con avvio locale e pubblicazione (installazione pulita da rifare in FASE 14) |
 | R21 | D5 Snippet commentati | `agent-loop.ts`, `create-order.tool.ts` | — | Elaborato, `docs/didattica` | ⏳ |
 | R22 | D5 Dichiarazione AI | Registro attività + trailer `Co-Authored-By` nei commit | — | `docs/ai-usage/` | 🔧 avviato |
@@ -52,7 +52,7 @@ Ultimo aggiornamento: **FASE 12 — 01/12/2026**
 | C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ✅ `ProviderCircuitBreaker` (4 test), `/api/health` per componente, modello senza chiave → 409 chiaro; prova API reale senza chiavi cloud; pagina "Stato del sistema" con controlli reali (DB, MCP via HTTP, modelli); verificato anche online (FASE 12): gestionale, MCP e documentazione funzionano senza alcuna chiave AI |
 | C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |
 | C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 spike, CLI (FASE 07) e API web (FASE 08) reali; mock vietato nella chat web; Test Center: esiti solo da esecuzioni reali, salvati con log, commit e modello, tabelle generate dal DB |
-| C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | 🔧 guide 00–06 |
+| C10 | Documentazione didattica | `docs/didattica/` con guida per componente, domande d'esame, esercizi | Revisione dello studente | `docs/didattica/` | 🔧 11 guide (00–10), una per componente, ciascuna con domande d'esame ed esercizio; resta la revisione dello studente |
 
 ## C. Requisiti aggiuntivi dello studente (U)
 
@@ -73,11 +73,11 @@ Ultimo aggiornamento: **FASE 12 — 01/12/2026**
 | U13 | Pagina MCP Tools (schemi, R/W, esempi, effetti) | 09 | ✅ pagina letta dal registro dei tool del server: descrizione, R/W, effetti, schema JSON, esempio, chiamate della sessione |
 | U14 | Agent Logs | 10 | ✅ esecuzioni con filtri, dettaglio, esportazione JSON; chiamate MCP; consumi AI; stato del sistema; audit (admin) |
 | U15 | Test Center interattivo (riesecuzione) | 11 | ✅ esecuzione dall'interfaccia (singola o «Esegui tutti»), scelta del modello, esiti per scenario e per modello, dettaglio con asserzioni e download del log; revisioni delle definizioni tracciate |
-| U16 | Diagrammi consultabili nella piattaforma | 09, 13 | ✅ diagrammi Mermaid disegnati dai sorgenti di docs/diagrams (casi d'uso PlantUML: SVG in FASE 13) |
+| U16 | Diagrammi consultabili nella piattaforma | 09, 13 | ✅ 6 diagrammi Mermaid disegnati dai sorgenti (architettura, classi MCP, classi harness, sequenza, stati, ER) con pulsante «Ingrandisci» per quelli larghi; test end-to-end che li disegna tutti; casi d'uso come sorgente PlantUML |
 | U17 | Documentazione integrata | 09, 13 | ✅ i documenti di docs/ letti dal repository (requisiti, architettura, ADR, guide, report, registro AI), con lista consentita dei percorsi |
 | U18 | Settings: provider/modello, iterazioni, consumi; impostazioni sensibili solo admin | 08, 09 | ✅ preferenze modello e iterazioni (solo più basse), stato dei modelli, budget residuo, ripristino demo; impostazioni globali solo admin (con tetto dal server e audit) |
 | U19 | Provider: Haiku 5.5 principale, Sonnet 5.5 avanzato, OpenAI/Gemini/Ollama alternativi | 07 | 🔧 ID verificati |
-| U20 | Modalità locale documentata (PostgreSQL + Ollama) | 02, 13 | 🧪 Docker + Ollama verificati |
+| U20 | Modalità locale documentata (PostgreSQL + Ollama) | 02, 13 | ✅ `docs/01-architettura/installazione.md`: prerequisiti, Docker, Ollama, test, problemi frequenti |
 | U21 | Rate limiting, limiti di token e iterazioni | 04, 08 | ✅ run per sessione (ora/giorno, doppio invio non conteggiato), chiamate MCP al minuto, limiti di token e iterazioni |
 | U22 | Nessun segreto nel repository o nel browser | 02 | ✅ `.gitignore`, `.vercelignore`, env lato server validato (Zod), gitleaks in CI; segreti di produzione generati da `npm run prod:env` senza mai mostrarli, su Vercel come *Secret* |
 | U23 | Commit descrittivi, report e registro AI per fase | tutte | 🔧 |

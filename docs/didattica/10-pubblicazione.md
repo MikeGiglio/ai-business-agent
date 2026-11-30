@@ -22,7 +22,7 @@ Indirizzo: https://ai-business-agent-lime.vercel.app
 
 ## 3. Il flusso passo per passo
 
-1. **Segreti.** `npm run prod:env` crea i segreti casuali in `.env.production.local`:
+1. **Segreti.** `npm run prod:env` crea i segreti casuali in `.env.deploy.local`:
    - la chiave che firma i token MCP;
    - il "pepe" delle sessioni;
    - il segreto del cron;

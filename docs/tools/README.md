@@ -176,6 +176,13 @@ Codici: `VALIDATION_ERROR`, `NOT_FOUND`, `AMBIGUOUS_MATCH`, `INSUFFICIENT_STOCK`
     "truncated": {
       "type": "boolean",
       "description": "true se ci sono altri risultati oltre a quelli restituiti"
+    },
+    "relaxed_match": {
+      "description": "true se nessun prodotto conteneva tutte le parole e i risultati ne contengono almeno una",
+      "type": "boolean"
+    },
+    "hint": {
+      "type": "string"
     }
   },
   "required": [

@@ -1,0 +1,239 @@
+%% Diagramma delle classi dell'Agent Harness, dei provider dei modelli e del client MCP — allineato al codice (FASE 13)
+classDiagram
+  direction LR
+
+  class AgentHarness {
+    -deps HarnessDeps
+    -now() number
+    +startRun(ctx, input, sink) Promise~RunOutcome~
+    +resume(ctx, runId, sink) Promise~RunOutcome~
+    +recover(ctx, runId, sink) Promise~RunOutcome~
+    +cancel(ctx, runId) Promise~RunOutcome~
+    +describe(ctx, runId) Promise~RunOutcome~
+    +maintenance() Promise~object~
+    -parts(sink) object
+    -execute(ctx, runId, allowed, sink, modelOverride) Promise~RunOutcome~
+  }
+
+  class HarnessDeps {
+    <<interface>>
+    +db Database
+    +tokenSecret string
+    +createGateway(ctx, runId) McpToolGateway
+    +createProvider(model) ModelProvider
+    +resolveModel(provider, modelId) Promise~AiModelConfig~
+    +now() number
+  }
+
+  class AgentLoop {
+    -deps LoopDeps
+    +drive(lc) Promise~RunOutcome~
+    +finish(lc, status, stopReason, finalText, extra) Promise~RunOutcome~
+    -resolvePendingToolCalls(lc, catalog, validator, transcript, pending) Promise~Resolution~
+    -resolveWriteCall(lc, call, stepKey, correlationId) Promise~Resolution~
+    -checkStopBeforeModel(lc) object
+    -callModel(lc, catalog, transcript, scopes) Promise~object~
+    -generateWithRetry(lc, request, iteration) Promise~ModelResponse~
+    -suspend(lc, confirmationId, toolName, preview, expiresAt) Promise~RunOutcome~
+    +unresolvedToolCalls(transcript)$ object[]
+    +textOf(content)$ string
+  }
+
+  class LoopContext {
+    <<interface>>
+    +ctx SessionContext
+    +run RunRow
+    +model AiModelConfig
+    +provider ModelProvider
+    +gateway McpToolGateway
+    +limits AgentLimits
+    +budgetLimits BudgetLimits
+    +deadline number
+  }
+
+  class RunStore {
+    -db Database
+    -sink RunEventSink
+    +startOrGet(ctx, p) Promise~object~
+    +get(ctx, runId) Promise~RunRow~
+    +loadMessages(conversationId) Promise~object[]~
+    +appendMessage(run, role, content) Promise~void~
+    +recordStep(run, s) Promise~void~
+    +acquireLease(ctx, runId, owner, seconds, allowed) Promise~RunRow~
+    +renewLease(runId, owner, seconds) Promise~void~
+    +updateCounters(runId, patch) Promise~void~
+    +suspend(runId) Promise~void~
+    +finish(runId, status, stopReason, extra) Promise~RunRow~
+    +confirmationForCall(runId, toolCallId) Promise~object~
+    +markInterrupted(graceSeconds) Promise~number~
+  }
+
+  class BudgetGuard {
+    -db Database
+    -opts object
+    +scopesFor(ctx, runId, limits) Promise~BudgetScope[]~
+    +reserve(scopes, amountUsd, runId) Promise~ReserveResult~
+    +settle(reservationId, entry, opts) Promise~string~
+    +expireStaleReservations(now) Promise~number~
+    +status(ctx, limits) Promise~object~
+  }
+
+  class CostEstimator {
+    +estimatePromptTokens(system, messages, tools)$ number
+    +worstCase(pricing, promptTokens, maxOutputTokens)$ number
+    +actual(pricing, usage)$ number
+  }
+
+  class ParameterValidator {
+    -ajv Ajv2020
+    -compiled Map
+    +validate(toolName, args) ValidationOutcome
+  }
+
+  class ToolCatalog {
+    +tools DiscoveredTool[]
+    -byName Map
+    +has(name) boolean
+    +get(name) DiscoveredTool
+    +isWrite(name) boolean
+    +names() string[]
+    +specs() ToolSpec[]
+  }
+
+  class RunEventSink {
+    <<interface>>
+    +emit(event) void
+  }
+
+  class CollectingSink {
+    +events RunEvent[]
+    +emit(event) void
+  }
+
+  class McpToolGateway {
+    -client Client
+    -opts GatewayOptions
+    +discover() Promise~DiscoveredTool[]~
+    +call(name, args, o) Promise~GatewayResult~
+    +close() Promise~void~
+  }
+
+  class DiscoveredTool {
+    <<interface>>
+    +name string
+    +description string
+    +inputSchema Record
+    +outputSchema Record
+    +access string
+    +requiresConfirmation boolean
+    +effects string
+  }
+
+  class ModelProvider {
+    <<interface>>
+    +id string
+    +generate(request, signal) Promise~ModelResponse~
+  }
+
+  class AnthropicProvider {
+    +id = anthropic
+    -client Anthropic
+    +generate(req, signal) Promise~ModelResponse~
+    +toMessages(req)$ Param[]
+    +mapStop(s)$ ModelStopReason
+    +mapError(e)$ ProviderError
+  }
+
+  class OpenAICompatibleProvider {
+    +id = openai o gemini
+    -client OpenAI
+    +generate(req, signal) Promise~ModelResponse~
+    +toMessages(req)$ ChatMessage[]
+    +mapStop(finish, hasToolCalls)$ ModelStopReason
+    +mapError(e, id)$ ProviderError
+  }
+
+  class OllamaProvider {
+    +id = ollama
+    -opts object
+    +generate(req, signal) Promise~ModelResponse~
+    +toMessages(req)$ Message[]
+    +mapError(e, signal)$ ProviderError
+  }
+
+  class MockProvider {
+    +id = mock
+    +requests ModelRequest[]
+    -script MockScript
+    +callCount() number
+    +generate(request, signal) Promise~ModelResponse~
+  }
+
+  class UnavailableProvider {
+    +id string
+    -reason string
+    +generate() Promise~never~
+  }
+
+  class ProviderCircuitBreaker {
+    -states Map
+    -opts BreakerOptions
+    +degradedFor(key) number
+    +recordSuccess(key) void
+    +recordFailure(key, error) void
+    +wrap(provider) ModelProvider
+    +degradedKeys() Record
+  }
+
+  class ProviderError {
+    +kind ProviderErrorKind
+    +retryable boolean
+    +status number
+  }
+
+  class ProviderFactoryModule["providers/factory.ts"] {
+    <<module>>
+    +createProvider(model, env) ModelProvider
+  }
+
+  %% Facciata e ciclo
+  AgentHarness --> "1" HarnessDeps : deps
+  AgentHarness ..> AgentLoop : crea
+  AgentHarness ..> RunStore : crea
+  AgentHarness ..> BudgetGuard : crea
+  AgentHarness ..> LoopContext : costruisce
+  HarnessDeps ..> McpToolGateway : createGateway
+  HarnessDeps ..> ModelProvider : createProvider
+  AgentLoop --> "1" RunStore : store
+  AgentLoop --> "1" BudgetGuard : budget
+  AgentLoop --> "1" RunEventSink : sink
+  AgentLoop ..> LoopContext : drive(lc)
+  AgentLoop ..> ToolCatalog : crea a ogni drive
+  AgentLoop ..> ParameterValidator : crea a ogni drive
+  AgentLoop ..> CostEstimator : stima costi
+  AgentLoop ..> ProviderError : ritenta se retryable
+  RunStore --> "1" RunEventSink : sink
+  CollectingSink ..|> RunEventSink
+
+  %% Collaboratori del run
+  LoopContext --> "1" ModelProvider : provider
+  LoopContext --> "1" McpToolGateway : gateway
+  ToolCatalog o-- DiscoveredTool : tools
+  McpToolGateway ..> DiscoveredTool : discover()
+
+  %% Provider dei modelli
+  AnthropicProvider ..|> ModelProvider
+  OpenAICompatibleProvider ..|> ModelProvider
+  OllamaProvider ..|> ModelProvider
+  MockProvider ..|> ModelProvider
+  UnavailableProvider ..|> ModelProvider
+  ModelProvider ..> ProviderError : errore normalizzato
+  ProviderCircuitBreaker ..> ModelProvider : wrap() avvolge
+  ProviderFactoryModule ..> AnthropicProvider : crea
+  ProviderFactoryModule ..> OpenAICompatibleProvider : crea
+  ProviderFactoryModule ..> OllamaProvider : crea
+  ProviderFactoryModule ..> MockProvider : crea
+  ProviderFactoryModule ..> UnavailableProvider : crea se manca la chiave
+
+  note for AgentLoop "checkStopBeforeModel valuta le condizioni di arresto: max_iterations, run_timeout, token_limit"
+  note for HarnessDeps "In agent-api/runtime.ts: createProvider = providerBreaker.wrap(createProvider(model, env))"

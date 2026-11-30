@@ -52,6 +52,30 @@ test.describe('gestionale', () => {
     }
   });
 
+  test('la pagina Architettura disegna tutti i diagrammi Mermaid, senza errori (FASE 13)', async ({ page }) => {
+    await page.goto('/architettura');
+    const titles = [
+      'Architettura dei componenti',
+      'Classi del server MCP',
+      "Classi dell'harness e dei fornitori AI",
+      'Sequenza del ciclo agentico (scenario ordine con conferma)',
+      "Stati di un'esecuzione dell'agente",
+      'Schema entità-relazioni',
+    ];
+    for (const t of titles) {
+      // Ogni diagramma diventa un SVG dentro un elemento con ruolo "img" e il titolo come nome accessibile.
+      await expect(page.getByRole('img', { name: t, exact: true }).locator('svg')).toBeVisible({ timeout: 30_000 });
+    }
+    await expect(page.getByRole('alert').filter({ hasText: 'non si può disegnare' })).toHaveCount(0);
+    // I diagrammi molto larghi si possono vedere a grandezza naturale, con scorrimento orizzontale.
+    const panel = page.locator('#diagramma-classi-harness-mmd');
+    const svg = panel.getByRole('img').locator('svg');
+    const fitted = (await svg.boundingBox())!.width;
+    await panel.getByRole('button', { name: /^Ingrandisci/ }).click();
+    await expect(panel.getByRole('button', { name: 'Adatta alla pagina' })).toBeVisible();
+    expect((await svg.boundingBox())!.width).toBeGreaterThan(fitted);
+  });
+
   test('la barra laterale compressa resta compressa dopo il ricaricamento', async ({ page }) => {
     await page.goto('/panoramica');
     await page.getByRole('button', { name: 'Comprimi la barra laterale' }).click();

@@ -1,14 +1,32 @@
-%% Architettura logica (bozza FASE 01)
+%% Architettura dei componenti e della pubblicazione — allineata al codice (FASE 13)
 flowchart LR
-  U([Utente / docente]) --> W[Web App Next.js 16<br/>UI gestionale + AI Assistant]
-  W -->|Server Actions| S
-  W -->|/api/agent SSE| H[Agent Harness<br/>ciclo · politiche · budget · conferme]
-  H -->|ModelProvider| P{{Provider AI<br/>Anthropic · OpenAI · Gemini · Ollama}}
-  H -->|MCP Client<br/>Streamable HTTP + JWT| M[MCP Server /api/mcp<br/>10 tool · guard conferme]
-  M --> S[Business Services]
-  S --> D[(PostgreSQL<br/>Neon 18 / Docker 17)]
+  U([Operatore / docente<br/>browser]) -->|pagine + Server Actions| W
+  U -->|"/api/agent, /api/confirmations (SSE)"| A
+
+  subgraph V["Vercel · progetto ai-business-agent · fra1"]
+    W[Interfaccia web Next.js 16<br/>gestionale, Assistente AI, Log, Test Center, Documentazione]
+    A[AgentApiService<br/>quote, budget, decisioni]
+    H[Agent Harness<br/>AgentLoop · BudgetGuard · condizioni di arresto]
+    G[McpToolGateway<br/>client MCP Streamable HTTP]
+    M["Server MCP /api/mcp<br/>10 tool (7 R, 3 W) · token JWT"]
+    X[executeWriteTool<br/>conferma umana lato server]
+    S[Business Services<br/>prodotti, magazzino, clienti, ordini, vendite]
+    T[Test Center<br/>18 scenari in sandbox]
+    C[[Cron giornaliero<br/>/api/cron/cleanup]]
+  end
+
+  W --> S
+  W --> A
+  A --> H
+  T --> H
+  H -->|ModelProvider| P{{Fornitori AI<br/>Anthropic · OpenAI · Gemini}}
+  H -.->|solo in locale| O{{Ollama<br/>qwen3.5:4b}}
+  H --> G
+  G -->|HTTP + JWT| M
+  M --> S
+  M --> X
+  X --> S
+  S --> D[(PostgreSQL<br/>Neon 18 in produzione<br/>Docker 17 in locale)]
   H -->|run, passi, ledger, budget| D
-  C[Confirmation System] --- M
-  C --- W
-  L[Logging & Audit] --- H
-  L --- M
+  C --> H
+  C --> D

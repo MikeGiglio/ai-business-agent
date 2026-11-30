@@ -91,7 +91,7 @@ Con `npm run dev` attivo:
   npm run test:e2e
   ```
 
-Le API dell'assistente sono descritte in [`docs/didattica/06-conferme-e-sicurezza.md`](docs/didattica/06-conferme-e-sicurezza.md). Le istruzioni complete per l'installazione da zero arrivano con la FASE 13.
+Le API dell'assistente sono descritte in [`docs/didattica/06-conferme-e-sicurezza.md`](docs/didattica/06-conferme-e-sicurezza.md). Le istruzioni complete, compresi Ollama e i problemi frequenti, sono in [`docs/01-architettura/installazione.md`](docs/01-architettura/installazione.md).
 
 ## Pubblicazione (Vercel + Neon)
 
@@ -99,7 +99,7 @@ L'app è pubblicata sul progetto Vercel `ai-business-agent` (team MG Production,
 
 Prerequisito: progetto collegato una volta con `npx vercel@latest link`, che crea la cartella `.vercel/`, ignorata da git.
 
-1. Genera i segreti di produzione mancanti. Restano in `.env.production.local`, ignorato da git, e non vengono mai stampati:
+1. Genera i segreti di produzione mancanti. Restano in `.env.deploy.local`, ignorato da git (non `.env.production.local`, che Next.js caricherebbe da solo anche in locale), e non vengono mai stampati:
    ```powershell
    npm run prod:env
    ```

@@ -150,3 +150,11 @@ describe('Test Center: confronto degli importi nelle risposte', () => {
     expect(mentionsAmount('Totale 1.960', 1960.42)).toBe(false);
   });
 });
+
+describe('larghezza naturale dei diagrammi Mermaid (FASE 13)', () => {
+  it("legge la larghezza dallo stile dell'SVG e la arrotonda per eccesso", async () => {
+    const { naturalWidth } = await import('@/components/app/mermaid-diagram');
+    expect(naturalWidth('<svg width="100%" style="max-width: 2345.2px;" viewBox="0 0 2345 800">')).toBe(2346);
+    expect(naturalWidth('<svg width="100%">')).toBeNull();
+  });
+});

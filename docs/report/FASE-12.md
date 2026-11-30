@@ -12,7 +12,7 @@
 | Progetto Vercel `ai-business-agent` nel team **MG Production** (piano Hobby), funzioni a Francoforte (`fra1`), cron giornaliero di pulizia alle 03:00 UTC | `vercel.json` |
 | Database **Neon** dedicato `ai-business-agent-db` (piano gratuito, `fra1`), creato dal Marketplace di Vercel e collegato **solo** all'ambiente Production; 4 migrazioni, 26 tabelle, dati fittizi | integrazione Vercel ↔ Neon |
 | Indirizzo pubblico ricavato dalle variabili **della piattaforma** (`VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL` nelle preview), mai dall'header `Host` (anti-SSRF); Ollama spento online se `OLLAMA_HOST` non è impostato | `src/config/env.ts` |
-| Script `npm run prod:env`: genera i segreti mancanti in `.env.production.local` (ignorato da git), chiede email e password dell'admin salvando **solo l'hash**, invia le variabili a Vercel passando i valori su stdin. Non stampa mai un valore | `scripts/prod-env.ts` |
+| Script `npm run prod:env`: genera i segreti mancanti in `.env.production.local` (ignorato da git; **rinominato `.env.deploy.local` nella FASE 13**, vedi quel report), chiede email e password dell'admin salvando **solo l'hash**, invia le variabili a Vercel passando i valori su stdin. Non stampa mai un valore | `scripts/prod-env.ts` |
 | Opzione `--prod` degli script (migrazioni, seed…): legge `.env.production.local` e `.env.vercel.local` invece di `.env.local` | `scripts/_env.ts` |
 | `.vercelignore`: nessun file `.env*` (tranne l'esempio), cartelle locali e risultati dei test finiscono nel pacchetto di deploy | `.vercelignore` |
 | Connessione al database con verifica completa del certificato (`sslmode=verify-full` esplicito) | `src/server/db/connection.ts` |
