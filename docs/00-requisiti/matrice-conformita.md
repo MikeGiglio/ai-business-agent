@@ -4,14 +4,14 @@ Documento **vivo**: si aggiorna alla fine di ogni fase. Ogni riga dice dove il r
 
 **Legenda stato:** ⏳ pianificato · 🔧 in corso · 🧪 verificato con prova tecnica · ✅ implementato e testato · ⚠️ attenzione / da chiarire
 
-Ultimo aggiornamento: **FASE 02 — 30/11/2026**
+Ultimo aggiornamento: **FASE 03 — 30/11/2026**
 
 ## A. Requisiti obbligatori della traccia (R)
 
 | ID | Requisito (fonte) | Implementazione prevista | Verifica | Documentazione | Stato |
 |---|---|---|---|---|---|
 | R01 | A0 Impresa, processo, compiti dell'agente | NovaDesk S.r.l. (fittizia, nome verificato); processo "evasione ordini e gestione magazzino" in back-office | Scenari 1–9 | Elaborato cap. 1–2, pagina Presentazione | ⏳ |
-| R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL 17 (Neon / Docker), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ⏳ |
+| R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL 17 (Neon / Docker), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB e seed (servizi in FASE 04) |
 | R03 | A2/O2 Server MCP a oggetti con schemi | `@modelcontextprotocol/server` 2.4.0, tool come classi TS, schemi Zod → JSON Schema 2020-12 | Integration `tools/list` | `tool-mcp.md`, classi UML | 🧪 spike A |
 | R04 | ≥ 4 tool, ≥ 1 di scrittura | 10 tool: 7 lettura, 3 scrittura | Test per tool | `tool-mcp.md` | ⏳ |
 | R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | 🧪 spike A |
@@ -22,12 +22,12 @@ Ultimo aggiornamento: **FASE 02 — 30/11/2026**
 | R10 | H5 Astrazione del modello | `ModelProvider` + adattatori Anthropic, OpenAI-compatibile, Ollama, Mock | Stessi scenari su ≥ 2 provider | Classi UML | 🧪 spike F (Ollama) |
 | R11 | Ciclo scritto dallo studente, niente framework | `agent-loop.ts`; ESLint e CI bloccano le dipendenze vietate | Controllo CI | Elaborato | ⏳ |
 | R12 | Modelli locali / gratuiti (raccomandazione) | Ollama `qwen3.5:4b` locale; `gemini-3.8-flash` gratuito | Scenari ripetuti su entrambi | Analisi costi | 🧪 spike F |
-| R13 | Niente dati reali | Seme fisso, email solo `@example.com/.org`, nome impresa verificato | CHECK SQL + test | `database.md` | ⏳ |
+| R13 | Niente dati reali | Seme fisso, email solo `@example.com/.org`, nome impresa verificato | CHECK SQL + test | `database.md` | ✅ vincolo email nel DB + test |
 | R14 | D1 Contesto e motivazioni | — | — | Elaborato | ⏳ |
 | R15 | D2 Casi d'uso UML | PlantUML | — | `docs/diagrams/use-case.puml` | 🔧 bozza |
 | R16 | D2 Classi UML MCP + harness | Mermaid `classDiagram` allineato al codice | Revisione FASE 14 | `docs/diagrams/` | ⏳ |
 | R17 | D2 Sequenza UML del ciclo | Mermaid `sequenceDiagram` (scenario 6) | Confronto con log reale | `docs/diagrams/sequenza-ciclo.mmd` | 🔧 bozza |
-| R18 | D2 Schema ER | Mermaid `erDiagram` allineato alle migrazioni | Controllo FASE 14 | `docs/diagrams/er.mmd` | ⏳ FASE 03 (generato dallo schema reale) |
+| R18 | D2 Schema ER | Mermaid `erDiagram` allineato alle migrazioni | Controllo FASE 14 | `docs/diagrams/er.mmd` | ✅ generato dallo schema (`npm run docs:er`) |
 | R19 | D3 Documentazione tool | Generata dal registro tool | Snapshot test | `tool-mcp.md`, pagina MCP Tools | 🔧 specifica |
 | R20 | D4 Git + README | GitHub (privato) | Installazione pulita FASE 14 | README | 🔧 Git locale + README base; push in attesa dell'accesso GitHub |
 | R21 | D5 Snippet commentati | `agent-loop.ts`, `create-order.tool.ts` | — | Elaborato, `docs/didattica` | ⏳ |
@@ -43,12 +43,12 @@ Ultimo aggiornamento: **FASE 02 — 30/11/2026**
 
 | ID | Correzione | Soluzione progettata | Verifica | Doc | Stato |
 |---|---|---|---|---|---|
-| C01 | Storico consumi AI indipendente da cancellazione/scadenza/reset delle sessioni | `ai_usage_ledger` solo-aggiunta **senza FK a cascata** verso sessioni e run; contatori di budget globali e per codice d'accesso fuori dalla sessione | Test: cancello sessione → il ledger resta invariato | `database.md` §6 | ⏳ |
+| C01 | Storico consumi AI indipendente da cancellazione/scadenza/reset delle sessioni | `ai_usage_ledger` solo-aggiunta **senza FK a cascata** verso sessioni e run; contatori di budget globali e per codice d'accesso fuori dalla sessione | Test: cancello sessione → il ledger resta invariato | `database.md` §6 | ✅ test integrazione |
 | C02 | Prenotazione atomica del budget | `budget_counters` + `budget_reservations`, `UPDATE … WHERE spent+reserved+x <= limit` in transazione su tutti gli ambiti | Test concorrente (10 richieste) | `harness-e-hitl.md` §8 | 🧪 spike E |
-| C03 | Nessun riferimento tra sessioni diverse | `session_id` in ogni tabella di sessione + **FK composte** `(session_id, x_id)` | Test: insert incrociato → errore 23503 | `database.md` §4 | ⏳ |
-| C04 | Conferma invalidata se cambiano i dati dell'anteprima | `preview_fingerprint` dai valori e dalle `version` delle righe; ricalcolo all'approvazione e dentro la transazione di scrittura | Test: modifico lo stock dopo l'anteprima → `CONFIRMATION_STALE` | `harness-e-hitl.md` §7.3 | ⏳ |
+| C03 | Nessun riferimento tra sessioni diverse | `session_id` in ogni tabella di sessione + **FK composte** `(session_id, x_id)` | Test: insert incrociato → errore 23503 | `database.md` §4 | ✅ 3 test integrazione |
+| C04 | Conferma invalidata se cambiano i dati dell'anteprima | `preview_fingerprint` dai valori e dalle `version` delle righe; ricalcolo all'approvazione e dentro la transazione di scrittura | Test: modifico lo stock dopo l'anteprima → `CONFIRMATION_STALE` | `harness-e-hitl.md` §7.3 | 🔧 versioni di riga ✅ (impronta in FASE 05) |
 | C05 | Idempotenza e recupero delle esecuzioni interrotte | `client_request_id`, lease sul run, diario dei passi con chiave univoca, scrittura idempotente per `confirmation_id` con risultato salvato, stato `interrupted` + ripresa | Test: crash simulato a metà scrittura, nuova chiamata → stesso risultato, nessun duplicato | `harness-e-hitl.md` §9 | 🧪 spike D (scoperta: idempotenza prima dei controlli) |
-| C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 dati verificati |
+| C06 | Modelli configurabili dinamicamente e verificati | Tabella `ai_models` (id, prezzi, fonte, data verifica, opzioni), verifica disponibilità via API `models` dei provider | Test admin + verifica reale | `verifiche-tecniche.md` §2 | 🔧 tabella `ai_models` + seed verificato |
 | C07 | Provider giù ≠ app giù | SDK caricati solo nell'harness, chiavi opzionali, interruttore per provider, health separata | Smoke test senza chiavi AI | `sicurezza.md` §4 | ⏳ |
 | C08 | Niente framework agentici | Regola ESLint `no-restricted-imports` + controllo dipendenze in CI | `tests/unit/eslint-boundaries.test.ts`, `npm run check:deps` | ADR-003 | ✅ |
 | C09 | Evidenze solo da esecuzioni reali | Tabelle dell'elaborato generate dall'export DB; spike con output salvato | Revisione FASE 14 | `docs/evidence/` | 🔧 (spike reali) |

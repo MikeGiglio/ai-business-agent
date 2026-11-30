@@ -1,0 +1,405 @@
+%% Diagramma ER generato automaticamente da scripts/export-er.ts a partire dallo schema Drizzle.
+%% NON modificare a mano: rigenerare con `npm run docs:er`.
+erDiagram
+  access_codes {
+    uuid id PK
+    varchar_80 label
+    char_64 code_hash
+    integer max_sessions
+    integer sessions_created
+    numeric_10_4 monthly_budget_usd
+    numeric_10_4 session_budget_usd
+    timestamp_with_time_zone expires_at "nullable"
+    boolean is_active
+    uuid created_by FK "nullable"
+    timestamp_with_time_zone created_at
+  }
+  agent_conversations {
+    uuid id PK
+    uuid session_id FK
+    uuid user_id FK
+    varchar_140 title
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  agent_messages {
+    uuid id PK
+    uuid session_id FK
+    uuid conversation_id FK
+    uuid run_id FK "nullable"
+    integer seq
+    message_role role
+    jsonb content
+    timestamp_with_time_zone created_at
+  }
+  agent_runs {
+    uuid id PK
+    uuid session_id FK
+    uuid conversation_id FK
+    uuid user_id FK
+    run_trigger trigger
+    uuid client_request_id
+    ai_provider provider
+    varchar_120 model_id
+    varchar_20 prompt_version
+    run_status status
+    stop_reason stop_reason "nullable"
+    integer iteration_count
+    jsonb limits
+    integer input_tokens
+    integer output_tokens
+    integer cache_read_tokens
+    numeric_14_6 estimated_cost_usd
+    usage_completeness usage_completeness
+    integer writes_proposed
+    uuid lease_owner "nullable"
+    timestamp_with_time_zone lease_expires_at "nullable"
+    timestamp_with_time_zone started_at
+    timestamp_with_time_zone finished_at "nullable"
+    integer duration_ms "nullable"
+    varchar_60 error_code "nullable"
+    varchar_500 error_message_safe "nullable"
+  }
+  agent_steps {
+    uuid id PK
+    uuid session_id FK
+    uuid run_id FK
+    integer seq
+    varchar_160 step_key
+    integer iteration
+    step_type type
+    step_status status
+    jsonb payload
+    integer duration_ms "nullable"
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone completed_at "nullable"
+  }
+  ai_cost_reconciliations {
+    uuid id PK
+    ai_provider provider
+    varchar_10 period
+    numeric_14_6 real_cost_usd
+    text source
+    text evidence_path "nullable"
+    text note "nullable"
+    uuid recorded_by FK "nullable"
+    timestamp_with_time_zone recorded_at
+  }
+  ai_models {
+    uuid id PK
+    ai_provider provider
+    varchar_120 model_id
+    varchar_120 display_name
+    model_tier tier
+    boolean enabled
+    boolean is_default
+    boolean supports_tools
+    integer context_window
+    integer max_output_tokens
+    integer default_max_output_tokens
+    jsonb pricing
+    text pricing_source_url "nullable"
+    date pricing_verified_at "nullable"
+    jsonb request_options
+    availability_status availability_status
+    timestamp_with_time_zone availability_checked_at "nullable"
+    text availability_detail "nullable"
+    text notes "nullable"
+    uuid updated_by FK "nullable"
+    timestamp_with_time_zone updated_at
+  }
+  ai_usage_ledger {
+    uuid id PK
+    timestamp_with_time_zone occurred_at
+    ai_provider provider
+    varchar_120 model_id
+    uuid session_id "nullable"
+    session_kind session_kind "nullable"
+    uuid access_code_id "nullable"
+    uuid run_id "nullable"
+    varchar_160 step_key "nullable"
+    call_status call_status
+    integer input_tokens "nullable"
+    integer output_tokens "nullable"
+    integer cache_read_tokens "nullable"
+    integer cache_write_tokens "nullable"
+    usage_source usage_source
+    jsonb pricing_snapshot "nullable"
+    numeric_14_6 estimated_cost_usd "nullable"
+    uuid reservation_id "nullable"
+    integer latency_ms "nullable"
+  }
+  app_settings {
+    varchar_80 key PK
+    jsonb value
+    uuid updated_by FK "nullable"
+    timestamp_with_time_zone updated_at
+  }
+  audit_logs {
+    bigint id PK
+    timestamp_with_time_zone occurred_at
+    actor_type actor_type
+    uuid actor_user_id FK "nullable"
+    uuid session_id "nullable"
+    varchar_80 action
+    varchar_60 entity_type "nullable"
+    text entity_id "nullable"
+    jsonb metadata
+    char_64 ip_hash "nullable"
+    varchar_80 request_id "nullable"
+  }
+  budget_counters {
+    budget_scope scope PK
+    text scope_ref PK
+    varchar_10 period PK
+    numeric_14_6 limit_usd
+    numeric_14_6 spent_usd
+    numeric_14_6 reserved_usd
+    timestamp_with_time_zone updated_at
+  }
+  budget_reservations {
+    uuid id PK
+    uuid run_id "nullable"
+    jsonb counter_keys
+    numeric_14_6 amount_usd
+    reservation_status status
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone expires_at
+    timestamp_with_time_zone settled_at "nullable"
+    numeric_14_6 actual_cost_usd "nullable"
+    uuid ledger_id "nullable"
+  }
+  categories {
+    uuid id PK
+    varchar_60 slug
+    varchar_80 name
+    text description "nullable"
+  }
+  customers {
+    uuid id PK
+    varchar_10 customer_code
+    customer_type customer_type
+    varchar_140 company_name "nullable"
+    varchar_60 first_name
+    varchar_60 last_name
+    citext email
+    varchar_80 city
+    char_2 province
+    varchar_40 region
+    boolean is_active
+    integer version
+    timestamp_with_time_zone created_at
+  }
+  demo_sessions {
+    uuid id PK
+    uuid user_id FK
+    uuid access_code_id FK "nullable"
+    session_kind kind
+    char_64 token_hash
+    session_status status
+    jsonb preferences
+    integer next_order_seq
+    integer data_version
+    integer reset_count
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone last_seen_at
+    timestamp_with_time_zone expires_at
+  }
+  inventory {
+    uuid session_id PK,FK
+    uuid product_id PK,FK
+    integer quantity_on_hand
+    integer reorder_level
+    varchar_20 location
+    integer version
+    timestamp_with_time_zone updated_at
+  }
+  inventory_movements {
+    uuid id PK
+    uuid session_id FK
+    uuid product_id FK
+    movement_type movement_type
+    integer quantity_delta
+    integer quantity_after
+    uuid order_id FK "nullable"
+    uuid tool_execution_id FK "nullable"
+    actor_type actor_type
+    varchar_300 reason "nullable"
+    timestamp_with_time_zone created_at
+  }
+  mcp_tool_executions {
+    uuid id PK
+    uuid session_id FK
+    uuid run_id FK "nullable"
+    varchar_200 correlation_id "nullable"
+    varchar_60 tool_name
+    tool_access access
+    tool_mode mode
+    jsonb arguments
+    char_64 arguments_hash
+    tool_outcome outcome
+    jsonb result "nullable"
+    varchar_60 error_code "nullable"
+    uuid confirmation_id FK "nullable"
+    integer duration_ms
+    timestamp_with_time_zone created_at
+  }
+  order_items {
+    uuid id PK
+    uuid session_id FK
+    uuid order_id FK
+    uuid product_id FK
+    integer quantity
+    numeric_10_2 unit_price
+    numeric_4_2 vat_rate
+    numeric_12_2 line_total
+  }
+  orders {
+    uuid id PK
+    uuid session_id FK
+    varchar_20 order_number
+    uuid customer_id FK
+    order_status status
+    order_channel channel
+    numeric_12_2 subtotal
+    numeric_12_2 vat_amount
+    numeric_12_2 total
+    varchar_500 notes "nullable"
+    uuid idempotency_key "nullable"
+    uuid confirmation_id FK "nullable"
+    integer version
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+    timestamp_with_time_zone cancelled_at "nullable"
+    varchar_300 cancellation_reason "nullable"
+  }
+  pending_confirmations {
+    uuid id PK
+    uuid session_id FK
+    uuid user_id FK
+    uuid run_id FK "nullable"
+    varchar_120 tool_call_id "nullable"
+    varchar_60 tool_name
+    jsonb arguments
+    char_64 arguments_hash
+    jsonb preview
+    jsonb preview_snapshot
+    char_64 preview_fingerprint
+    confirmation_status status
+    char_64 token_hash "nullable"
+    jsonb result "nullable"
+    text invalidated_reason "nullable"
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone expires_at
+    timestamp_with_time_zone decided_at "nullable"
+    actor_type decided_by_actor "nullable"
+    timestamp_with_time_zone consumed_at "nullable"
+  }
+  products {
+    uuid id PK
+    varchar_12 sku
+    varchar_140 name
+    text description
+    uuid category_id FK
+    varchar_60 brand
+    numeric_10_2 unit_price
+    numeric_4_2 vat_rate
+    jsonb attributes
+    boolean is_active
+    integer version
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  rate_limit_counters {
+    text key PK
+    timestamp_with_time_zone window_start PK
+    integer count
+  }
+  test_executions {
+    uuid id PK
+    varchar_10 scenario_id FK
+    uuid run_id "nullable"
+    uuid sandbox_session_id FK "nullable"
+    uuid triggered_by FK "nullable"
+    ai_provider provider
+    varchar_120 model_id
+    test_status status
+    jsonb assertion_results
+    text final_answer "nullable"
+    text_array tools_invoked
+    integer iterations
+    integer input_tokens "nullable"
+    integer output_tokens "nullable"
+    numeric_14_6 estimated_cost_usd "nullable"
+    integer duration_ms
+    app_environment environment
+    varchar_40 git_sha "nullable"
+    jsonb log_snapshot
+    jsonb evidence
+    timestamp_with_time_zone started_at
+    timestamp_with_time_zone finished_at
+  }
+  test_scenarios {
+    varchar_10 id PK
+    varchar_160 title
+    test_category category
+    text prompt
+    text initial_conditions
+    jsonb setup
+    text expected_outcome
+    jsonb assertions
+    confirmation_policy confirmation_policy
+    jsonb limits_override "nullable"
+    jsonb fault_injection "nullable"
+    char_64 definition_hash
+    boolean is_active
+    timestamp_with_time_zone updated_at
+  }
+  users {
+    uuid id PK
+    user_role role
+    varchar_80 display_name
+    citext email "nullable"
+    text password_hash "nullable"
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone last_login_at "nullable"
+  }
+  users ||--o{ access_codes : "created_by"
+  demo_sessions ||--|{ agent_conversations : "session_id"
+  demo_sessions ||--|{ agent_conversations : "session_id, user_id"
+  demo_sessions ||--|{ agent_messages : "session_id"
+  agent_conversations ||--|{ agent_messages : "session_id, conversation_id"
+  agent_runs ||--o{ agent_messages : "session_id, run_id"
+  demo_sessions ||--|{ agent_runs : "session_id"
+  agent_conversations ||--|{ agent_runs : "session_id, conversation_id"
+  demo_sessions ||--|{ agent_runs : "session_id, user_id"
+  demo_sessions ||--|{ agent_steps : "session_id"
+  agent_runs ||--|{ agent_steps : "session_id, run_id"
+  users ||--o{ ai_cost_reconciliations : "recorded_by"
+  users ||--o{ ai_models : "updated_by"
+  users ||--o{ app_settings : "updated_by"
+  users ||--o{ audit_logs : "actor_user_id"
+  users ||--|{ demo_sessions : "user_id"
+  access_codes ||--o{ demo_sessions : "access_code_id"
+  demo_sessions ||--|{ inventory : "session_id"
+  products ||--|{ inventory : "product_id"
+  demo_sessions ||--|{ inventory_movements : "session_id"
+  inventory ||--|{ inventory_movements : "session_id, product_id"
+  orders ||--o{ inventory_movements : "session_id, order_id"
+  mcp_tool_executions ||--o{ inventory_movements : "session_id, tool_execution_id"
+  demo_sessions ||--|{ mcp_tool_executions : "session_id"
+  agent_runs ||--o{ mcp_tool_executions : "session_id, run_id"
+  pending_confirmations ||--o{ mcp_tool_executions : "session_id, confirmation_id"
+  demo_sessions ||--|{ order_items : "session_id"
+  products ||--|{ order_items : "product_id"
+  orders ||--|{ order_items : "session_id, order_id"
+  demo_sessions ||--|{ orders : "session_id"
+  customers ||--|{ orders : "customer_id"
+  pending_confirmations ||--o{ orders : "session_id, confirmation_id"
+  demo_sessions ||--|{ pending_confirmations : "session_id"
+  agent_runs ||--o{ pending_confirmations : "session_id, run_id"
+  demo_sessions ||--|{ pending_confirmations : "session_id, user_id"
+  categories ||--|{ products : "category_id"
+  test_scenarios ||--|{ test_executions : "scenario_id"
+  demo_sessions ||--o{ test_executions : "sandbox_session_id"
+  users ||--o{ test_executions : "triggered_by"

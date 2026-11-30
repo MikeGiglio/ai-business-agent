@@ -20,6 +20,7 @@ La traccia del PW 26 chiede di indicare l'uso di assistenti AI sia per la progra
 | 30/11/2026 | 01 | Prove tecniche A–F: MCP v2 in Next 16, `_meta`, autenticazione, transazioni concorrenti, budget atomico, tool calling Ollama | Autorizzazione a procedere in autonomia | `spikes/` con codice e output reali (`spike-*-result.json`) | Rieseguire almeno uno spike per comprenderlo |
 | 30/11/2026 | 01 | Integrazione delle 10 correzioni obbligatorie nella progettazione (v1.1): DB, harness, HITL, sicurezza, ADR, scenari, bozze dei diagrammi | Correzioni C01–C10 | `docs/01-architettura/*`, `docs/adr/README.md`, `docs/diagrams/*`, matrice | Leggere `harness-e-hitl.md` e `database.md` |
 | 30/11/2026 | 02 | Scaffold del repository: Next 16, TS 6 strict, Tailwind 4, shadcn, ESLint con divieti e confini, Vitest, Docker Compose, validazione env, CI, README | Autorizzazione a procedere | Codice di configurazione, test di confine, report FASE 02 | Verificare `npm run check` sulla propria macchina |
+| 30/11/2026 | 03 | Schema Drizzle (26 tabelle, FK composte, trigger), migrazioni, catalogo fittizio, generatore deterministico, seed, test di integrazione su Postgres reale, ER generato dallo schema | Correzioni C01, C03, C04, C06 | `src/server/db/**`, `drizzle/`, `tests/**`, `docs/diagrams/er.mmd`, guida didattica 01 | Studiare `docs/didattica/01-database.md` ed eseguire l'esercizio |
 
 ## Cosa l'assistente **non** ha fatto
 

@@ -152,7 +152,7 @@ Seme fisso e data di riferimento fissa (`2026-11-30`), così gli scenari di test
 | Ordini | ~250 negli ultimi 12 mesi (~700 righe) | per sessione |
 | Movimenti | ~1.000 | per sessione |
 
-**Dati piantati per i test:** `MON-0001` con 40 pezzi; prodotti esauriti e sotto soglia; due clienti "Rossi" (richiesta ambigua); `ORD-2026-00042` consegnato; `ORD-2026-00120` confermato (annullabile); un ordine spedito (non annullabile); un prodotto con un testo di prompt injection nella descrizione (scenario 16). Una sessione occupa circa 2.000 righe.
+**Dati piantati per i test:** `MON-0001` con 40 pezzi; prodotti esauriti e sotto soglia; due clienti "Rossi" (richiesta ambigua); `ORD-2026-00042` consegnato; `ORD-2026-00238` confermato (annullabile); un ordine spedito (non annullabile); un prodotto con un testo di prompt injection nella descrizione (scenario 16). Una sessione occupa circa 2.000 righe.
 
 ## 8. Migrazioni
 
