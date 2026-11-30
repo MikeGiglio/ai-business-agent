@@ -48,7 +48,8 @@
    - Effetti: il server locale ha creato nel database **locale** un codice d'accesso con l'hash del codice di produzione, poi eliminato (0 sessioni create). Nessun dato è uscito dal PC; il database di produzione e Vercel non sono stati toccati. Le variabili del database stanno in `.env.vercel.local`, che Next.js non carica, quindi la build locale ha sempre usato il database locale.
    - Correzione: il file si chiama ora `.env.deploy.local`, un nome che Next.js non legge. Script, README e guida 10 sono aggiornati; il report della FASE 12 ha una nota.
 2. **Documentazione dei tool non aggiornata.** `docs/tools/README.md` non riportava i campi `relaxed_match` e `hint` aggiunti alla ricerca prodotti nella FASE 11. Rigenerata con `npm run docs:tools`.
-3. **Diagrammi larghi illeggibili.** La pagina stringeva ogni diagramma alla larghezza dello schermo e quelli delle classi diventavano minuscoli. Il diagramma MCP ora è disposto dall'alto in basso; per gli altri c'è «Ingrandisci».
+3. **Evidenze della FASE 11 riscritte dai test.** I test end-to-end salvavano le schermate direttamente in `docs/evidence/fase-11/e2e/`, quindi ogni nuova esecuzione le riscriveva. Le 5 schermate cambiate sono state ripristinate dal tag `fase-12`. Ora le schermate vanno in `.playwright/shots` (ignorata da git); per salvarle come evidenze di una fase si usa `E2E_SHOTS=docs/evidence/fase-XX/e2e`.
+4. **Diagrammi larghi illeggibili.** La pagina stringeva ogni diagramma alla larghezza dello schermo e quelli delle classi diventavano minuscoli. Il diagramma MCP ora è disposto dall'alto in basso; per gli altri c'è «Ingrandisci».
 
 ## Limiti noti
 

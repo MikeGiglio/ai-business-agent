@@ -4,7 +4,9 @@ import { expect, test } from '@playwright/test';
  * Scritture MANUALI dall'interfaccia (FASE 09): anteprima calcolata dal server → conferma → dati aggiornati.
  * È lo stesso principio della conferma umana dell'agente, applicato all'operatore.
  */
-const SHOTS = 'docs/evidence/fase-11/e2e';
+// Le schermate vanno in una cartella di lavoro: per salvarle come evidenze di una fase, E2E_SHOTS=docs/evidence/fase-XX/e2e.
+// Così una nuova esecuzione non riscrive le evidenze di una fase già chiusa.
+const SHOTS = process.env.E2E_SHOTS ?? '.playwright/shots';
 
 test('rettifica di magazzino: anteprima prima/dopo, conferma, giacenza aggiornata', async ({ page }) => {
   await page.goto('/magazzino?q=ACC-0002');

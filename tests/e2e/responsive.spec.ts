@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 /** Telefono (progetto "telefono", Pixel 7): menu a pannello, pagine leggibili senza la barra laterale. */
-const SHOTS = 'docs/evidence/fase-11/e2e';
+// Le schermate vanno in una cartella di lavoro: per salvarle come evidenze di una fase, E2E_SHOTS=docs/evidence/fase-XX/e2e.
+// Così una nuova esecuzione non riscrive le evidenze di una fase già chiusa.
+const SHOTS = process.env.E2E_SHOTS ?? '.playwright/shots';
 
 test('su telefono la navigazione si apre dal menu e porta alle sezioni', async ({ page }) => {
   await page.goto('/panoramica');

@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 /** Percorsi principali dell'interfaccia (FASE 11, R25): ogni sezione si apre, protezione dell'accesso, preferenze. */
-const SHOTS = 'docs/evidence/fase-11/e2e';
+// Le schermate vanno in una cartella di lavoro: per salvarle come evidenze di una fase, E2E_SHOTS=docs/evidence/fase-XX/e2e.
+// Così una nuova esecuzione non riscrive le evidenze di una fase già chiusa.
+const SHOTS = process.env.E2E_SHOTS ?? '.playwright/shots';
 
 const SECTIONS = [
   { label: 'Panoramica', h1: 'Panoramica', slug: 'panoramica' },
