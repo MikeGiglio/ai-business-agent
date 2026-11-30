@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { redact } from '@/server/logging/logger';
 import { canonicalHash, canonicalJson } from '@/server/lib/canonical-json';
+import { withVerifiedTls } from '@/server/db/connection';
 import { hashPassword, verifyPassword } from '@/server/security/crypto';
 import { centsToDecimal, toCents, vatCents } from '@/server/services/money';
 
@@ -67,5 +68,22 @@ describe('calcoli monetari in centesimi', () => {
     expect(toCents('0.1') + toCents('0.2')).toBe(toCents('0.3'));
     expect(centsToDecimal(176_290)).toBe('1762.90');
     expect(vatCents(144_500, 22)).toBe(31_790);
+  });
+});
+
+describe('connessione TLS al database', () => {
+  it("trasforma sslmode=require in verify-full e lascia intatti gli altri parametri", () => {
+    const out = new URL(withVerifiedTls('postgresql://u:p@ep-x-pooler.eu-central-1.aws.neon.tech/db?sslmode=require&channel_binding=require'));
+    expect(out.searchParams.get('sslmode')).toBe('verify-full');
+    expect(out.searchParams.get('channel_binding')).toBe('require');
+    expect(out.password).toBe('p');
+  });
+
+  it('non tocca URL senza sslmode (Postgres locale), con verify-full o non validi', () => {
+    const local = 'postgres://aba:aba_local_dev@127.0.0.1:55432/aba';
+    expect(withVerifiedTls(local)).toBe(local);
+    const full = 'postgres://u:p@h/db?sslmode=verify-full';
+    expect(withVerifiedTls(full)).toBe(full);
+    expect(withVerifiedTls('non-un-url')).toBe('non-un-url');
   });
 });
