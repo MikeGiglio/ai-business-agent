@@ -43,6 +43,7 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 
 ### ADR-006 — Conferma su due livelli
 **Contesto:** la conferma non deve essere aggirabile né simulabile dal modello. **Decisione:** l'harness sospende prima delle scritture (requisito H3); il server MCP rifiuta qualsiasi scrittura senza un token monouso valido, ricevuto in `_meta` (spike B), legato a sessione, utente, tool, hash degli argomenti e impronta dei dati. **Scartate:** conferma solo nell'harness (aggirabile chiamando MCP direttamente); elicitation/MRTR di MCP (dipende dal client e la traccia assegna la conferma all'harness). **Conseguenze:** sicurezza verificabile con test diretti sull'endpoint.
+*Aggiornamento FASE 05:* il token è `HMAC-SHA256(segreto del server, id conferma)` invece di un valore casuale. Il motivo è che l'harness deve poterlo ricalcolare per un retry idempotente dopo un crash (C05). Nel DB c'è solo `sha256(token)`; il modello non lo vede né lo può calcolare; da solo non basta, perché serve anche lo stato `approved`.
 
 ### ADR-007 — Isolamento per sessione con FK composte
 **Decisione:** `session_id` su tutti i dati che cambiano, FK composte `(session_id, id)`, anagrafiche condivise in sola lettura, ripristino con cancellazione e nuovo seed della sola sessione. **Scartate:** branch Neon per sessione (limite di 10 branch, non riproducibile in locale); uno schema per sessione. **Conseguenze:** il database stesso impedisce i riferimenti tra sessioni (C03).

@@ -30,13 +30,19 @@
     "db:setup": "npm run db:migrate && npm run db:seed",
     "db:studio": "drizzle-kit studio",
     "docs:er": "tsx scripts/export-er.ts",
-    "admin:hash": "tsx scripts/admin-hash.ts"
+    "admin:hash": "tsx scripts/admin-hash.ts",
+    "docs:tools": "tsx scripts/export-tools-doc.ts",
+    "mcp:smoke": "tsx scripts/mcp-smoke.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
     "@vercel/functions": "3.12.0",
+    "ajv": "8.20.0",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "drizzle-orm": "0.45.4",
+    "jose": "6.2.18",
     "lucide-react": "1.84.0",
     "next": "16.4.6",
     "pg": "8.23.1",

@@ -19,7 +19,7 @@ export interface ProductListItem {
   sku: string;
   name: string;
   category: string;
-  categorySlug: string;
+  category_slug: string;
   brand: string;
   unit_price: number;
   vat_rate: number;
@@ -64,7 +64,7 @@ export class ProductService {
       sku: r.sku,
       name: r.name,
       category: r.category,
-      categorySlug: r.categorySlug,
+      category_slug: r.categorySlug,
       brand: r.brand,
       unit_price: Number(r.unitPrice),
       vat_rate: Number(r.vatRate),

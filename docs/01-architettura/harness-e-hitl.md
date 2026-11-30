@@ -116,7 +116,7 @@ resumeAfterDecision(run, decisione):
 4. Il run va in `awaiting_confirmation`. La UI mostra **l'anteprima del server, non il testo del modello**, con un conto alla rovescia e i pulsanti Approva/Rifiuta. La chat è bloccata.
 5. `POST /api/confirmations/:id` (cookie di sessione + controllo Origin):
    - ricalcola l'impronta: se i dati sono cambiati → stato `invalidated`, risposta "anteprima non più valida";
-   - se approva → genera un token casuale a 256 bit, salva solo il suo hash, stato `approved`;
+   - se approva → calcola il token come **HMAC-SHA256 dell'id della conferma con il segreto del server**, salva solo il suo hash, stato `approved`. *Modifica della FASE 05:* un numero casuale non sarebbe ricalcolabile dall'harness dopo un crash; l'HMAC sì, e il modello non può calcolarlo perché non conosce il segreto;
    - se rifiuta → stato `rejected`.
 6. L'harness riprende ed esegue il tool con `_meta["it.novadesk/confirmationToken"]`.
 7. Il server, **dentro la transazione di scrittura**:

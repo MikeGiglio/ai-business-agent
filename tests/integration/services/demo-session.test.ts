@@ -64,18 +64,16 @@ describe('sessioni demo', () => {
     const code = `PUR-${crypto.randomUUID().slice(0, 8)}`;
     await svc.ensureBootstrapCode(code);
     const s = await svc.createFromAccessCode(code);
-    await h.db
-      .insert(aiUsageLedger)
-      .values({
-        provider: 'mock',
-        modelId: 'mock-scripted',
-        sessionId: s.sessionId,
-        callStatus: 'success',
-        usageSource: 'reported',
-        inputTokens: 10,
-        outputTokens: 5,
-        estimatedCostUsd: '0',
-      });
+    await h.db.insert(aiUsageLedger).values({
+      provider: 'mock',
+      modelId: 'mock-scripted',
+      sessionId: s.sessionId,
+      callStatus: 'success',
+      usageSource: 'reported',
+      inputTokens: 10,
+      outputTokens: 5,
+      estimatedCostUsd: '0',
+    });
     await h.db
       .update(demoSessions)
       .set({ createdAt: new Date(Date.now() - 10 * 86_400_000), expiresAt: new Date(Date.now() - 1000) })
