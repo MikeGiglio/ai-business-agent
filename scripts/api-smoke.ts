@@ -274,11 +274,11 @@ if (readOutcome) {
 out(`   budget: ${JSON.stringify(await (await call('/api/agent/budget')).json())}`);
 
 // 10. Uscita: la sessione viene revocata sul server, il vecchio cookie non vale più (audit FASE 14)
-out("\n10) Uscita e riuso del vecchio cookie");
+out('\n10) Uscita e riuso del vecchio cookie');
 const oldCookie = cookie;
 expectCheck('POST /api/auth/logout', 200, (await call('/api/auth/logout', { method: 'POST' })).status);
 cookie = oldCookie;
-expectCheck('Vecchio cookie dopo l\'uscita', 401, (await call('/api/agent/budget')).status);
+expectCheck("Vecchio cookie dopo l'uscita", 401, (await call('/api/agent/budget')).status);
 
 const passed = checks.filter((c) => c.ok).length;
 out(`\nControlli superati: ${passed}/${checks.length}`);

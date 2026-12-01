@@ -1,0 +1,15 @@
+﻿Controlli sul sito pubblicato — 2026-12-01T01:54:29.588Z — https://ai-business-agent-lime.vercel.app
+✅ pagina d'ingresso — HTTP 200 /
+✅ Strict-Transport-Security — max-age=63072000; includeSubDomains; preload
+✅ Content-Security-Policy — presente
+✅ X-Content-Type-Options — nosniff
+✅ X-Frame-Options o frame-ancestors — DENY
+✅ Referrer-Policy — strict-origin-when-cross-origin
+✅ X-Powered-By nascosto
+✅ segreti di produzione nel browser — 6 segreti cercati in 13 file JavaScript e nella pagina: 0 trovati
+✅ health pubblica
+✅ MCP senza token → 401 — HTTP 401
+✅ cron senza segreto → 401 — HTTP 401
+✅ avvio agente senza sessione → 401 — HTTP 401
+✅ accesso da un'altra origine (CSRF) → 403 — HTTP 403
+✅ pagina interna senza sessione → reindirizzamento — HTTP 307

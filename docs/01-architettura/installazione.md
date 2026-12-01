@@ -93,7 +93,7 @@ Nell'Assistente AI scegli "Ollama · qwen3.5:4b". Il costo è 0 $.
 | Comando | Cosa verifica | Serve |
 |---|---|---|
 | `npm run check` | lint (con il divieto dei framework agentici), tipi, dipendenze vietate, test unitari | — |
-| `npm run test:integration` | 115 test su PostgreSQL reale (database `aba_test`) | `npm run db:up` |
+| `npm run test:integration` | 116 test su PostgreSQL reale (database `aba_test`) | `npm run db:up` |
 | `npm run test:e2e` | 15 test dell'interfaccia con Playwright, senza chiamare modelli | Chrome + `npm run build` e `npm run start` |
 | `npm run mcp:smoke` | chiamate HTTP reali al server MCP | `npm run dev` |
 | `npm run api:smoke` | API web: sessione, streaming, conferma umana, sicurezza | `npm run dev` |

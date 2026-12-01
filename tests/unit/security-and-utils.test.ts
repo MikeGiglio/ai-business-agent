@@ -72,8 +72,12 @@ describe('calcoli monetari in centesimi', () => {
 });
 
 describe('connessione TLS al database', () => {
-  it("trasforma sslmode=require in verify-full e lascia intatti gli altri parametri", () => {
-    const out = new URL(withVerifiedTls('postgresql://u:p@ep-x-pooler.eu-central-1.aws.neon.tech/db?sslmode=require&channel_binding=require'));
+  it('trasforma sslmode=require in verify-full e lascia intatti gli altri parametri', () => {
+    const out = new URL(
+      withVerifiedTls(
+        'postgresql://u:p@ep-x-pooler.eu-central-1.aws.neon.tech/db?sslmode=require&channel_binding=require',
+      ),
+    );
     expect(out.searchParams.get('sslmode')).toBe('verify-full');
     expect(out.searchParams.get('channel_binding')).toBe('require');
     expect(out.password).toBe('p');

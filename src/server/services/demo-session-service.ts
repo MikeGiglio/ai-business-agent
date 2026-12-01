@@ -50,7 +50,13 @@ export class DemoSessionService {
       await tx
         .update(accessCodes)
         .set({ isActive: false })
-        .where(and(eq(accessCodes.label, label), eq(accessCodes.isActive, true), sql`${accessCodes.codeHash} <> ${codeHash}`));
+        .where(
+          and(
+            eq(accessCodes.label, label),
+            eq(accessCodes.isActive, true),
+            sql`${accessCodes.codeHash} <> ${codeHash}`,
+          ),
+        );
     });
   }
 

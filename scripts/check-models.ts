@@ -29,10 +29,7 @@ try {
   // Cartella di lavoro ignorata da git (FASE 14): per un'evidenza di fase, SMOKE_DIR=docs/evidence/fase-XX.
   const dir = process.env.SMOKE_DIR ?? '.playwright/smoke';
   mkdirSync(dir, { recursive: true });
-  writeFileSync(
-    `${dir}/models-check.json`,
-    JSON.stringify({ checked_at: new Date().toISOString(), results }, null, 2),
-  );
+  writeFileSync(`${dir}/models-check.json`, JSON.stringify({ checked_at: new Date().toISOString(), results }, null, 2));
 } finally {
   await pool.end();
 }

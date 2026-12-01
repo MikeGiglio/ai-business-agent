@@ -28,6 +28,7 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 | ADR-022 | Log: tre registri collegati, esportazione, costi reali separati |
 | ADR-023 | Test Center: scenari in codice, sandbox, asserzioni oggettive, guasti simulati firmati |
 | ADR-024 | Pubblicazione: Vercel nel team MG Production, Neon dal Marketplace, deploy da riga di comando |
+| ADR-025 | Content-Security-Policy senza nonce |
 
 ---
 
@@ -184,5 +185,18 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 **Conseguenze:**
 - l'app online funziona anche senza chiavi AI (C07): gestionale, MCP, log, Test Center e documentazione sono consultabili;
 - ogni deploy dichiara il commit da cui nasce;
-- Neon ha creato PostgreSQL 18.7 mentre in locale c'è la 17 (ADR-008): l'allineamento si fa nella FASE 14.
+- Neon ha creato PostgreSQL 18.7 mentre in locale c'era la 17 (ADR-008): allineati nella FASE 14 (Docker e CI sulla 18).
 
+### ADR-025 — Content-Security-Policy senza nonce
+**Contesto:** la guida di sicurezza prometteva un header CSP, ma l'audit della FASE 14 ha trovato che non veniva inviato. L'app mostra testo scritto da un modello e diagrammi disegnati nel browser: una CSP limita i danni se un giorno un contenuto riuscisse a inserire uno script.
+
+**Decisione:** CSP statica in `next.config.ts`, nella forma "senza nonce" della guida di Next.js 16: `default-src 'self'`, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, immagini `self`/`data:`/`blob:`; `'unsafe-inline'` per gli script di avvio di Next.js e per gli stili di Mermaid; `'unsafe-eval'` solo in sviluppo; `upgrade-insecure-requests` solo su Vercel.
+
+**Scartate:**
+- CSP con nonce: obbliga a rendere dinamiche tutte le pagine (niente pagine statiche) e richiede un `proxy` che generi il nonce a ogni richiesta. Più costo e complessità per un'app dimostrativa;
+- CSP con hash (SRI): in Next.js 16 è ancora sperimentale.
+
+**Conseguenze:**
+- il browser può parlare solo con questo sito, non carica plugin, non accetta form verso altri siti e l'app non può essere incorniciata;
+- `'unsafe-inline'` negli script lascia aperta la porta a uno script in linea iniettato: la difesa principale contro l'XSS resta il rendering senza HTML grezzo delle risposte del modello (sicurezza.md);
+- un test end-to-end controlla che la policy sia inviata e che nessuna pagina la violi, diagrammi Mermaid compresi.
