@@ -69,6 +69,10 @@ test.describe('gestionale', () => {
       await expect(page.getByRole('img', { name: t, exact: true }).locator('svg')).toBeVisible({ timeout: 30_000 });
     }
     await expect(page.getByRole('alert').filter({ hasText: 'non si può disegnare' })).toHaveCount(0);
+    // Casi d'uso: immagine SVG esportata da PlantUML, mostrata come <img> e caricata davvero.
+    const useCase = page.getByRole('img', { name: "Casi d'uso", exact: true });
+    await expect(useCase).toBeVisible();
+    expect(await useCase.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     // I diagrammi molto larghi si possono vedere a grandezza naturale, con scorrimento orizzontale.
     const panel = page.locator('#diagramma-classi-harness-mmd');
     const svg = panel.getByRole('img').locator('svg');

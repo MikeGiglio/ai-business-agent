@@ -1,6 +1,6 @@
 # Report FASE 13 — Documentazione e diagrammi
 
-**Data:** 01/12/2026 · **Esito:** ✅ **superata**, salvo l'immagine SVG dei casi d'uso (limite 1).
+**Data:** 01/12/2026 · **Esito:** ✅ **superata**.
 
 ## Deliverable
 
@@ -53,8 +53,6 @@
 
 ## Limiti noti
 
-1. **Casi d'uso senza immagine.** Sul PC non c'è uno strumento PlantUML (né Java né Graphviz). Il sorgente è aggiornato e la pagina lo mostra come testo. Per l'SVG servono:
-   - l'immagine Docker ufficiale di PlantUML, da scaricare: richiede il permesso dello studente;
-   - oppure il server pubblico di PlantUML, che riceverebbe il testo del diagramma (dati fittizi).
+1. **Casi d'uso: esportazione con un servizio esterno.** Sul PC non c'è uno strumento PlantUML (né Java né Graphviz). Lo studente ha scelto il server pubblico di PlantUML invece di scaricare l'immagine Docker. `npm run docs:plantuml` (`scripts/export-plantuml.ts`) invia **solo il testo del diagramma** (nomi di casi d'uso e attori di un'impresa fittizia) a www.plantuml.com e salva `docs/diagrams/use-case.svg`. Il file non contiene script, e la pagina lo mostra comunque come `<img>`, che non può eseguirne. Questo aggiornamento è arrivato dopo il tag `fase-13`, nel commit successivo.
 2. **Le note su più righe** nei diagrammi delle classi vengono mostrate su una riga sola dalla versione di Mermaid in uso. Il contenuto resta leggibile.
 3. **Snippet commentati (R21)** e **testo dell'elaborato**: FASE 15.

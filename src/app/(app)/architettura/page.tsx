@@ -34,7 +34,7 @@ const INFO: Record<string, { title: string; text: string }> = {
   },
   'use-case.puml': {
     title: "Casi d'uso",
-    text: "Sorgente PlantUML: Mermaid non ha un diagramma dei casi d'uso stabile.",
+    text: "Disegnato con PlantUML (Mermaid non ha un diagramma dei casi d'uso stabile) ed esportato in SVG con npm run docs:plantuml.",
   },
 };
 
@@ -74,12 +74,17 @@ export default async function ArchitecturePage() {
           <Panel key={d.name} id={`diagramma-${d.name.replace(/\W/g, '-')}`} title={info.title} description={info.text}>
             {d.kind === 'mermaid' ? (
               <MermaidDiagram source={d.source} title={info.title} />
+            ) : d.svgDataUrl ? (
+              <div className="overflow-x-auto">
+                {/* eslint-disable-next-line @next/next/no-img-element -- SVG locale in data URL, non serve l'ottimizzazione */}
+                <img src={d.svgDataUrl} alt={info.title} className="mx-auto h-auto max-w-full" />
+              </div>
             ) : (
               <pre className="max-h-96 overflow-auto rounded-md bg-raised p-3 font-mono text-[12px] leading-5">
                 {d.source}
               </pre>
             )}
-            {d.kind === 'mermaid' && (
+            {(d.kind === 'mermaid' || d.svgDataUrl) && (
               <details className="mt-3">
                 <summary className="cursor-pointer text-[13px] text-muted-foreground hover:text-foreground">
                   Sorgente ({d.name})

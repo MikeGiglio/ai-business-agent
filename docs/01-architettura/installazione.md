@@ -96,6 +96,7 @@ Nell'Assistente AI scegli "Ollama · qwen3.5:4b". Il costo è 0 $.
 | `npm run mcp:smoke` | chiamate HTTP reali al server MCP | `npm run dev` |
 | `npm run api:smoke` | API web: sessione, streaming, conferma umana, sicurezza | `npm run dev` |
 | `npm run scenarios -- --provider ollama --model qwen3.5:4b --repeat 3` | i 18 scenari con un modello reale; salva le evidenze | `npm run dev` + Ollama |
+| `npm run docs:plantuml` | riesporta in SVG i casi d'uso (invia il testo del diagramma al server pubblico di PlantUML) | Internet |
 
 ## 8. Agente da riga di comando
 

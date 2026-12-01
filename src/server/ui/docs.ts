@@ -63,6 +63,8 @@ export interface DiagramFile {
   name: string;
   kind: 'mermaid' | 'plantuml';
   source: string;
+  /** Solo PlantUML: immagine esportata con `npm run docs:plantuml` (stesso nome, estensione .svg), se esiste. */
+  svgDataUrl?: string;
 }
 
 export async function listDiagrams(): Promise<DiagramFile[]> {
@@ -74,10 +76,19 @@ export async function listDiagrams(): Promise<DiagramFile[]> {
     return [];
   }
   return Promise.all(
-    files.map(async (f) => ({
-      name: f,
-      kind: f.endsWith('.mmd') ? ('mermaid' as const) : ('plantuml' as const),
-      source: await readFile(path.join(dir, f), 'utf8'),
-    })),
+    files.map(async (f) => {
+      const kind = f.endsWith('.mmd') ? ('mermaid' as const) : ('plantuml' as const);
+      const source = await readFile(path.join(dir, f), 'utf8');
+      if (kind === 'mermaid') return { name: f, kind, source };
+      // L'SVG viene mostrato come <img> (data URL): un'immagine non può eseguire script, anche se il file
+      // arriva da un servizio esterno.
+      const svg = await readFile(path.join(dir, f.replace(/\.puml$/, '.svg'))).catch(() => null);
+      return {
+        name: f,
+        kind,
+        source,
+        ...(svg ? { svgDataUrl: `data:image/svg+xml;base64,${svg.toString('base64')}` } : {}),
+      };
+    }),
   );
 }

@@ -33,6 +33,7 @@
     "docs:er": "tsx scripts/export-er.ts",
     "admin:hash": "tsx scripts/admin-hash.ts",
     "docs:tools": "tsx scripts/export-tools-doc.ts",
+    "docs:plantuml": "tsx scripts/export-plantuml.ts",
     "mcp:smoke": "tsx scripts/mcp-smoke.ts",
     "api:smoke": "tsx scripts/api-smoke.ts",
     "logs:export": "tsx scripts/export-run.ts",
