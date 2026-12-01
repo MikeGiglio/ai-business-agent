@@ -10,3 +10,4 @@
 | `ai-usage/` | Registro trasparente dell'uso di assistenti AI |
 | `report/` | Report conclusivo di ogni fase con evidenze |
 | `evidence/` | Log, screenshot e misure prodotte da esecuzioni reali |
+| `elaborato/` | **Elaborato** del Project Work: un capitolo per file e la versione Word generata (`npm run elaborato:docx`) |

@@ -1,0 +1,41 @@
+%% Sequenza del ciclo agentico (scenario TS-06) — vista di sintesi per l'elaborato (stampa A4): stessi passi, etichette brevi.
+%% Ricavata da docs/diagrams/sequenza-ciclo.mmd (allineato al codice e a un'esecuzione reale in FASE 13), che resta il diagramma completo.
+sequenceDiagram
+  autonumber
+  actor U as Operatore
+  participant UI as Web App
+  participant H as Harness
+  participant P as Modello
+  participant S as Server MCP
+  participant DB as Database
+
+  U->>UI: "Verifica 5 MON-0001 e crea ordine per CUS-00017"
+  UI->>H: POST /api/agent/runs
+  H->>S: tools/list
+  S-->>H: 10 tool con schemi
+  Note over H,P: iterazione 1
+  H->>DB: prenota il budget
+  H->>P: messaggi + tool
+  P-->>H: check_stock(MON-0001, 5)
+  H->>H: valida i parametri (Ajv)
+  H->>S: tools/call check_stock
+  S->>DB: legge le giacenze
+  S-->>H: 40 disponibili
+  Note over H,P: iterazione 2
+  H->>P: messaggi + risultato
+  P-->>H: create_order(CUS-00017, MON-0001 x 5)
+  H->>S: tools/call create_order (preview)
+  S->>DB: conferma in attesa + impronta
+  S-->>H: confirmation_required + anteprima
+  H-->>UI: SSE: conferma richiesta
+  U->>UI: Approva
+  UI->>DB: decisione: approved
+  UI->>H: resume
+  H->>S: tools/call create_order (execute + token)
+  S->>DB: ricontrolli + scrittura (transazione)
+  S-->>H: ORD-2026-01001, giacenza 35
+  Note over H,P: iterazione 3
+  H->>P: messaggi + esito
+  P-->>H: risposta finale (nessun tool)
+  H->>DB: esecuzione completed
+  H-->>UI: SSE: run_finished

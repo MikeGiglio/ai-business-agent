@@ -1,8 +1,8 @@
 {
   "name": "ai-business-agent",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
-  "description": "AI Business Agent — Project Work 26 (L-31): gestionale dell'impresa fittizia NovaDesk S.r.l. con server MCP e harness agentico scritto a mano.",
+  "description": "AI Business Agent â€” Project Work 26 (L-31): gestionale dell'impresa fittizia NovaDesk S.r.l. con server MCP e harness agentico scritto a mano.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -38,6 +38,8 @@
     "api:smoke": "tsx scripts/api-smoke.ts",
     "logs:export": "tsx scripts/export-run.ts",
     "scenarios": "tsx scripts/run-scenarios.ts",
+    "costs:projection": "tsx scripts/cost-projection.ts",
+    "elaborato:docx": "node scripts/build-elaborato-docx.mjs",
     "agent": "tsx scripts/agent-cli.ts",
     "models:check": "tsx scripts/check-models.ts",
     "prod:env": "tsx scripts/prod-env.ts"
@@ -77,6 +79,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
+    "docx": "9.16.2",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",

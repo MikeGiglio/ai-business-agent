@@ -1,0 +1,104 @@
+%% Schema ER di sintesi per l'elaborato: 14 tabelle principali su 26, solo le colonne chiave.
+%% Ricavato da docs/diagrams/er.mmd (generato dallo schema con npm run docs:er), che resta lo schema completo.
+erDiagram
+  categories ||--|{ products : "category_id"
+  products ||--|{ inventory : "product_id"
+  products ||--|{ order_items : "product_id"
+  customers ||--|{ orders : "customer_id"
+  demo_sessions ||--|{ inventory : "session_id"
+  demo_sessions ||--|{ orders : "session_id"
+  orders ||--|{ order_items : "session_id, order_id"
+  inventory ||--|{ inventory_movements : "session_id, product_id"
+  orders ||--o{ inventory_movements : "session_id, order_id"
+  demo_sessions ||--|{ agent_conversations : "session_id, user_id"
+  agent_conversations ||--|{ agent_runs : "session_id, conversation_id"
+  agent_runs ||--|{ agent_steps : "session_id, run_id"
+  agent_runs ||--o{ mcp_tool_executions : "session_id, run_id"
+  agent_runs ||--o{ pending_confirmations : "session_id, run_id"
+  pending_confirmations ||--o{ orders : "session_id, confirmation_id"
+  mcp_tool_executions ||--o{ inventory_movements : "session_id, tool_execution_id"
+
+  categories {
+    uuid id PK
+    varchar name
+  }
+  products {
+    uuid id PK
+    varchar sku UK
+    varchar name
+    uuid category_id FK
+    numeric unit_price
+  }
+  customers {
+    uuid id PK
+    varchar customer_code UK
+    customer_type customer_type
+    varchar company_name
+  }
+  demo_sessions {
+    uuid id PK
+    uuid user_id FK
+    session_status status
+  }
+  inventory {
+    uuid session_id PK, FK
+    uuid product_id PK, FK
+    integer quantity_on_hand
+    integer reorder_level
+  }
+  inventory_movements {
+    uuid id PK
+    uuid session_id FK
+    movement_type movement_type
+    integer quantity_delta
+    uuid tool_execution_id FK
+  }
+  orders {
+    uuid id PK
+    uuid session_id FK
+    varchar order_number
+    order_status status
+    numeric total
+    uuid confirmation_id FK
+  }
+  order_items {
+    uuid id PK
+    uuid order_id FK
+    integer quantity
+    numeric line_total
+  }
+  agent_conversations {
+    uuid id PK
+    uuid session_id FK
+  }
+  agent_runs {
+    uuid id PK
+    run_status status
+    stop_reason stop_reason
+    integer input_tokens
+    integer output_tokens
+  }
+  agent_steps {
+    uuid id PK
+    uuid run_id FK
+    step_type type
+    step_status status
+  }
+  mcp_tool_executions {
+    uuid id PK
+    varchar tool_name
+    tool_outcome outcome
+  }
+  pending_confirmations {
+    uuid id PK
+    varchar tool_name
+    char preview_fingerprint
+    confirmation_status status
+  }
+  ai_usage_ledger {
+    uuid id PK
+    ai_provider provider
+    integer input_tokens
+    integer output_tokens
+    numeric estimated_cost_usd
+  }

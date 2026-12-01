@@ -17,6 +17,7 @@ const GROUPS: Array<{ dir: string; label: string }> = [
   { dir: 'didattica', label: 'Guida didattica' },
   { dir: 'report', label: 'Report delle fasi' },
   { dir: 'ai-usage', label: 'Uso di assistenti AI' },
+  { dir: 'elaborato', label: 'Elaborato' },
 ];
 
 export interface DocEntry {

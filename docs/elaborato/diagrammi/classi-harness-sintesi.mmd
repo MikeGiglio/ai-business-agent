@@ -1,0 +1,59 @@
+%% Classi dell'harness — vista di sintesi per l'elaborato (stampa A4).
+%% Ricavata da docs/diagrams/classi-harness.mmd (22 elementi, verificato sul codice in FASE 13), che resta il diagramma completo.
+classDiagram
+  direction LR
+
+  class AgentHarness {
+    +startRun()
+    +resume()
+    +recover()
+    +cancel()
+  }
+  class AgentLoop {
+    +drive(lc)
+    +finish(...)
+    -resolvePendingToolCalls()
+    -resolveWriteCall()
+    -checkStopBeforeModel()
+    -callModel()
+  }
+  class RunStore {
+    +loadMessages()
+    +recordStep()
+    +acquireLease()
+  }
+  class BudgetGuard {
+    +reserve()
+    +settle()
+  }
+  class ToolCatalog {
+    +has(name)
+    +isWrite(name)
+  }
+  class ParameterValidator {
+    +validate(tool, args)
+  }
+  class McpToolGateway {
+    +discover()
+    +call(name, args)
+  }
+  class ModelProvider {
+    <<interface>>
+    +generate(request, signal)
+  }
+  class AnthropicProvider
+  class OpenAICompatibleProvider
+  class OllamaProvider
+  class MockProvider
+
+  AgentHarness ..> AgentLoop : crea
+  AgentLoop --> RunStore
+  AgentLoop --> BudgetGuard
+  AgentLoop ..> ToolCatalog
+  AgentLoop ..> ParameterValidator
+  AgentLoop --> McpToolGateway : MCP via HTTP
+  AgentLoop --> ModelProvider
+  AnthropicProvider ..|> ModelProvider
+  OpenAICompatibleProvider ..|> ModelProvider
+  OllamaProvider ..|> ModelProvider
+  MockProvider ..|> ModelProvider

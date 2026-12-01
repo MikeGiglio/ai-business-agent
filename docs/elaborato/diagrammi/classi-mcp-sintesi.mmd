@@ -1,0 +1,63 @@
+%% Classi del server MCP — vista di sintesi per l'elaborato (stampa A4).
+%% Ricavata da docs/diagrams/classi-mcp.mmd (19 elementi, verificato sul codice in FASE 13), che resta il diagramma completo.
+classDiagram
+  direction LR
+
+  class NovaDeskTool {
+    <<abstract>>
+    +name
+    +inputSchema
+    +outputSchema
+    +effects
+    +run()*
+  }
+  class ReadTool {
+    +run()
+  }
+  class WriteTool {
+    +operation
+    +run()
+  }
+  class WriteOperation {
+    <<interface>>
+    +buildPreview()
+    +commit()
+  }
+  class ToolRegistry {
+    +all()
+    +get(name)
+  }
+  class McpServerModule["server.ts"] {
+    <<module>>
+    +createMcpHttpHandler()
+    +safeExecute()
+  }
+  class WriteExecutorModule["write-executor.ts"] {
+    <<module>>
+    +executeWriteTool()
+  }
+  class ConfirmationService {
+    +createPending()
+    +decide()
+  }
+  class OrderService {
+    +createOrder()
+    +cancelOrder()
+  }
+  class InventoryService {
+    +checkStock()
+    +adjustStock()
+  }
+
+  McpServerModule ..> ToolRegistry : registra
+  ToolRegistry o-- "10" NovaDeskTool
+  NovaDeskTool <|-- ReadTool
+  NovaDeskTool <|-- WriteTool
+  WriteTool --> WriteOperation
+  WriteTool ..> WriteExecutorModule : delega
+  WriteExecutorModule ..> ConfirmationService
+  WriteExecutorModule ..> WriteOperation
+  ReadTool ..> InventoryService
+  ReadTool ..> OrderService
+  WriteOperation ..> OrderService
+  WriteOperation ..> InventoryService
