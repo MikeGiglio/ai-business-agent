@@ -11,7 +11,7 @@ Ultimo aggiornamento: **FASE 13 — 01/12/2026**
 | ID | Requisito (fonte) | Implementazione prevista | Verifica | Documentazione | Stato |
 |---|---|---|---|---|---|
 | R01 | A0 Impresa, processo, compiti dell'agente | NovaDesk S.r.l. (fittizia, nome verificato); processo "evasione ordini e gestione magazzino" in back-office | Scenari 1–9 | Elaborato cap. 1–2, pagina Presentazione | ⏳ |
-| R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL (Neon 18.7 in produzione, Docker 17 in locale), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB, seed e Business Services (56 test); in produzione su Neon con 26 tabelle e dati fittizi (FASE 12) |
+| R02 | A1 Back-end + DB relazionale + dati sintetici | Next.js lato server, Business Services, PostgreSQL 18.7 (Neon in produzione e Docker in locale, allineati in FASE 14), Drizzle 0.45, seed deterministico | Test servizi e integrità seed | `database.md`, ER | ✅ DB, seed e Business Services (56 test); in produzione su Neon con 26 tabelle e dati fittizi (FASE 12) |
 | R03 | A2/O2 Server MCP a oggetti con schemi | `@modelcontextprotocol/server` 2.4.0, tool come classi TS, schemi Zod → JSON Schema 2020-12 | Integration `tools/list` | `tool-mcp.md`, classi UML | ✅ 16 test MCP + prova HTTP reale |
 | R04 | ≥ 4 tool, ≥ 1 di scrittura | 10 tool: 7 lettura, 3 scrittura | Test per tool | `docs/tools/README.md` (generato) | ✅ |
 | R05 | A3 Harness con interfaccia CLI o web connesso a MCP | Web (AI Assistant) + CLI; client MCP Streamable HTTP | E2E web, smoke CLI | README, sequenza | ✅ CLI + interfaccia web (Assistente AI con streaming, timeline e conferma) provata nel browser con Ollama |

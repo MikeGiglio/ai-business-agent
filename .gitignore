@@ -38,3 +38,6 @@ spikes/**/dev.log
 
 # Collegamento locale al progetto Vercel
 .vercel
+
+# Copie locali del database (FASE 14)
+.backup/

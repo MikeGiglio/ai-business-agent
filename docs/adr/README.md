@@ -11,7 +11,7 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 | ADR-005 | Ciclo riprendibile con stato persistito |
 | ADR-006 | Conferma umana su due livelli con token in `_meta` |
 | ADR-007 | Isolamento per `session_id` con FK composte |
-| ADR-008 | Driver `pg` e PostgreSQL 17 ovunque |
+| ADR-008 | Driver `pg` e la stessa versione di PostgreSQL ovunque (17, poi 18 dalla FASE 14) |
 | ADR-009 | Formato dei messaggi normalizzato e indipendente dal provider |
 | ADR-010 | Una sola tool call per turno |
 | ADR-011 | Doppia validazione (Ajv2020 nell'harness, Zod nel server) |
@@ -54,7 +54,7 @@ Formato breve: **contesto → decisione → alternative scartate → conseguenze
 **Decisione:** `session_id` su tutti i dati che cambiano, FK composte `(session_id, id)`, anagrafiche condivise in sola lettura, ripristino con cancellazione e nuovo seed della sola sessione. **Scartate:** branch Neon per sessione (limite di 10 branch, non riproducibile in locale); uno schema per sessione. **Conseguenze:** il database stesso impedisce i riferimenti tra sessioni (C03).
 
 ### ADR-008 — Driver `pg`
-**Contesto:** servono transazioni interattive (`FOR UPDATE`), che il driver HTTP di Neon non supporta. **Decisione:** `pg` con pool piccolo (`max 5`), endpoint pooled di Neon, `attachDatabasePool` di `@vercel/functions`; Postgres 17 anche in locale. **Conseguenze:** spike D superato (nessuna doppia vendita).
+**Contesto:** servono transazioni interattive (`FOR UPDATE`), che il driver HTTP di Neon non supporta. **Decisione:** `pg` con pool piccolo (`max 5`), endpoint pooled di Neon, `attachDatabasePool` di `@vercel/functions`; Postgres 17 anche in locale (aggiornamento FASE 14: Neon ha creato la 18.7, quindi anche Docker e CI passano alla 18). **Conseguenze:** spike D superato (nessuna doppia vendita).
 
 ### ADR-009 — Messaggi normalizzati
 **Decisione:** `agent_messages.content` usa blocchi neutri (`text`, `tool_call`, `tool_result`) più `provider_opaque` per ciò che va restituito tale e quale allo stesso provider. Gli adattatori convertono in entrambe le direzioni. **Conseguenze:** si può cambiare modello senza toccare il ciclo (H5), anche a metà conversazione.

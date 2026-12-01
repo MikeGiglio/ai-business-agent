@@ -21,7 +21,7 @@ Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistent
 | Componente          | Tecnologia                                                                        |
 | ------------------- | --------------------------------------------------------------------------------- |
 | Web app e API       | Next.js 16.4, React 19, TypeScript 6 (strict), Tailwind 4, shadcn/ui              |
-| Database            | PostgreSQL (Neon 18 in produzione, Docker 17 in locale), Drizzle ORM 0.45         |
+| Database            | PostgreSQL 18 (Neon in produzione, Docker in locale), Drizzle ORM 0.45         |
 | Server e client MCP | `@modelcontextprotocol/server` / `client` 2.4 (protocollo 2026-07-28)             |
 | Modelli             | Claude Haiku 5.5 (principale), Claude Sonnet 5.5, OpenAI, Gemini, Ollama (locale) |
 | Test                | Vitest, Playwright                                                                |
@@ -38,7 +38,7 @@ Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistent
    ```powershell
    Copy-Item .env.example .env.local
    ```
-3. Avvia PostgreSQL 17 (container dedicato `aba-postgres` sulla porta 55432):
+3. Avvia PostgreSQL 18 (container dedicato `aba-postgres` sulla porta 55432):
    ```powershell
    npm run db:up
    ```

@@ -75,7 +75,7 @@ export const checkStockInput = z.union([
     .object({
       filter: z
         .enum(['out_of_stock', 'low_stock'])
-        .describe('Elenca i prodotti esauriti o sotto la soglia di riordino'),
+        .describe('out_of_stock: giacenza 0. low_stock: giacenza tra 1 e la soglia di riordino (esauriti esclusi)'),
       limit: z.number().int().min(1).max(50).default(20),
     })
     .strict(),

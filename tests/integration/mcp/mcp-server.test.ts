@@ -150,6 +150,25 @@ describe('tool di lettura via MCP', () => {
     expect((sales.totals as { orders: number }).orders).toBeGreaterThan(10);
   });
 
+  it('low_stock esclude gli esauriti, e la descrizione vista dal modello lo dice (FASE 14)', async () => {
+    const g = gatewayFor(await newCtx());
+    const low = expectOk(await g.call('check_stock', { filter: 'low_stock' })).items as Array<{
+      sku: string;
+      available: number;
+      reorder_level: number;
+    }>;
+    const out = expectOk(await g.call('check_stock', { filter: 'out_of_stock' })).items as Array<{ sku: string }>;
+    expect(low.length).toBeGreaterThan(0);
+    for (const i of low) {
+      expect(i.available).toBeGreaterThan(0);
+      expect(i.available).toBeLessThanOrEqual(i.reorder_level);
+    }
+    expect(low.map((i) => i.sku).filter((s) => out.some((o) => o.sku === s))).toEqual([]);
+    const tool = (await g.discover()).find((t) => t.name === 'check_stock')!;
+    expect(tool.description).toContain('esauriti esclusi');
+    expect(JSON.stringify(tool.inputSchema)).toContain('NON include gli esauriti');
+  });
+
   it('errori: parametri non validi, tool inesistente, dato inesistente', async () => {
     const g = gatewayFor(await newCtx());
     expectError(

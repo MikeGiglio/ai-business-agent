@@ -53,10 +53,10 @@ Utente ─► Web App ─► /api/agent ─► Agent Harness ◄──── ris
 ## 4. Deployment
 
 - **Vercel**: Node 24, Fluid compute, regione `fra1`, `maxDuration = 300`.
-- **Neon PostgreSQL 17**: `aws-eu-central-1` (Francoforte), con branch `main` e `preview`.
+- **Neon PostgreSQL 17** (poi creato come 18.7, FASE 12): `aws-eu-central-1` (Francoforte), con branch `main` e `preview`.
 - **Cron giornaliero**: pulizia delle sessioni, chiusura dei run interrotti, scadenza delle prenotazioni di budget.
 - Le chiamate ai provider partono **solo dal server**.
-- **Locale**: Docker Postgres 17 (progetto Compose dedicato, porta `55432`, senza toccare i container di altri progetti) + Ollama.
+- **Locale**: Docker Postgres 17, portato a 18 in FASE 14 (progetto Compose dedicato, porta `55432`, senza toccare i container di altri progetti) + Ollama.
 - Le migrazioni non partono mai durante la build.
 - **Preview protette**: la chiamata harness → MCP usa l'header di bypass. Da verificare in FASE 12 (spike G).
 

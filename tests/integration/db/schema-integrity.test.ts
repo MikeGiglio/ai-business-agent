@@ -1,5 +1,5 @@
 /**
- * Test di integrazione del database su PostgreSQL 17 REALE (database aba_test).
+ * Test di integrazione del database su PostgreSQL 18 REALE (database aba_test).
  * Verificano le regole che il database stesso deve garantire, anche se il codice applicativo avesse un bug:
  * correzioni C01 (ledger indipendente), C03 (nessun riferimento tra sessioni), C04 (versioni), vincoli di dominio.
  */

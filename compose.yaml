@@ -1,11 +1,15 @@
-# PostgreSQL 17 per lo sviluppo locale e i test di integrazione.
+# PostgreSQL 18 per lo sviluppo locale e i test di integrazione (stessa versione maggiore di Neon in produzione).
 # Progetto Compose dedicato ("ai-business-agent"), porta 55432 su 127.0.0.1:
 # non interferisce con i container di altri progetti.
 # Le credenziali qui sotto valgono SOLO per il database locale usa-e-getta.
+#
+# Dalla versione 18 l'immagine ufficiale tiene i dati in /var/lib/postgresql/18/docker:
+# il volume si monta quindi su /var/lib/postgresql. Il volume della 17 (`aba_pgdata`)
+# non è compatibile e non viene più usato (FASE 14).
 name: ai-business-agent
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:18-alpine
     container_name: aba-postgres
     environment:
       POSTGRES_USER: aba
@@ -14,7 +18,7 @@ services:
     ports:
       - '127.0.0.1:55432:5432'
     volumes:
-      - aba_pgdata:/var/lib/postgresql/data
+      - aba_pgdata18:/var/lib/postgresql
       - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U aba -d aba']
@@ -22,4 +26,4 @@ services:
       timeout: 3s
       retries: 30
 volumes:
-  aba_pgdata: {}
+  aba_pgdata18: {}

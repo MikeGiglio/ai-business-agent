@@ -376,7 +376,7 @@ Codici: `VALIDATION_ERROR`, `NOT_FOUND`, `AMBIGUOUS_MATCH`, `INSUFFICIENT_STOCK`
 
 **Tipo:** lettura
 
-**Descrizione (vista dal modello):** Verifica la disponibilità di magazzino per uno o più SKU e quantità richieste (items), oppure elenca i prodotti esauriti o sotto soglia (filter). Usalo SEMPRE prima di proporre un ordine.
+**Descrizione (vista dal modello):** Verifica la disponibilità di magazzino per uno o più SKU e quantità richieste (items), oppure elenca i prodotti esauriti (filter out_of_stock) o quelli ancora disponibili ma sotto soglia (filter low_stock, esauriti esclusi). Usalo SEMPRE prima di proporre un ordine.
 
 **Effetti sui dati:** Nessuno: sola lettura.
 
@@ -430,7 +430,7 @@ Codici: `VALIDATION_ERROR`, `NOT_FOUND`, `AMBIGUOUS_MATCH`, `INSUFFICIENT_STOCK`
       }
     },
     "filter": {
-      "description": "In alternativa a items: elenca i prodotti esauriti oppure sotto la soglia di riordino",
+      "description": "In alternativa a items. out_of_stock = esauriti (giacenza 0). low_stock = ancora disponibili ma con giacenza pari o inferiore alla soglia di riordino; NON include gli esauriti. Per \"tutti i prodotti da riordinare\" chiama entrambi i filtri.",
       "type": "string",
       "enum": [
         "out_of_stock",

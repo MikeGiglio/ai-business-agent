@@ -78,7 +78,11 @@ const checkStockToolInput = z
     filter: z
       .enum(['out_of_stock', 'low_stock'])
       .optional()
-      .describe('In alternativa a items: elenca i prodotti esauriti oppure sotto la soglia di riordino'),
+      .describe(
+        'In alternativa a items. out_of_stock = esauriti (giacenza 0). ' +
+          'low_stock = ancora disponibili ma con giacenza pari o inferiore alla soglia di riordino; NON include gli esauriti. ' +
+          'Per "tutti i prodotti da riordinare" chiama entrambi i filtri.',
+      ),
     limit: z
       .number()
       .int()
@@ -95,7 +99,7 @@ export const checkStockTool = new ReadTool(
     name: 'check_stock',
     title: 'Verifica disponibilità',
     description:
-      'Verifica la disponibilità di magazzino per uno o più SKU e quantità richieste (items), oppure elenca i prodotti esauriti o sotto soglia (filter). ' +
+      'Verifica la disponibilità di magazzino per uno o più SKU e quantità richieste (items), oppure elenca i prodotti esauriti (filter out_of_stock) o quelli ancora disponibili ma sotto soglia (filter low_stock, esauriti esclusi). ' +
       'Usalo SEMPRE prima di proporre un ordine.',
     inputSchema: checkStockToolInput,
     outputSchema: checkStockOutput,

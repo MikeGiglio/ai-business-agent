@@ -9,7 +9,7 @@ Questa guida porta da un PC vuoto all'app funzionante, prima **in locale** e poi
 | Strumento | Versione | A cosa serve |
 |---|---|---|
 | Node.js | 24 (`engines: >=24 <25`, file `.nvmrc`) | app, script e test |
-| Docker Desktop | recente | PostgreSQL 17 locale nel container `aba-postgres` |
+| Docker Desktop | recente | PostgreSQL 18 locale nel container `aba-postgres` |
 | Git | recente | codice e storia delle fasi (tag `fase-XX`) |
 | Ollama | facoltativo | modello locale gratuito `qwen3.5:4b` |
 | Google Chrome | facoltativo | test end-to-end (Playwright usa il Chrome installato) |
@@ -56,7 +56,7 @@ Gli URL del database (`DATABASE_URL`, `TEST_DATABASE_URL`) sono già pronti per 
 ```powershell
 npm run db:up
 ```
-Avvia PostgreSQL 17 sulla porta **55432**, con i database `aba` (sviluppo) e `aba_test` (test di integrazione).
+Avvia PostgreSQL 18 sulla porta **55432**, con i database `aba` (sviluppo) e `aba_test` (test di integrazione).
 
 ```powershell
 npm run db:setup
