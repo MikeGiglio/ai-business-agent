@@ -35,13 +35,23 @@ export class DemoSessionService {
     private readonly hash: HashFn,
   ) {}
 
-  /** Crea (se non esiste) il codice d'accesso iniziale indicato nella configurazione. */
+  /**
+   * Crea (se non esiste) il codice d'accesso iniziale indicato nella configurazione e disattiva i codici
+   * precedenti con la stessa etichetta: cambiando DEMO_BOOTSTRAP_CODE il vecchio codice smette di funzionare
+   * (rotazione, audit FASE 14). Le sessioni già aperte restano valide fino alla scadenza.
+   */
   async ensureBootstrapCode(code: string | undefined, label = 'Codice docente') {
     if (!code) return;
-    await this.db
-      .insert(accessCodes)
-      .values({ label, codeHash: this.hash(code), maxSessions: 50 })
-      .onConflictDoNothing({ target: accessCodes.codeHash });
+    const codeHash = this.hash(code);
+    await this.db.transaction(async (tx) => {
+      await tx.insert(accessCodes).values({ label, codeHash, maxSessions: 50 }).onConflictDoNothing({
+        target: accessCodes.codeHash,
+      });
+      await tx
+        .update(accessCodes)
+        .set({ isActive: false })
+        .where(and(eq(accessCodes.label, label), eq(accessCodes.isActive, true), sql`${accessCodes.codeHash} <> ${codeHash}`));
+    });
   }
 
   /** Nuova sessione demo a partire da un codice d'accesso. */

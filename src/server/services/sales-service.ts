@@ -9,7 +9,9 @@ import type { SessionContext } from './context';
 import { salesSummaryInput } from './schemas';
 import { parseInput } from './validation';
 
+// eslint-disable-next-line no-restricted-syntax -- espressione costante, nessun input
 const localDate = sql.raw(`(o.created_at AT TIME ZONE 'Europe/Rome')::date`);
+const TRUNC_UNITS = { day: `'day'`, week: `'week'`, month: `'month'` } as const;
 
 export class SalesService {
   constructor(private readonly db: DbOrTx) {}
@@ -45,7 +47,10 @@ export class SalesService {
         JOIN categories c ON c.id = p.category_id
         WHERE ${base} AND ${statusFilter} GROUP BY 1, 2 ORDER BY sum(oi.line_total) DESC`;
     } else {
-      const unit = sql.raw(`'${input.group_by}'`);
+      // L'unità entra nel testo SQL (deve essere identica in SELECT e GROUP BY), ma solo da questa tabella fissa:
+      // nessun carattere che arriva dall'input finisce nella query (audit FASE 14).
+      // eslint-disable-next-line no-restricted-syntax -- valore preso da TRUNC_UNITS, non dall'input
+      const unit = sql.raw(TRUNC_UNITS[input.group_by]);
       breakdownSql = sql`
         SELECT to_char(date_trunc(${unit}, ${localDate}), 'YYYY-MM-DD') AS key,
                to_char(date_trunc(${unit}, ${localDate}), 'YYYY-MM-DD') AS label,

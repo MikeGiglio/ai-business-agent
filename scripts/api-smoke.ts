@@ -6,7 +6,7 @@
  *   npm run api:smoke                                     modello locale qwen3.5:4b
  *   npm run api:smoke -- --provider anthropic --model claude-haiku-5-5
  *
- * Tutto ciò che viene stampato e salvato in docs/evidence/fase-08/ è l'output REALE della prova.
+ * Tutto ciò che viene stampato e salvato (in .playwright/api-smoke, o in API_SMOKE_DIR) è l'output REALE della prova.
  */
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -273,14 +273,24 @@ if (readOutcome) {
 }
 out(`   budget: ${JSON.stringify(await (await call('/api/agent/budget')).json())}`);
 
+// 10. Uscita: la sessione viene revocata sul server, il vecchio cookie non vale più (audit FASE 14)
+out("\n10) Uscita e riuso del vecchio cookie");
+const oldCookie = cookie;
+expectCheck('POST /api/auth/logout', 200, (await call('/api/auth/logout', { method: 'POST' })).status);
+cookie = oldCookie;
+expectCheck('Vecchio cookie dopo l\'uscita', 401, (await call('/api/agent/budget')).status);
+
 const passed = checks.filter((c) => c.ok).length;
 out(`\nControlli superati: ${passed}/${checks.length}`);
 
-mkdirSync('docs/evidence/fase-08', { recursive: true });
+// Cartella di lavoro ignorata da git: una nuova prova non riscrive le evidenze della FASE 08.
+// Per salvarla come evidenza di una fase: API_SMOKE_DIR=docs/evidence/fase-XX.
+const dir = process.env.API_SMOKE_DIR ?? '.playwright/api-smoke';
+mkdirSync(dir, { recursive: true });
 const slug = `${provider}-${modelId}`.replace(/[^a-z0-9.-]+/gi, '-');
-writeFileSync(`docs/evidence/fase-08/api-smoke-${slug}.txt`, `${log.join('\n')}\n`);
+writeFileSync(`${dir}/api-smoke-${slug}.txt`, `${log.join('\n')}\n`);
 writeFileSync(
-  `docs/evidence/fase-08/api-smoke-${slug}.json`,
+  `${dir}/api-smoke-${slug}.json`,
   JSON.stringify(
     { executed_at: new Date().toISOString(), base: BASE, provider, modelId, checks, readEvents, writeEvents, approved },
     null,

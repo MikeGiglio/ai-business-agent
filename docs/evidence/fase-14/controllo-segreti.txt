@@ -1,0 +1,2 @@
+﻿segreti controllati: 12 (da .env.local, .env.deploy.local, .env.vercel.local)
+file per il browser controllati: 143; esito: nessun segreto trovato

@@ -30,6 +30,15 @@ export default defineConfig([
       'no-restricted-imports': ['error', { paths: forbiddenAgentFrameworks, patterns: forbiddenPatterns }],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': 'error',
+      // SQL injection: `sql.raw` inserisce testo nella query senza parametri. Vietato; le rare eccezioni
+      // (valori costanti) vanno disattivate riga per riga con la motivazione (sicurezza.md, audit FASE 14).
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "CallExpression[callee.object.name='sql'][callee.property.name='raw']",
+          message: 'sql.raw vietato: usa i parametri del template sql`...` (vedi docs/01-architettura/sicurezza.md).',
+        },
+      ],
     },
   },
   // Confine: l'harness NON può usare direttamente servizi, database di business o server MCP.

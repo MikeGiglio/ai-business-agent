@@ -64,6 +64,6 @@ La prenotazione è atomica (vedi `harness-e-hitl.md` §8). Lo storico `ai_usage_
 | Esecuzioni duplicate | `client_request_id`, lease, `step_key` univoche, conferme monouso con risultato salvato, `idempotency_key` sugli ordini |
 | Log | Oscuramento di token, chiavi, cookie e `Authorization`; troncamento; ogni sessione vede solo i propri log; audit di 90 giorni |
 | Errori | Messaggio generico + `error_id`; dettaglio solo nei log del server; involucro `safeExecute` nei tool |
-| Web | Header CSP, `frame-ancestors 'none'`, Referrer-Policy; CSRF bloccato da `SameSite=Lax` + controllo `Origin` sulle route che modificano dati; Markdown senza HTML grezzo (difesa XSS dalle risposte del modello) |
-| Dipendenze | Versioni esatte, `npm audit`, aggiornamenti periodici |
+| Web | Header CSP (attivo dalla FASE 14, ADR-025), `X-Frame-Options: DENY` e `frame-ancestors 'none'`, `nosniff`, Referrer-Policy, Permissions-Policy, HSTS di Vercel; CSRF bloccato da `SameSite=Lax` + controllo `Origin` sulle route che modificano dati; Markdown senza HTML grezzo (difesa XSS dalle risposte del modello) |
+| Dipendenze | Versioni esatte, `npm audit`, aggiornamenti periodici. FASE 14: **0 vulnerabilità** nelle dipendenze dell'app (`npm audit --omit=dev`); 4 moderate solo in `drizzle-kit`, strumento di sviluppo non incluso nell'app (rischio accettato in FASE 03, ricontrollato) |
 | Dati personali | Nessun dato reale: email solo su domini riservati (`example.com`/`.org`), nessun telefono o indirizzo, IP salvati solo come hash |

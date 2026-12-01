@@ -77,8 +77,10 @@ try {
         : preview,
     create_order_without_confirmation: direct.kind === 'error' ? direct.error : direct,
   };
-  mkdirSync('docs/evidence/fase-05', { recursive: true });
-  writeFileSync('docs/evidence/fase-05/mcp-smoke.json', JSON.stringify(evidence, null, 2));
+  // Cartella di lavoro ignorata da git (FASE 14): per un'evidenza di fase, SMOKE_DIR=docs/evidence/fase-XX.
+  const dir = process.env.SMOKE_DIR ?? '.playwright/smoke';
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/mcp-smoke.json`, JSON.stringify(evidence, null, 2));
   console.log(JSON.stringify(evidence, null, 2));
 } finally {
   await pool.end();

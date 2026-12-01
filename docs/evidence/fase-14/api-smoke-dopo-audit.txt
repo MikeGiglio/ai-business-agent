@@ -1,0 +1,82 @@
+Prova API web — 2026-12-01T01:52:33.999Z — server http://localhost:3210 — modello ollama/qwen3.5:4b
+NovaDesk S.r.l. è fittizia; tutti i dati sono sintetici.
+
+1) Controlli di sicurezza senza sessione
+✅ POST /api/agent/runs senza cookie: atteso 401, ottenuto 401
+
+2) Accesso con il codice demo
+✅ POST /api/demo/session: atteso 201, ottenuto 201
+
+3) Controlli di sicurezza con sessione
+✅ POST senza intestazione Origin (CSRF): atteso 403, ottenuto 403
+✅ POST da un'origine diversa (CSRF): atteso 403, ottenuto 403
+✅ Corpo non valido: atteso 400, ottenuto 400
+✅ Modello simulato vietato nella chat web: atteso 403, ottenuto 403
+✅ Conferma inesistente: atteso 404, ottenuto 404
+✅ Id non valido nel percorso: atteso 404, ottenuto 404
+
+4) Stato del sistema e modelli
+   /api/health → ok {"database":true,"mcp":true}
+   modelli: anthropic/claude-haiku-5-5 (non configurato), anthropic/claude-sonnet-5-5 (non configurato), openai/gpt-6-luna (non configurato), gemini/gemini-3.5-flash-lite (non configurato), gemini/gemini-3.8-flash (non configurato), ollama/qwen3.5:4b
+
+5) Domanda di sola lettura (TS-02) con streaming SSE
+   · [SSE] run_started {"type":"run_started","runId":"5f5f8fa9-f915-4383-9567-ce3cf4bbd9d2","conversationId":"39a5c537-f295-463e-bf71-18e85c83174a","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 2809 in / 44 out (2129 ms)
+   · [SSE] MCP → check_stock {"items":[{"sku":"MON-0001","quantity":5}]}
+   · [SSE] MCP ← check_stock: ok (98 ms)
+   · [SSE] modello: end_turn — token 2948 in / 39 out (689 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"5f5f8fa9-f915-4383-9567-ce3cf4bbd9d2","status":"completed","stopReason":"completed","finalText":"Sì, abbiamo 40 unità disponibili di MON-0001 (Monitor NovaView 27\" QHD IPS), quindi sono s
+   risposta (3251 ms): Sì, abbiamo 40 unità disponibili di MON-0001 (Monitor NovaView 27" QHD IPS), quindi sono sufficienti per le 5 richieste.
+✅ Run di lettura completato: atteso completed, ottenuto completed
+✅ Primo evento SSE: atteso run_started, ottenuto run_started
+✅ Ultimo evento SSE: atteso outcome, ottenuto outcome
+
+6) Doppio invio dello stesso clientRequestId (C05)
+✅ Stesso run restituito, nessun nuovo run: atteso 5f5f8fa9-f915-4383-9567-ce3cf4bbd9d2, ottenuto 5f5f8fa9-f915-4383-9567-ce3cf4bbd9d2
+
+7) Eventi passati (ripresa dopo una connessione persa)
+✅ Tutti i passi restituiti hanno seq > 2: atteso true, ottenuto true
+
+8) Ordine con conferma umana (TS-06) via API
+   · [SSE] run_started {"type":"run_started","runId":"f0f4823c-714e-481f-b365-64c871c70286","conversationId":"39a5c537-f295-463e-bf71-18e85c83174a","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 3023 in / 75 out (1109 ms)
+   · [SSE] MCP → get_customer {"customer_code":"CUS-00017"}
+   · [SSE] MCP ← get_customer: ok (85 ms)
+   · [SSE] modello: tool_use — token 3276 in / 61 out (990 ms)
+   · [SSE] MCP → check_stock {"items":[{"sku":"MON-0001","quantity":2}]}
+   · [SSE] MCP ← check_stock: ok (21 ms)
+   · [SSE] modello: tool_use — token 3434 in / 119 out (1732 ms)
+   · [SSE] MCP → create_order (anteprima) {"items":[{"sku":"MON-0001","quantity":2}],"customer_code":"CUS-00017"}
+   · [SSE] CONFERMA RICHIESTA per create_order; anteprima del server: {"title":"Nuovo ordine","customer":{"customer_code":"CUS-00017","name":"Ferri & Bianchi Studio Associato"},"lines":[{"sku":"MON-0001","name":"Monitor NovaView 27\" QHD IPS","quantity":2,"unit_price":289,"vat_rate":22,"line_total":578,"stock_before":40,"stock_after":38}],"totals":{"subtotal":578,"vat":127.16,"total":705.16,"currency":"EUR"},"notes":null,"warnings":[]}
+✅ Nuovo messaggio bloccato mentre c’è una conferma aperta: atteso 409, ottenuto 409
+✅ Approvazione da origine esterna rifiutata: atteso 403, ottenuto 403
+   L'utente APPROVA dall'interfaccia (POST /api/confirmations/:id)
+   · [SSE] MCP → create_order {"items":[{"sku":"MON-0001","quantity":2}],"customer_code":"CUS-00017"}
+   · [SSE] MCP ← create_order: ok (156 ms)
+   · [SSE] modello: end_turn — token 3759 in / 151 out (2266 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"f0f4823c-714e-481f-b365-64c871c70286","status":"completed","stopReason":"completed","finalText":"Ordine creato con successo.\n\n**Dettagli ordine:**\n- **Numero d'ordine:** ORD-2026-01001\
+   risposta finale: Ordine creato con successo.
+
+**Dettagli ordine:**
+- **Numero d'ordine:** ORD-2026-01001
+- **Cliente:** Ferri & Bianchi Studio Associato (CUS-00017)
+- **Riga:** 2 x Monitor NovaView 27" QHD IPS (MON-0001) a 289 € + IVA
+- **Totale ordine:** 705,16 € (578 € s.c. + 127,16 € IVA)
+- **Stato:** Confermato
+
+Giacenza aggiornata: MON-0001 ora ha 38 unità disponibili.
+✅ Decisione registrata: atteso approved, ottenuto approved
+✅ Token di conferma assente nella risposta: atteso false, ottenuto false
+✅ Run completato dopo la conferma: atteso completed, ottenuto completed
+✅ Doppio clic su Approva: stesso esito: atteso approved, ottenuto approved
+
+9) Conversazione e budget
+   run nella conversazione: completed (5757 in / 83 out, 0 $); completed (13492 in / 406 out, 0 $)
+   tool chiamati: check_stock, get_customer, check_stock, create_order
+   budget: {"runLimitUsd":0.05,"scopes":[{"scope":"global","period":"2026-12","limitUsd":10,"spentUsd":0,"reservedUsd":0},{"scope":"access_code","period":"2026-12","limitUsd":5,"spentUsd":0,"reservedUsd":0},{"scope":"session","period":"lifetime","limitUsd":2,"spentUsd":0,"reservedUsd":0}]}
+
+10) Uscita e riuso del vecchio cookie
+✅ POST /api/auth/logout: atteso 200, ottenuto 200
+✅ Vecchio cookie dopo l'uscita: atteso 401, ottenuto 401
+
+Controlli superati: 21/21

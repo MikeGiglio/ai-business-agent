@@ -26,9 +26,11 @@ try {
     results.push({ ...m, ...r });
     console.log(`${m.provider.padEnd(9)} ${m.modelId.padEnd(24)} ${r.status.padEnd(11)} ${r.detail}`);
   }
-  mkdirSync('docs/evidence/fase-07', { recursive: true });
+  // Cartella di lavoro ignorata da git (FASE 14): per un'evidenza di fase, SMOKE_DIR=docs/evidence/fase-XX.
+  const dir = process.env.SMOKE_DIR ?? '.playwright/smoke';
+  mkdirSync(dir, { recursive: true });
   writeFileSync(
-    'docs/evidence/fase-07/models-check.json',
+    `${dir}/models-check.json`,
     JSON.stringify({ checked_at: new Date().toISOString(), results }, null, 2),
   );
 } finally {

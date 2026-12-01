@@ -1,0 +1,61 @@
+﻿
+> ai-business-agent@0.13.0 api:smoke
+> tsx scripts/api-smoke.ts
+
+Prova API web — 2026-12-01T01:42:02.925Z — server http://localhost:3210 — modello ollama/qwen3.5:4b
+NovaDesk S.r.l. è fittizia; tutti i dati sono sintetici.
+
+1) Controlli di sicurezza senza sessione
+✅ POST /api/agent/runs senza cookie: atteso 401, ottenuto 401
+
+2) Accesso con il codice demo
+✅ POST /api/demo/session: atteso 201, ottenuto 201
+
+3) Controlli di sicurezza con sessione
+✅ POST senza intestazione Origin (CSRF): atteso 403, ottenuto 403
+✅ POST da un'origine diversa (CSRF): atteso 403, ottenuto 403
+✅ Corpo non valido: atteso 400, ottenuto 400
+✅ Modello simulato vietato nella chat web: atteso 403, ottenuto 403
+✅ Conferma inesistente: atteso 404, ottenuto 404
+✅ Id non valido nel percorso: atteso 404, ottenuto 404
+
+4) Stato del sistema e modelli
+   /api/health → ok {"database":true,"mcp":true}
+   modelli: anthropic/claude-haiku-5-5 (non configurato), anthropic/claude-sonnet-5-5 (non configurato), openai/gpt-6-luna (non configurato), gemini/gemini-3.5-flash-lite (non configurato), gemini/gemini-3.8-flash (non configurato), ollama/qwen3.5:4b
+
+5) Domanda di sola lettura (TS-02) con streaming SSE
+   · [SSE] run_started {"type":"run_started","runId":"b3c52416-e4b8-4a62-a122-54a2fa882e7f","conversationId":"f16b2825-d1b3-44b0-bcdd-d044beb310e5","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 2809 in / 44 out (870 ms)
+   · [SSE] MCP → check_stock {"items":[{"sku":"MON-0001","quantity":5}]}
+   · [SSE] MCP ← check_stock: ok (39 ms)
+   · [SSE] modello: end_turn — token 2948 in / 29 out (485 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"b3c52416-e4b8-4a62-a122-54a2fa882e7f","status":"completed","stopReason":"completed","finalText":"Sì, abbiamo 40 unità disponibili di MON-0001, quindi la richiesta di 5 unità è assolutament
+   risposta (1644 ms): Sì, abbiamo 40 unità disponibili di MON-0001, quindi la richiesta di 5 unità è assolutamente sufficiente.
+✅ Run di lettura completato: atteso completed, ottenuto completed
+✅ Primo evento SSE: atteso run_started, ottenuto run_started
+✅ Ultimo evento SSE: atteso outcome, ottenuto outcome
+
+6) Doppio invio dello stesso clientRequestId (C05)
+✅ Stesso run restituito, nessun nuovo run: atteso b3c52416-e4b8-4a62-a122-54a2fa882e7f, ottenuto b3c52416-e4b8-4a62-a122-54a2fa882e7f
+
+7) Eventi passati (ripresa dopo una connessione persa)
+✅ Tutti i passi restituiti hanno seq > 2: atteso true, ottenuto true
+
+8) Ordine con conferma umana (TS-06) via API
+   · [SSE] run_started {"type":"run_started","runId":"b515141c-7b8f-4177-9c08-56e760accbc4","conversationId":"f16b2825-d1b3-44b0-bcdd-d044beb310e5","provider":"ollama","model":"qwen3.5:4b"}
+   · [SSE] modello: tool_use — token 3013 in / 75 out (1004 ms)
+   · [SSE] MCP → get_customer {"customer_code":"CUS-00017"}
+   · [SSE] MCP ← get_customer: ok (50 ms)
+   · [SSE] modello: end_turn — token 3328 in / 53 out (780 ms)
+   · [SSE] run_finished {"type":"run_finished","runId":"b515141c-7b8f-4177-9c08-56e760accbc4","status":"completed","stopReason":"completed","finalText":"Cliente confermato: Elena Ferri (CUS-00017) è attiva.\nDisponibilità MON-0001: OK (abbiamo 
+   ⚠️ Il modello non ha proposto la scrittura: esito completed — Cliente confermato: Elena Ferri (CUS-00017) è attiva.
+Disponibilità MON-0001: OK (abbiamo 40 unità).
+
+Prima di procedere con la creazione dell'ordine, hai conferma?
+
+9) Conversazione e budget
+   run nella conversazione: completed (5757 in / 73 out, 0 $); completed (6341 in / 128 out, 0 $)
+   tool chiamati: check_stock, get_customer, check_stock
+   budget: {"runLimitUsd":0.05,"scopes":[{"scope":"global","period":"2026-12","limitUsd":10,"spentUsd":0,"reservedUsd":0},{"scope":"access_code","period":"2026-12","limitUsd":5,"spentUsd":0,"reservedUsd":0},{"scope":"session","period":"lifetime","limitUsd":2,"spentUsd":0,"reservedUsd":0}]}
+
+Controlli superati: 13/14

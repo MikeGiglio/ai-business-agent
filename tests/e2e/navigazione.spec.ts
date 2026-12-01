@@ -54,6 +54,28 @@ test.describe('gestionale', () => {
     }
   });
 
+  test('la Content-Security-Policy è attiva e nessuna pagina la viola (FASE 14)', async ({ page }) => {
+    const violations: string[] = [];
+    page.on('console', (m) => {
+      if (/Content Security Policy/i.test(m.text())) violations.push(m.text());
+    });
+    const res = await page.goto('/panoramica');
+    const csp = res!.headers()['content-security-policy'] ?? '';
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).toContain("object-src 'none'");
+    for (const s of SECTIONS) {
+      await page.goto(`/${s.slug}`);
+      await expect(page.getByRole('heading', { level: 1, name: s.h1 })).toBeVisible();
+    }
+    // Architettura: Mermaid disegna gli SVG nel browser, la parte più esposta alla policy.
+    await page.goto('/architettura');
+    await expect(page.getByRole('img', { name: 'Schema entità-relazioni', exact: true }).locator('svg')).toBeVisible({
+      timeout: 30_000,
+    });
+    expect(violations).toEqual([]);
+  });
+
   test('la pagina Architettura disegna tutti i diagrammi Mermaid, senza errori (FASE 13)', async ({ page }) => {
     await page.goto('/architettura');
     const titles = [

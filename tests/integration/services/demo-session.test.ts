@@ -37,6 +37,21 @@ describe('sessioni demo', () => {
     expect(n?.n).toBe(240);
   });
 
+  it('cambiando il codice iniziale il vecchio smette di funzionare; una sessione revocata non vale più (audit FASE 14)', async () => {
+    const label = `Rotazione ${crypto.randomUUID().slice(0, 8)}`;
+    const oldCode = `OLD-${crypto.randomUUID().slice(0, 8)}`;
+    const newCode = `NEW-${crypto.randomUUID().slice(0, 8)}`;
+    await svc.ensureBootstrapCode(oldCode, label);
+    const s = await svc.createFromAccessCode(oldCode);
+    await svc.ensureBootstrapCode(newCode, label);
+    await expect(svc.createFromAccessCode(oldCode)).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    await expect(svc.createFromAccessCode(newCode)).resolves.toMatchObject({ sessionId: expect.any(String) });
+    // La sessione aperta con il vecchio codice resta valida fino alla revoca (uscita) o alla scadenza.
+    expect(await svc.resolve(s.token)).not.toBeNull();
+    await svc.revoke(s.sessionId);
+    expect(await svc.resolve(s.token)).toBeNull();
+  });
+
   it('codice errato o esaurito → errore generico (non rivela il motivo)', async () => {
     await expect(svc.createFromAccessCode('codice-inesistente')).rejects.toMatchObject({ code: 'FORBIDDEN' });
     const code = `LIM-${crypto.randomUUID().slice(0, 8)}`;

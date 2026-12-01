@@ -1,0 +1,97 @@
+{
+  "executed_at": "2026-12-01T01:53:15.025Z",
+  "endpoint": "http://localhost:3210/api/mcp",
+  "protocol": "2026-07-28",
+  "discover_ms": 93,
+  "tools": [
+    {
+      "name": "search_products",
+      "access": "read",
+      "requires_confirmation": false
+    },
+    {
+      "name": "get_product_details",
+      "access": "read",
+      "requires_confirmation": false
+    },
+    {
+      "name": "check_stock",
+      "access": "read",
+      "requires_confirmation": false
+    },
+    {
+      "name": "get_customer",
+      "access": "read",
+      "requires_confirmation": false
+    },
+    {
+      "name": "get_order",
+      "access": "read",
+      "requires_confirmation": false
+    },
+    {
+      "name": "list_orders",
+      "access": "read",
+      "requires_confirmation": false
+    },
+    {
+      "name": "get_sales_summary",
+      "access": "read",
+      "requires_confirmation": false
+    },
+    {
+      "name": "create_order",
+      "access": "write",
+      "requires_confirmation": true
+    },
+    {
+      "name": "cancel_order",
+      "access": "write",
+      "requires_confirmation": true
+    },
+    {
+      "name": "update_stock",
+      "access": "write",
+      "requires_confirmation": true
+    }
+  ],
+  "search_products": {
+    "ms": 74,
+    "kind": "ok",
+    "skus": [
+      "MON-0001",
+      "MON-0003",
+      "MON-0007"
+    ]
+  },
+  "check_stock": {
+    "items": [
+      {
+        "sku": "MON-0001",
+        "name": "Monitor NovaView 27\" QHD IPS",
+        "requested": 5,
+        "available": 40,
+        "sufficient": true,
+        "status": "disponibile",
+        "reorder_level": 8
+      }
+    ],
+    "all_sufficient": true,
+    "missing_skus": []
+  },
+  "create_order_preview": {
+    "kind": "confirmation_required",
+    "confirmation_id": "3d628b86-5a0d-48dc-8f47-fb1543898fd2",
+    "totals": {
+      "subtotal": 1445,
+      "vat": 317.9,
+      "total": 1762.9,
+      "currency": "EUR"
+    }
+  },
+  "create_order_without_confirmation": {
+    "code": "CONFIRMATION_REQUIRED",
+    "message": "Questa operazione modifica i dati e richiede la conferma esplicita dell'utente: chiedere prima l'anteprima.",
+    "retryable": false
+  }
+}
