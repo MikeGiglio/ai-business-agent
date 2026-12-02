@@ -1,22 +1,20 @@
-// Disegna in PNG i diagrammi dell'elaborato Word (FASE 15), con la stessa libreria Mermaid dell'app
-// (node_modules/mermaid) e il Chrome installato. Nessun servizio esterno.
+// Disegna in PNG i diagrammi dell'elaborato Word (FASE 15) con il Chrome installato. Nessun servizio esterno.
 // Uso: node scripts/render-diagrams.mjs   → docs/elaborato/img/<nome>.png
 //
-// Per la stampa su A4 i diagrammi molto larghi vengono salvati RUOTATI di 90° (si leggono girando il foglio):
-// così occupano tutta l'altezza della pagina e il testo resta leggibile.
-import { readFileSync, mkdirSync } from 'node:fs';
+// Due tipi di diagramma:
+// - disegnati per la stampa (scripts/elaborato-diagrams.mjs): architettura, stati, classi, casi d'uso, con
+//   posizioni scelte a mano; l'SVG va anche in docs/elaborato/diagrammi/;
+// - Mermaid (sequenza ed ER), con la stessa libreria dell'app (node_modules/mermaid).
+// I diagrammi Mermaid molto larghi verrebbero salvati ruotati di 90°; oggi nessuno lo è.
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import { PRINT_DIAGRAMS } from './elaborato-diagrams.mjs';
 
 const OUT = 'docs/elaborato/img';
 /** [file sorgente, trasformazione facoltativa del testo per la stampa] */
 const SOURCES = [
-  // Stesso diagramma della pagina Architettura, disposto dall'alto in basso per stare nella pagina A4.
-  ['docs/diagrams/architettura.mmd', (t) => t.replace(/^flowchart LR/m, 'flowchart TB')],
-  ['docs/diagrams/stato-run.mmd'],
   // Viste di sintesi dei diagrammi completi (docs/diagrams), leggibili su A4.
-  ['docs/elaborato/diagrammi/classi-mcp-sintesi.mmd'],
-  ['docs/elaborato/diagrammi/classi-harness-sintesi.mmd'],
   ['docs/elaborato/diagrammi/sequenza-sintesi.mmd'],
   ['docs/elaborato/diagrammi/er-sintesi.mmd'],
 ];
@@ -83,12 +81,13 @@ for (const [src, transform] of SOURCES) {
   console.log(`✅ ${OUT}/${name}.png${rotated ? ' (ruotato)' : ''}`);
 }
 
-// Casi d'uso: l'SVG già esportato da PlantUML (npm run docs:plantuml), convertito in PNG come immagine.
-const uc = readFileSync('docs/diagrams/use-case.svg').toString('base64');
-await page.setContent(
-  `<!doctype html><html><body style="margin:0;background:#fff"><img id="u" src="data:image/svg+xml;base64,${uc}"></body></html>`,
-);
-const ucPng = await page.locator('#u').screenshot();
-const ucRot = await saveMaybeRotated(ucPng, `${OUT}/use-case.png`);
-console.log(`✅ ${OUT}/use-case.png${ucRot ? ' (ruotato)' : ''}`);
+// Diagrammi disegnati per la stampa: SVG salvato accanto ai sorgenti, PNG a 3× per una stampa nitida.
+const sharp = await browser.newPage({ viewport: { width: 800, height: 1000 }, deviceScaleFactor: 3 });
+for (const [name, draw] of Object.entries(PRINT_DIAGRAMS)) {
+  const svgText = draw();
+  writeFileSync(`docs/elaborato/diagrammi/${name}.svg`, svgText);
+  await sharp.setContent(`<!doctype html><html><body style="margin:0;background:#fff">${svgText}</body></html>`);
+  await sharp.locator('svg').first().screenshot({ path: `${OUT}/${name}.png` });
+  console.log(`✅ ${OUT}/${name}.png (disegnato per la stampa)`);
+}
 await browser.close();

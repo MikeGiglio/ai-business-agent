@@ -2,142 +2,82 @@
 
 ## 5.1 Principio: il modello propone, l'harness decide
 
-L'harness è il programma che sta tra l'utente, il modello e il server MCP. Il modello **non chiama mai** il server MCP: restituisce del testo oppure una *richiesta* di tool call. L'harness controlla la richiesta (il tool esiste? i parametri sono validi? è una scrittura? c'è budget?) e solo dopo la esegue attraverso il client MCP.
+L'harness sta tra utente, modello e server MCP. Il modello **non chiama mai** il server: restituisce testo oppure una *richiesta* di tool call. L'harness la controlla (esistenza del tool, parametri, tipo, budget) e solo dopo la esegue con il client MCP. È scritto a mano in TypeScript, senza framework agentici: circa 1.950 righe, di cui circa 870 per il ciclo (`src/server/harness/agent-loop.ts`).
 
-Il ciclo è scritto a mano in TypeScript (`src/server/harness/agent-loop.ts`, circa 870 righe). L'harness nel suo insieme conta circa 1.950 righe, senza alcun framework agentico.
-
-La **fonte di verità** è il trascritto della conversazione salvato nella base dati (`agent_messages`). A ogni giro il ciclo rilegge il trascritto e decide da solo cosa fare:
-- se l'ultimo messaggio del modello contiene una tool call senza risultato, la risolve;
-- altrimenti chiama il modello.
-
-Grazie a questa scelta lo **stesso codice** gestisce tre situazioni diverse:
-- il flusso normale;
-- la ripresa dopo una conferma dell'utente;
-- il recupero dopo un'interruzione del processo.
+La **fonte di verità** è il trascritto salvato in `agent_messages`. A ogni giro il ciclo lo rilegge: se l'ultimo messaggio del modello ha una tool call senza risultato la risolve, altrimenti chiama il modello. Così lo **stesso codice** gestisce flusso normale, ripresa dopo una conferma e recupero dopo un'interruzione.
 
 ## 5.2 Il ciclo
 
 I commenti del codice numerano i 14 passi del ciclo.
 
-| Passo | Cosa avviene | Dove |
+| Passi | Cosa avviene | Dove |
 |---|---|---|
-| 1 | Ricezione della richiesta, salvataggio del messaggio utente | `AgentHarness.startRun` |
-| 2 | Scoperta dei tool dal server MCP (`tools/list`) | `AgentLoop.drive` → `gateway.discover()` |
-| 3 | Invio a modello di richiesta, conversazione e schemi dei tool | `callModel` |
-| 4 | Analisi della risposta: blocchi di testo e tool call | `callModel` |
-| 5 | Individuazione della tool call ancora senza risultato | `unresolvedToolCalls`, `resolvePendingToolCalls` |
-| 6 | Validazione dei parametri con lo schema pubblicato dal server | `ParameterValidator` (Ajv) |
-| 7 | Verifica del tipo di tool: lettura o scrittura | `ToolCatalog.isWrite` |
-| 8 | Per le scritture: anteprima, sospensione, attesa della decisione | `resolveWriteCall` |
-| 9 | Esecuzione del tool via MCP | `gateway.call` |
-| 10 | Registrazione del risultato nel log | `RunStore.recordStep` |
-| 11 | Risultato aggiunto alla conversazione, letto dal modello al giro successivo | `appendToolResult` |
-| 12 | Nuova iterazione | ciclo `for (;;)` |
-| 13 | Arresto: completamento o condizione esplicita | `checkStopBeforeModel`, `finish` |
-| 14 | Risposta finale all'utente | `RunOutcome.finalText` |
+| 1–2 | Salvataggio del messaggio, scoperta dei tool (`tools/list`) | `AgentHarness.startRun`, `gateway.discover()` |
+| 3–4 | Chiamata al modello con conversazione e schemi, analisi della risposta | `callModel` |
+| 5–7 | Tool call senza risultato, validazione dei parametri, lettura o scrittura | `resolvePendingToolCalls`, `ParameterValidator` (Ajv), `ToolCatalog.isWrite` |
+| 8 | Scritture: anteprima, sospensione, attesa della decisione | `resolveWriteCall` |
+| 9–11 | Esecuzione via MCP, log, risultato aggiunto alla conversazione | `gateway.call`, `RunStore.recordStep`, `appendToolResult` |
+| 12–14 | Nuova iterazione, arresto, risposta finale | `for (;;)`, `checkStopBeforeModel`, `finish`, `RunOutcome.finalText` |
 
-Si esegue **una sola tool call per turno** (ADR-010). Se il modello ne chiede più di una, le altre ricevono l'errore esplicito `ONE_TOOL_PER_TURN` e il modello può richiederle dopo aver letto il primo risultato. Le ragioni sono due: il log resta lineare, e una scrittura non può mai partire "in parallelo" a una lettura che ne doveva condizionare la decisione.
+Si esegue **una sola tool call per turno** (ADR-010): le altre ricevono `ONE_TOOL_PER_TURN` e il modello può richiederle dopo il primo risultato. Il log resta lineare e nessuna scrittura parte in parallelo a una lettura che doveva condizionarla.
 
 ## 5.3 Condizioni di arresto
 
-Il ciclo non ha un'uscita implicita: si ferma solo per uno di 13 motivi espliciti, salvati nel campo `stop_reason` dell'esecuzione. I limiti sono configurabili; l'amministratore può alzarli fino a un tetto deciso dal server, l'operatore può solo abbassarli.
+Il ciclo si ferma solo per uno di 13 motivi espliciti, salvati in `stop_reason`. L'amministratore può alzare i limiti fino a un tetto del server, l'operatore solo abbassarli.
 
 | Motivo | Quando | Valore predefinito |
 |---|---|---|
-| `completed` | Il modello risponde senza chiedere tool | — |
+| `completed` | Risposta senza tool call | — |
 | `max_iterations` | Chiamate al modello esaurite | 8 (tetto 15) |
-| `run_timeout` | Durata massima della richiesta | 240 s (la piattaforma ne concede 300) |
+| `run_timeout` | Durata massima | 240 s (la piattaforma concede 300) |
 | `token_limit` | Token totali dell'esecuzione | 60.000 |
-| `budget_exceeded` | La prenotazione del costo è rifiutata in uno degli ambiti | 0,05 $ per esecuzione, 2 $ per sessione, 5 $/mese per codice, 10 $/mese globali |
+| `budget_exceeded` | Prenotazione del costo rifiutata | 0,05 $ per esecuzione, 2 $ per sessione, 5 $/mese per codice, 10 $/mese globali |
 | `consecutive_tool_errors` | Errori di tool di fila | 3 |
 | `loop_detected` | Stessa tool call con argomenti identici | oltre 3 volte |
 | `tools_unavailable` | Server MCP irraggiungibile | — |
-| `provider_error` | Errore non ritentabile del fornitore, o tentativi esauriti | 2 nuovi tentativi |
+| `provider_error` | Errore non ritentabile o tentativi esauriti | 2 nuovi tentativi |
 | `output_truncated` | Risposta tagliata per lunghezza | — |
 | `confirmation_expired` | Nessuna decisione sulla conferma | 10 minuti |
 | `cancelled_by_user` | Pulsante "Interrompi" | — |
-| `internal_error` | Eccezione imprevista (messaggio generico all'utente) | — |
+| `internal_error` | Eccezione imprevista | — |
 
-I limiti su iterazioni, tempo e token si controllano **prima** di ogni chiamata al modello: un'esecuzione non spende mai una chiamata che sa già di non poter usare. Quando si ferma per un limite, l'agente lo dice all'utente con un messaggio chiaro. Per esempio: *"Ho raggiunto il limite di 2 passaggi per questa richiesta. Ecco cosa sono riuscito a fare finora; puoi chiedermi di continuare."* (scenario TS-14).
+Iterazioni, tempo e token si controllano **prima** di ogni chiamata al modello. Se si ferma per un limite, l'agente lo spiega all'utente (scenario TS-14).
 
 ## 5.4 Gestione degli errori dei tool
 
-| Situazione | Chi la rileva | Cosa riceve il modello | Conta tra gli errori di fila |
+| Situazione | Rilevata da | Il modello riceve | Errore di fila? |
 |---|---|---|---|
-| Tool inesistente (inventato dal modello) | `ToolCatalog` | `TOOL_NOT_FOUND` con l'elenco dei tool validi | sì |
-| Parametri non validi | Ajv nell'harness, Zod nel server | `VALIDATION_ERROR` con i problemi campo per campo | sì |
+| Tool inesistente | `ToolCatalog` | `TOOL_NOT_FOUND` e l'elenco dei tool validi | sì |
+| Parametri non validi | Ajv (harness), Zod (server) | `VALIDATION_ERROR` campo per campo | sì |
 | Errore di business | server | `NOT_FOUND`, `INSUFFICIENT_STOCK`, `INVALID_STATE`, `AMBIGUOUS_MATCH`… | no |
-| Eccezione dentro il tool | involucro del server | `INTERNAL_ERROR` generico | sì |
-| Tempo scaduto | segnale di interruzione (15 s) | `TOOL_TIMEOUT` | sì |
-| Server MCP non raggiungibile | client MCP | un nuovo tentativo, poi `TOOL_UNAVAILABLE` | sì |
-| Fornitore del modello sovraccarico o in errore di rete | adattatore | nessun messaggio: l'harness ritenta con attesa crescente e registra il tentativo | — |
+| Eccezione nel tool | involucro del server | `INTERNAL_ERROR` generico | sì |
+| Tempo scaduto (15 s) | segnale di interruzione | `TOOL_TIMEOUT` | sì |
+| Server MCP irraggiungibile | client MCP | un nuovo tentativo, poi `TOOL_UNAVAILABLE` | sì |
+| Fornitore sovraccarico o errore di rete | adattatore | nulla: l'harness ritenta con attesa crescente | — |
 
-Gli errori **diventano dati** per il modello: il risultato del tool contiene un codice, un messaggio in italiano e l'indicazione se ha senso ritentare. Il modello può così correggere i parametri o spiegare il problema all'utente invece di inventare una risposta.
-
-Gli errori di business non contano tra gli errori consecutivi, perché sono risposte legittime: "giacenza insufficiente" è un'informazione, non un guasto.
-
-Il risultato di un tool passato al modello è tagliato a 12.000 caratteri. Così si limitano i costi e la superficie per istruzioni ostili nascoste nei dati.
+Gli errori **diventano dati** (codice, messaggio in italiano, indicazione se ritentare): il modello corregge i parametri o spiega il problema invece di inventare. Il risultato passato al modello è tagliato a 12.000 caratteri, per limitare costi e superficie per istruzioni ostili nascoste nei dati.
 
 ## 5.5 Conferma umana (human-in-the-loop)
 
-Quando il modello chiede un tool di scrittura, l'harness:
+Per un tool di scrittura l'harness controlla il limite di 3 scritture proposte per esecuzione e chiama il tool in **modalità anteprima**. Se l'anteprima fallisce, l'errore va al modello senza coinvolgere l'utente. Altrimenti l'esecuzione si **sospende** (`awaiting_confirmation`), l'interfaccia riceve l'evento `confirmation_required` e la richiesta HTTP termina.
 
-1. controlla il limite di scritture proposte per esecuzione (3);
-2. chiama il tool in **modalità anteprima**: il server crea la conferma in attesa e restituisce l'anteprima;
-3. se l'anteprima fallisce già (per esempio per giacenza insufficiente), passa l'errore al modello e non chiede nulla all'utente;
-4. altrimenti **sospende** l'esecuzione (`awaiting_confirmation`), invia all'interfaccia l'evento `confirmation_required` e termina la richiesta HTTP.
-
-L'interfaccia mostra **l'anteprima calcolata dal server, non il testo del modello**: cliente, righe, prezzi, IVA, totale, giacenza prima e dopo, avvisi. C'è un conto alla rovescia e due pulsanti, Approva e Rifiuta; la chat resta bloccata finché non si decide.
-
-Alla decisione l'harness riprende ed esegue il tool, oppure restituisce al modello `USER_REJECTED`, `CONFIRMATION_EXPIRED` o `CONFIRMATION_STALE`, sempre con il messaggio "nessun dato è stato modificato". La decisione letta è **quella salvata nella base dati**, mai il testo della conversazione: se il modello scrive "l'utente ha confermato", non cambia nulla.
+L'interfaccia mostra **l'anteprima calcolata dal server, non il testo del modello** (cliente, righe, prezzi, IVA, totale, giacenza prima e dopo, avvisi), con conto alla rovescia, Approva e Rifiuta; la chat resta bloccata. Poi l'harness esegue il tool o restituisce al modello `USER_REJECTED`, `CONFIRMATION_EXPIRED` o `CONFIRMATION_STALE`, con "nessun dato è stato modificato". Conta solo la decisione **salvata nella base dati**: se il modello scrive "l'utente ha confermato", non cambia nulla.
 
 | Minaccia | Contromisura |
 |---|---|
-| Il modello si auto-approva o finge una conferma | L'approvazione richiede il cookie dell'utente e un clic; il token non entra mai nel contesto del modello |
-| Argomenti cambiati dopo l'approvazione | Hash canonico di tool e argomenti, verificato all'esecuzione |
-| Dati cambiati dopo l'anteprima | Impronta ricalcolata con le righe bloccate |
-| Token riusato o doppio clic | Token monouso; un secondo invio restituisce l'esito salvato senza scrivere di nuovo |
-| Chiamata diretta al server MCP | Senza token valido: `CONFIRMATION_REQUIRED` |
-| Istruzioni ostili dentro un dato | Prompt di sistema: i risultati dei tool sono dati; nessun tool generico (niente SQL o URL liberi); ogni scrittura passa comunque dall'utente |
+| Il modello si auto-approva o finge una conferma | Servono cookie dell'utente e clic; il token non entra mai nel contesto del modello |
+| Argomenti o dati cambiati, token riusato, chiamata diretta al server | Controlli del server (paragrafo 4.3) |
+| Istruzioni ostili in un dato | Il prompt di sistema tratta i risultati come dati; nessun tool generico (SQL o URL liberi); ogni scrittura passa dall'utente |
 
 ## 5.6 Log strutturato
 
-Ogni esecuzione lascia tre registri, collegati da un identificativo di correlazione `<id esecuzione>:<passo>`:
+Ogni esecuzione lascia tre registri, collegati dall'identificativo di correlazione `<id esecuzione>:<passo>`:
 
-- **`agent_steps`, lato harness.** Un passo per ogni evento, con tipo, stato, durata e contenuto:
-  - avvio (con l'elenco dei tool scoperti);
-  - richiesta al modello (numero di messaggi e di tool, token d'ingresso stimati, importo prenotato);
-  - risposta del modello (testo, tool call, token reali, costo);
-  - validazione, tool call e risultato (tool, parametri, esito);
-  - richiesta e decisione di conferma;
-  - nuovi tentativi, errori, arresto.
-- **`mcp_tool_executions`, lato server.** Ogni esecuzione di un tool, con argomenti, esito, codice d'errore, durata e conferma collegata. I movimenti di magazzino generati da una scrittura puntano a questa riga.
-- **`ai_usage_ledger`, lato consumi.** Ogni chiamata al modello, con fornitore, modello, token d'ingresso e d'uscita, origine del dato (`reported` se dichiarato dal fornitore, `estimated` o `unavailable`), listino applicato e costo stimato.
+- **`agent_steps`** (harness): un passo per evento (avvio, modello, validazione, tool call e risultato, conferma, nuovi tentativi, errori, arresto), con tipo, stato, durata e contenuto;
+- **`mcp_tool_executions`** (server): ogni esecuzione di tool con argomenti, esito, codice d'errore, durata e conferma; i movimenti di magazzino puntano a questa riga;
+- **`ai_usage_ledger`** (consumi): ogni chiamata al modello con fornitore, modello, token, origine del dato (`reported`, `estimated`, `unavailable`), listino e costo stimato.
 
-Ogni passo ha una chiave deterministica (es. `it2:tool:<id della call>`) unica per esecuzione. Riprendere un'esecuzione non duplica i passi.
-
-Estratto del log reale dello scenario TS-06 (`agent_steps`, contenuti abbreviati):
-
-| # | Iter. | Tipo | Durata | Contenuto |
-|---|---|---|---|---|
-| 1 | 0 | `run_started` | — | 10 tool scoperti, con tipo di accesso |
-| 2 | 1 | `model_request` | 1.669 ms | `qwen3.5:4b`, 1 messaggio, 10 tool, 3.830 token stimati |
-| 3 | 1 | `model_response` | 1.669 ms | tool call; 2.766 token in, 77 out; costo 0 $ |
-| 4 | 1 | `tool_call` | 48 ms | `check_stock` {items: [{sku: MON-0001, quantity: 5}]} |
-| 5 | 1 | `tool_result` | 48 ms | disponibili 40, richiesti 5, sufficiente |
-| 6–7 | 2 | richiesta e risposta del modello | 2.076 ms | "Procedo ora a creare l'ordine…" + tool call `create_order` |
-| 8 | 2 | `tool_call` (anteprima) | 22 ms | `create_order` in modalità `preview` |
-| 9 | 2 | `confirmation_requested` | 25 ms | anteprima: 5 × MON-0001 a 289 €, giacenza dopo 35 |
-| 10–11 | 2 | ripresa e `confirmation_decided` | — | decisione `approved` |
-| 12–13 | 2 | `tool_call` e `tool_result` (esecuzione) | 80 ms | ordine creato |
-| 14–15 | 3 | richiesta e risposta del modello | 2.390 ms | risposta finale con numero d'ordine e totali |
-| 16 | 3 | `stop` | — | `completed` |
-
-Nell'interfaccia lo stesso log è visibile in due modi:
-- **in tempo reale** nell'assistente, come linea temporale delle operazioni trasmessa con *Server-Sent Events*;
-- **a posteriori** nella sezione *Log dell'agente*, con filtri, dettaglio di ogni esecuzione ed esportazione in JSON.
-
-Token, chiavi, cookie e intestazioni di autorizzazione vengono oscurati prima di essere scritti.
+Ogni passo ha una chiave deterministica unica per esecuzione (es. `it2:tool:<id della call>`): una ripresa non duplica i passi. Token, chiavi, cookie e intestazioni di autorizzazione sono oscurati. Il log si segue **in tempo reale** nell'assistente (*Server-Sent Events*) e **a posteriori** in *Log dell'agente*, con filtri ed esportazione JSON.
 
 ## 5.7 Astrazione dal modello
 
@@ -150,36 +90,18 @@ interface ModelProvider {
 }
 ```
 
-La richiesta contiene istruzioni di sistema, messaggi, tool, modello, massimo di token d'uscita e opzioni. La risposta contiene blocchi normalizzati (testo, tool call, ed eventuali blocchi opachi propri del fornitore), il motivo di fine, i token e la latenza. Ogni adattatore traduce in entrambe le direzioni:
-
-| Dato | Anthropic | OpenAI / Gemini | Ollama |
-|---|---|---|---|
-| Tool call | blocchi `tool_use` | `tool_calls`, argomenti come stringa JSON | `tool_calls`, argomenti come oggetto |
-| Risultato del tool | blocco `tool_result` | messaggio di ruolo `tool` | messaggio di ruolo `tool` |
-| Token | `input_tokens`, `output_tokens` | `prompt_tokens`, `completion_tokens` | `prompt_eval_count`, `eval_count` |
-
-Gli errori di ogni fornitore diventano un `ProviderError` con un tipo (limite di frequenza, sovraccarico, rete, autenticazione, richiesta non valida…) e l'indicazione se è ritentabile. I client degli SDK sono creati senza nuovi tentativi automatici: li fa l'harness, così ogni tentativo finisce nel log.
-
-Il modello da usare si sceglie nell'interfaccia o con un parametro della riga di comando. I parametri specifici di ciascun modello stanno nella tabella `ai_models`, quindi cambiare modello **non richiede modifiche al codice**. Due esempi: per Ollama la dimensione del contesto e la disattivazione del ragionamento; per Anthropic l'assenza di `temperature`, rifiutata dai modelli attuali.
+Richiesta e risposta sono normalizzate; ogni adattatore (Anthropic, OpenAI / Gemini, Ollama) traduce in entrambe le direzioni tool call, risultati e conteggi di token. Gli errori diventano un `ProviderError` con un tipo (limite di frequenza, sovraccarico, rete, autenticazione…) e l'indicazione se è ritentabile. Gli SDK non ritentano da soli: lo fa l'harness, così ogni tentativo finisce nel log. I parametri di ciascun modello stanno nella tabella `ai_models` (es. niente `temperature` per Anthropic): cambiare modello **non richiede modifiche al codice**.
 
 ## 5.8 Budget e costi
 
-Prima di ogni chiamata a un modello a pagamento, il `BudgetGuard` **prenota** il costo massimo plausibile della chiamata. La stima è prudente: token d'ingresso ≈ caratteri / 3, e il massimo dei token d'uscita.
-
-La prenotazione avviene in una transazione su quattro ambiti in ordine fisso (globale, codice d'accesso, sessione, esecuzione) con un `UPDATE` condizionale. Se anche un solo ambito supererebbe il limite, si annulla tutto e l'esecuzione si ferma con `budget_exceeded`. Una prova con 10 richieste simultanee ha mostrato che il blocco di riga impedisce di superare il limite.
-
-Dopo la risposta, la prenotazione viene **saldata** con il costo calcolato dai token reali e registrata nel ledger. Se il processo termina prima del saldo, la prenotazione scade dopo 5 minuti e viene addebitata per intero: è la scelta prudente.
+Prima di ogni chiamata a pagamento il `BudgetGuard` **prenota** il costo massimo plausibile (ingresso ≈ caratteri / 3, più il massimo dei token d'uscita) su quattro ambiti in ordine fisso (globale, codice d'accesso, sessione, esecuzione), in una transazione con `UPDATE` condizionale. Se un ambito supererebbe il limite si annulla tutto e l'esecuzione si ferma con `budget_exceeded`. Una prova con 10 richieste simultanee ha mostrato che il blocco di riga impedisce di superarlo. Dopo la risposta la prenotazione è **saldata** con il costo reale; se il processo termina prima, scade dopo 5 minuti ed è addebitata per intero.
 
 ## 5.9 Idempotenza e recupero
 
-- **Doppio invio dello stesso messaggio** (doppio clic, rete instabile): ogni invio porta un `client_request_id` generato dal browser e la base dati impone che sia unico per sessione. Il secondo invio restituisce la stessa esecuzione.
-- **Un solo esecutore per esecuzione:** un *lease* con scadenza, acquisito con un `UPDATE` condizionale e rinnovato a ogni iterazione.
-- **Processo terminato a metà:** il lease scade e l'esecuzione viene segnata `interrupted`. Il pulsante "Riprendi" la fa ripartire dal trascritto:
-  - un tool di lettura viene rieseguito;
-  - un tool di scrittura viene richiamato con lo stesso token, e il server restituisce l'esito salvato se la scrittura era già avvenuta.
+- **Doppio invio:** un `client_request_id` unico per sessione; il secondo invio restituisce la stessa esecuzione.
+- **Un solo esecutore:** un *lease* con scadenza, acquisito con `UPDATE` condizionale e rinnovato a ogni iterazione.
+- **Processo terminato:** scaduto il lease, l'esecuzione è `interrupted`; "Riprendi" riparte dal trascritto, rieseguendo le letture e richiamando le scritture con lo stesso token (il server restituisce l'esito salvato).
 
 ## 5.10 Interfacce
 
-- **Web.** L'assistente AI è nel gestionale: conversazioni, scelta del modello, linea temporale dei passi in tempo reale, token, costo stimato, durata e finestra di conferma.
-- **Riga di comando.** `npm run agent -- --provider ollama --model qwen3.5:4b` usa lo stesso harness. Le conferme si danno nel terminale (`s` per approvare).
-- **Test Center.** Esegue gli scenari con lo stesso harness in una sessione isolata (capitolo 7).
+Lo stesso harness serve l'assistente **web**, la **riga di comando** (`npm run agent -- --provider ollama --model qwen3.5:4b`, conferma con `s`) e il **Test Center**, che esegue gli scenari in una sessione isolata (capitolo 7).

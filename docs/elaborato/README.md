@@ -2,6 +2,8 @@
 
 Testo dell'elaborato in Markdown, un file per capitolo, e la versione Word generata da questi file.
 
+**Limite di lunghezza:** da 6.000 a 10.000 parole. La versione Word conta 9.237 parole in tutto (frontespizio, capitoli e appendici), misurate con Word il 02/12/2026; restano circa 750 parole di margine per frontespizio, paragrafo 8.4 e ritocchi.
+
 | File | Contenuto | Punti della traccia |
 |---|---|---|
 | `00-frontespizio.md` | Titolo, dati dello studente, sommario | — |
@@ -14,7 +16,7 @@ Testo dell'elaborato in Markdown, un file per capitolo, e la versione Word gener
 | `07-test.md` | 18 scenari, anomalie, schermate | D6 |
 | `08-analisi-critica.md` | Errori, costi, benefici, confronto manuale, limiti | D7 |
 | `09-conclusioni.md` | Conclusioni | — |
-| `10-appendici.md` | Installazione, documentazione dei tool, costi, glossario | D3, D4 |
+| `10-appendici.md` | Installazione, documentazione dei tool (forma breve, `docs/tools/SINTESI.md`), glossario | D3, D4 |
 | `prova-cronometrata.md` | Scheda per la misura dei tempi manuali (da compilare) | D7 |
 | `Elaborato-AI-Business-Agent.docx` | Versione Word, generata | tutti |
 
@@ -27,6 +29,7 @@ Testo dell'elaborato in Markdown, un file per capitolo, e la versione Word gener
 
 ## Come si rigenera
 
-- Immagini dei diagrammi: `node scripts/render-diagrams.mjs` (usa il Chrome installato e la Mermaid del progetto).
+- Immagini dei diagrammi: `node scripts/render-diagrams.mjs` (usa il Chrome installato). Architettura, stati, classi e casi d'uso sono disegnati per la stampa in `scripts/elaborato-diagrams.mjs` (SVG in `diagrammi/`); sequenza ed ER con la Mermaid del progetto.
+- Documentazione dei tool in forma breve: `npm run docs:tools`.
 - Tabella dei costi: `npm run costs:projection` (serve il database locale).
 - Documento Word: `npm run elaborato:docx`.

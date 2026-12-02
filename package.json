@@ -1,6 +1,6 @@
 {
   "name": "ai-business-agent",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "private": true,
   "description": "AI Business Agent â€” Project Work 26 (L-31): gestionale dell'impresa fittizia NovaDesk S.r.l. con server MCP e harness agentico scritto a mano.",
   "license": "MIT",
