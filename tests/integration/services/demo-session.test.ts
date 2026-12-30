@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { DatabaseHandle } from '../../../src/server/db/connection';
 import { accessCodes, aiUsageLedger, demoSessions, orders } from '../../../src/server/db/schema';
@@ -60,6 +60,22 @@ describe('sessioni demo', () => {
     const e = await svc.createFromAccessCode(code).catch((x: unknown) => x);
     expect(e).toBeInstanceOf(DomainError);
     expect((e as DomainError).message).toBe('Codice demo non valido, scaduto o esaurito.');
+  });
+
+  it('accesso libero: sessioni operatore isolate, con un limite sulle sessioni attive', async () => {
+    const a = await svc.createOpenAccess();
+    const b = await svc.createOpenAccess();
+    expect(a.sessionId).not.toBe(b.sessionId);
+    const ctx = await svc.resolve(a.token);
+    expect(ctx).toMatchObject({ role: 'operator', kind: 'demo' });
+    const active = await h.db.$count(
+      demoSessions,
+      and(eq(demoSessions.accessCodeId, ctx!.accessCodeId!), eq(demoSessions.status, 'active')),
+    );
+    await expect(svc.createOpenAccess({}, active)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    await svc.revoke(b.sessionId); // si libera un posto
+    const c = await svc.createOpenAccess({}, active);
+    for (const s of [a, c]) await svc.revoke(s.sessionId);
   });
 
   it('token assente, malformato o di sessione scaduta → nessun contesto', async () => {

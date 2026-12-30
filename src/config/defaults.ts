@@ -65,6 +65,9 @@ export const DEFAULT_RATE_LIMITS: RateLimits = {
 };
 
 export const DEMO_SESSION_TTL_DAYS = 7;
+/** Accesso libero (senza codice): sessioni attive contemporanee e nuove sessioni al giorno per indirizzo. */
+export const OPEN_ACCESS_MAX_ACTIVE_SESSIONS = 200;
+export const OPEN_ACCESS_DAILY_SESSIONS_PER_IP = 20;
 export const TEST_SANDBOX_TTL_DAYS = 30;
 
 export const SETTING_KEYS = {

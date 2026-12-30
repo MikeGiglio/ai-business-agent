@@ -4,7 +4,7 @@
 
 | Chi | Come accede | Cosa può fare |
 |---|---|---|
-| **Docente / operatore demo** | Codice demo → `POST /api/demo/session` → nuovo utente `operator` e nuova `demo_session` con i dati iniziali | Usare il gestionale e l'assistente nella **propria** sessione, scegliere provider e modello tra quelli abilitati, abbassare (mai alzare) i limiti, ripristinare la propria demo |
+| **Docente / operatore demo** | Pulsante senza codice (oppure codice demo, con `DEMO_OPEN_ACCESS=false`) → `POST /api/demo/session` → nuovo utente `operator` e nuova `demo_session` con i dati iniziali | Usare il gestionale e l'assistente nella **propria** sessione, scegliere provider e modello tra quelli abilitati, abbassare (mai alzare) i limiti, ripristinare la propria demo |
 | **Admin (studente)** | `/admin/login` con email e password (hash `scrypt` in una variabile d'ambiente, nessun account esterno) | Abilitare provider e modelli, modificare prezzi e limiti, budget, codici demo, sessioni, interruttore AI, costi reali |
 
 - Il cookie di sessione è casuale a 256 bit, `httpOnly`, `Secure`, `SameSite=Lax`, durata 7 giorni; nel DB c'è solo l'hash.
@@ -57,7 +57,7 @@ La prenotazione è atomica (vedi `harness-e-hitl.md` §8). Lo storico `ai_usage_
 | Variabili d'ambiente | Validate con Zod all'avvio (`src/config/env.ts`) |
 | Autenticazione MCP | JWT HS256 (`jose`) di 5 minuti con `sid`, `uid`, `scopes`, `rid`, `aud`; controllo Host/Origin; senza token → `401` (spike A) |
 | Autorizzazione | Ruoli verificati lato server; scope per tool; per scrivere serve anche il token di conferma |
-| Rate limiting | Codice demo: 5 tentativi ogni 15 minuti per IP (hash). Run: 20 all'ora e 100 al giorno per sessione, **1 run attivo alla volta**. Chiamate MCP: 120 al minuto per sessione |
+| Rate limiting | Accesso alla demo: 5 tentativi ogni 15 minuti per IP (hash); senza codice anche 20 sessioni al giorno per IP e 200 attive in totale. Run: 20 all'ora e 100 al giorno per sessione, **1 run attivo alla volta**. Chiamate MCP: 120 al minuto per sessione |
 | Validazione input | Zod su form, API e tool; messaggi di chat al massimo di 2.000 caratteri |
 | SQL injection | Solo query parametrizzate Drizzle; ESLint vieta `sql.raw` fuori dalle migrazioni |
 | Prompt injection | Nessun tool generico (niente SQL o URL liberi); privilegi minimi; scritture solo con conferma umana su anteprima del server; risultati dei tool marcati come dati; impostazioni irraggiungibili dal modello; massimo 3 scritture per run; scenario 16 |

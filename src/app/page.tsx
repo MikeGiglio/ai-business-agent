@@ -1,10 +1,11 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { AdminLoginForm, DemoCodeForm } from '@/components/access/access-forms';
+import { AdminLoginForm, DemoCodeForm, OpenDemoButton } from '@/components/access/access-forms';
 import { PreviewReceipt, type ReceiptData } from '@/components/access/preview-receipt';
 import { BrandMark } from '@/components/shell/brand-mark';
 import { ThemeToggle } from '@/components/shell/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { serverEnv } from '@/config/env';
 import { currentSession } from '@/server/security/session';
 
 export const dynamic = 'force-dynamic';
@@ -49,6 +50,7 @@ const FLOW = [
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ sessione?: string }> }) {
   const [ctx, params] = await Promise.all([currentSession(), searchParams]);
+  const openAccess = serverEnv().DEMO_OPEN_ACCESS;
   return (
     <div className="min-h-dvh bg-background">
       <header className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-4 md:px-8">
@@ -72,7 +74,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </p>
             {params.sessione === 'scaduta' && !ctx && (
               <p role="status" className="max-w-[56ch] rounded-md bg-pill-warning px-3 py-2 text-pill-warning-ink">
-                La sessione è scaduta o non è valida: inserisci di nuovo il codice demo.
+                {openAccess
+                  ? 'La sessione è scaduta o non è valida: entra di nuovo nella demo.'
+                  : 'La sessione è scaduta o non è valida: inserisci di nuovo il codice demo.'}
               </p>
             )}
             {ctx ? (
@@ -84,6 +88,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 </Button>
                 <p className="text-[13px] text-muted-foreground">Hai già una sessione attiva su questo browser.</p>
               </div>
+            ) : openAccess ? (
+              <OpenDemoButton />
             ) : (
               <DemoCodeForm />
             )}

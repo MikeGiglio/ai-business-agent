@@ -31,12 +31,19 @@ test.describe('accesso', () => {
     await page.screenshot({ path: `${SHOTS}/accesso.png` });
   });
 
-  test('un codice demo sbagliato mostra un errore chiaro e non entra', async ({ page }) => {
+  test('con l’accesso libero non si chiede il codice, ma un codice sbagliato resta rifiutato', async ({ page }) => {
     await page.goto('/');
-    await page.getByLabel('Codice demo').fill('CODICE-SBAGLIATO');
-    await page.getByRole('button', { name: 'Entra nella demo' }).click();
-    await expect(page.getByRole('alert')).toBeVisible();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('button', { name: 'Entra nella demo' })).toBeVisible();
+    await expect(page.getByLabel('Codice demo')).toHaveCount(0);
+    const status = await page.evaluate(async () => {
+      const res = await fetch('/api/demo/session', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code: 'CODICE-SBAGLIATO' }),
+      });
+      return res.status;
+    });
+    expect(status).toBe(403);
   });
 });
 

@@ -45,6 +45,8 @@ export const serverEnvSchema = z.object({
   ADMIN_EMAIL: optionalSecret,
   ADMIN_PASSWORD_HASH: optionalSecret,
   DEMO_BOOTSTRAP_CODE: optionalSecret,
+  // true: si entra nella demo con un pulsante; false: serve il codice demo. L'area amministratore resta protetta.
+  DEMO_OPEN_ACCESS: booleanFromString,
   AI_ENABLED: booleanFromString,
   AI_MONTHLY_BUDGET_USD: z.coerce.number().positive().max(1000).default(10),
   ANTHROPIC_API_KEY: optionalSecret,

@@ -22,6 +22,45 @@ async function postJson(url: string, body: unknown): Promise<{ ok: boolean; mess
   }
 }
 
+/** Accesso libero (DEMO_OPEN_ACCESS): un pulsante, nessun codice. Crea una sessione isolata con i dati iniziali. */
+export function OpenDemoButton() {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="flex flex-col gap-2">
+      <Button
+        type="button"
+        disabled={busy}
+        className="h-10 self-start px-4"
+        onClick={async () => {
+          setBusy(true);
+          setError(null);
+          const r = await postJson('/api/demo/session', {});
+          if (r.ok) router.push('/panoramica');
+          else {
+            setError(r.message ?? 'Accesso non riuscito: riprova.');
+            setBusy(false);
+          }
+        }}
+      >
+        {busy ? 'Preparo la tua sessione…' : 'Entra nella demo'}
+        {!busy && <ArrowRight className="size-4" />}
+      </Button>
+      {error ? (
+        <p role="alert" className="text-[13px] text-negative">
+          {error}
+        </p>
+      ) : (
+        <p className="text-[13px] text-muted-foreground">
+          Non serve registrarsi. Ogni accesso apre una sessione separata con i suoi dati: puoi provare ordini e
+          annullamenti senza toccare quelli degli altri.
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Accesso con il codice demo (quello consegnato al docente): crea una sessione isolata con i dati iniziali. */
 export function DemoCodeForm() {
   const router = useRouter();

@@ -2,7 +2,7 @@
 
 Questa guida porta da un PC vuoto all'app funzionante, prima **in locale** e poi **online**. Ogni comando è uno di quelli definiti in `package.json`.
 
-> **Il docente non deve installare nulla.** Basta aprire https://ai-business-agent-lime.vercel.app e inserire il codice demo. Questa guida serve a chi vuole eseguire o modificare il progetto.
+> **Il docente non deve installare nulla.** Basta aprire https://ai-business-agent-lime.vercel.app e premere **Entra nella demo**. Questa guida serve a chi vuole eseguire o modificare il progetto.
 
 ## 1. Prerequisiti
 
@@ -44,7 +44,7 @@ Apri `.env.local` e compila:
    ```powershell
    node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
    ```
-2. **codice demo**: `DEMO_BOOTSTRAP_CODE`, a scelta. Nel database finisce solo l'hash;
+2. **codice demo**: `DEMO_BOOTSTRAP_CODE`, a scelta; serve solo con `DEMO_OPEN_ACCESS=false`. Nel database finisce solo l'hash;
 3. **amministratore** (facoltativo): `ADMIN_EMAIL` e `ADMIN_PASSWORD_HASH`, generato con:
    ```powershell
    npm run admin:hash -- "una-password-lunga-almeno-12-caratteri"
@@ -71,7 +71,7 @@ Applica le migrazioni e inserisce i dati condivisi: 8 categorie, 60 prodotti, 12
 npm run dev
 ```
 
-Apri http://localhost:3210 e inserisci il codice demo. La porta 3210 è dedicata al progetto.
+Apri http://localhost:3210 e premi **Entra nella demo**. La porta 3210 è dedicata al progetto.
 
 ## 6. Modello locale (facoltativo)
 
@@ -119,6 +119,6 @@ I passi per Vercel e Neon sono nella sezione **Pubblicazione** del [README](../.
 | `TEST_DATABASE_URL non impostata` | manca la variabile in `.env.local` | copiala da `.env.example` |
 | la porta 55432 è occupata | un altro Postgres usa la stessa porta | ferma l'altro servizio o cambia la porta in `compose.yaml` e negli URL |
 | l'assistente dice "non disponibile" | nessuna chiave AI e Ollama spento | avvia Ollama oppure aggiungi una chiave |
-| "La sessione è scaduta o non è valida" | sessione demo scaduta o database reinizializzato | rientra con il codice demo |
+| "La sessione è scaduta o non è valida" | sessione demo scaduta o database reinizializzato | premi di nuovo **Entra nella demo** |
 | i diagrammi Mermaid restano vuoti in `npm run dev` | limite noto in sviluppo (FASE 09) | usa `npm run build` e poi `npm run start` |
 | avevi già il database con PostgreSQL 17 (prima della FASE 14) | la 18 usa un volume nuovo (`aba_pgdata18`); il vecchio resta intatto ma non viene più letto | `npm run db:setup` crea dati nuovi; per tenere i vecchi: `pg_dump` dal container 17 e `pg_restore` nel 18 (procedura nel report FASE 14) |

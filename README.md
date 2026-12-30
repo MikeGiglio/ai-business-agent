@@ -5,7 +5,7 @@ Integrazione di AI agent nel sistema informativo di un'impresa: server **MCP** (
 
 > NovaDesk S.r.l. è un'impresa **interamente fittizia**, creata per questo Project Work. Dati, persone e ordini sono sintetici. Ogni riferimento a imprese reali è casuale.
 
-**Online:** https://ai-business-agent-lime.vercel.app (accesso con il codice demo).
+**Online:** https://ai-business-agent-lime.vercel.app (accesso libero, senza codice).
 
 **Stato:** in sviluppo. Avanzamento per fasi in [`docs/report/`](docs/report/); requisiti e conformità in [`docs/00-requisiti/matrice-conformita.md`](docs/00-requisiti/matrice-conformita.md).
 
@@ -55,7 +55,7 @@ Un gestionale (prodotti, magazzino, clienti, ordini, vendite) con un **assistent
 
 ### Usare l'interfaccia
 
-Apri http://localhost:3210 e inserisci il codice demo (variabile `DEMO_BOOTSTRAP_CODE` in `.env.local`). Ogni accesso crea una sessione isolata con i dati iniziali. Sezioni:
+Apri http://localhost:3210 e premi **Entra nella demo**. Con `DEMO_OPEN_ACCESS=false` in `.env.local` serve invece il codice demo (`DEMO_BOOTSTRAP_CODE`). Ogni accesso crea una sessione isolata con i dati iniziali. Sezioni:
 
 - **Gestionale:** Panoramica, Ordini, Prodotti, Magazzino, Clienti;
 - **Agente:** Assistente AI, Log dell'agente, Strumenti MCP, Test Center;

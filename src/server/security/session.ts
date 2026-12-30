@@ -30,7 +30,7 @@ export async function currentSession(): Promise<SessionContext | null> {
 /** Come currentSession, ma lancia un errore 401 gestito dalle route. */
 export async function requireSession(): Promise<SessionContext> {
   const ctx = await currentSession();
-  if (!ctx) throw new HttpError(401, 'Sessione assente o scaduta: accedi con il codice demo.');
+  if (!ctx) throw new HttpError(401, 'Sessione assente o scaduta: entra di nuovo nella demo.');
   return ctx;
 }
 
