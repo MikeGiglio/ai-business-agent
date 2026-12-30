@@ -15,7 +15,7 @@ I requisiti della traccia sono raccolti nella **matrice di conformità** (`docs/
 | H4 Log strutturato di ogni passo | Tre registri collegati da un identificativo di correlazione |
 | H5 Sostituzione del modello | Interfaccia `ModelProvider` e 5 implementazioni |
 
-Lo studente ha aggiunto: pubblicazione online, accesso con codice demo e sessioni isolate, budget mensile per i modelli a pagamento, interfaccia in italiano, Test Center, diagrammi e documentazione nella piattaforma.
+Lo studente ha aggiunto: pubblicazione online, accesso libero alla demo con sessioni isolate, budget mensile per i modelli a pagamento, interfaccia in italiano, Test Center, diagrammi e documentazione nella piattaforma.
 
 ## 2.2 Scelte architetturali
 

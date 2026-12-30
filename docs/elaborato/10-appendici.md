@@ -2,7 +2,7 @@
 
 ## Appendice A — Installazione e riproducibilità
 
-**Online.** Aprire https://ai-business-agent-lime.vercel.app e inserire il codice demo. Ogni accesso crea una sessione isolata con i propri dati.
+**Online.** Aprire https://ai-business-agent-lime.vercel.app e premere «Entra nella demo». Ogni accesso crea una sessione isolata con i propri dati.
 
 **In locale** (guida completa in `docs/01-architettura/installazione.md`, verificata nella FASE 14 partendo da una cartella vuota). Servono Node.js 24, Docker Desktop e Git; facoltativi Ollama con `qwen3.5:4b` e Google Chrome per i test end-to-end.
 

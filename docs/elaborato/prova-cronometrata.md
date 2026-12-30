@@ -5,7 +5,7 @@
 
 ## Preparazione
 
-1. Apri https://ai-business-agent-lime.vercel.app oppure l'app in locale e entra con il codice demo.
+1. Apri https://ai-business-agent-lime.vercel.app oppure l'app in locale e premi «Entra nella demo».
 2. Tieni pronto un cronometro (anche quello del telefono).
 3. **Non** usare l'Assistente AI: si lavora solo con le pagine del gestionale (Prodotti, Magazzino, Clienti, Ordini, Panoramica).
 

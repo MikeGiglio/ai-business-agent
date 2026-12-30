@@ -12,7 +12,7 @@ Corso di Laurea in Informatica per le Aziende Digitali (L-31) · Tema 1: La digi
 
 **Anno accademico:** [2026/2027]
 
-**Applicazione online:** https://ai-business-agent-lime.vercel.app (accesso con codice demo)
+**Applicazione online:** https://ai-business-agent-lime.vercel.app (accesso libero, senza codice)
 
 **Repository:** github.com/MikeGiglio/ai-business-agent (privato; accesso su richiesta) · versione `0.15.1`
 
